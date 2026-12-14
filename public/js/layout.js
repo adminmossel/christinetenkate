@@ -186,9 +186,12 @@ function renderStickyContact(settings) {
   a.className = "sticky-contact";
   a.href = resolveLink(sc.link);
   if (sc.link.newTab) { a.target = "_blank"; a.rel = "noopener"; }
+  const contactLabel = sc.text || "Neem contact op";
+  a.setAttribute("aria-label", contactLabel);
+  a.title = contactLabel;
   a.innerHTML = `
-    ${menuIconSvg("contact")}
-    <span>${sc.text || "Neem contact op"}</span>
+    ${menuIconSvg("contact", "sticky-contact__icon")}
+    <span class="sticky-contact__label">${contactLabel}</span>
   `;
   document.body.appendChild(a);
 }
