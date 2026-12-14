@@ -46,22 +46,11 @@
     </div>
   </div>
 
-  <script>
-    // Trust Guard badge: één centrale integratie voor alle publieke pagina's.
-    window.tg_locale = "nl";
-    window.tg_script_bottom_left = '<div class="tgfloat tgBleft" style="z-index:999999"><img src="https://trustseals.trust-guard.com/security/seals/pg4w26qdnzl7160y5er0lx1k-1mng6xeqdj9g6dy8po34k27r.svg" alt="Trust Guard Security Seal"></div><div id="tgSlideContainer"></div>';
-    document.body.insertAdjacentHTML("beforeend", window.tg_script_bottom_left);
-
-    const trustGuardScript = document.createElement("script");
-    trustGuardScript.src = "https://trustseals.trust-guard.com/security/res/tgscript-v2.1.js";
-    trustGuardScript.crossOrigin = "anonymous";
-    trustGuardScript.onload = function () {
-      if (typeof window.tg_load_animations === "function") {
-        window.tg_load_animations("www.christine-tenkate.nl", 282, "https://trustseals.trust-guard.com/security/", "bottom_left");
-      }
-    };
-    document.body.appendChild(trustGuardScript);
-  </script>
+  <div class="tgBanner">
+    <a href="https://trustseals.trust-guard.com/security/www.christine-tenkate.nl?id=282" target="_blank" rel="noopener noreferrer">
+      <img alt="Trust Guard Security Scanned" class="tgfloat-inner" src="https://trustseals.trust-guard.com/security/seals/pg4w26qdnzl7160y5er0lx1k-1mng6xeqdj9g6dy8po34k27r.svg" style="border: 0;" />
+    </a>
+  </div>
   <script type="module" src="/js/app.js"></script>
 </body>
 </html>
