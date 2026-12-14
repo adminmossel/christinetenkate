@@ -34,6 +34,24 @@
       </ul>
     </div>
 
+    <div class="admin-card rs-apple-card" id="rs-apple-style">
+      <h3>Apple-stijl voor de hele website</h3>
+      <p>Kies een rustige, strakke uitstraling in wit met zwart of wit met blauw. Bekijk eerst de echte homepage in de preview. Toepassen wijzigt alleen de vormgeving; teksten, afbeeldingen, links en pagina-indeling blijven staan. Je kunt altijd met één knop terug naar de oorspronkelijke huisstijl.</p>
+      <div class="rs-apple-card__controls">
+        <label for="rs-apple-style-choice">Previewstijl</label>
+        <select id="rs-apple-style-choice">
+          <option value="mono">Wit &amp; zwart</option>
+          <option value="blue">Wit &amp; blauw</option>
+        </select>
+        <span id="rs-apple-style-status" aria-live="polite"></span>
+      </div>
+      <iframe id="rs-apple-style-preview" title="Live voorbeeld van de Apple-stijl" src="/?applePreview=mono" loading="lazy"></iframe>
+      <div class="rs-apple-card__actions">
+        <button type="button" class="btn-admin btn-admin--primary" id="rs-apple-style-apply">Apple-stijl toepassen op de hele site</button>
+        <button type="button" class="btn-admin" id="rs-apple-style-reset">Oorspronkelijke huisstijl herstellen</button>
+      </div>
+    </div>
+
     <div id="rs-banner"></div>
     <div class="admin-card" id="rs-list">Pagina’s worden geladen…</div>
   </div>
