@@ -34,10 +34,7 @@ function buildMenuItem(item, index = 0) {
   if (item.slug && currentSlug === item.slug) {
     a.setAttribute("aria-current", "page");
   }
-  a.innerHTML = `
-    <span class="main-nav__item-label">${item.label}</span>
-    <svg class="main-nav__item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-  `;
+  a.textContent = item.label;
   li.appendChild(a);
 
   if (Array.isArray(item.children) && item.children.length) {
@@ -72,7 +69,7 @@ async function renderHeader(settings) {
     <div class="main-nav__more" id="main-nav-more">
       <div class="main-nav__panel">
         <div class="main-nav__panel-head">
-          <span class="main-nav__panel-title">Alle pagina’s</span>
+          <span class="main-nav__panel-title">Menu</span>
           <button type="button" class="main-nav__close" aria-label="Menu sluiten">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
           </button>
@@ -206,7 +203,7 @@ export async function initLayout() {
   }
   applyColors(settings.colors);
   const previewStyle = new URLSearchParams(location.search).get("applePreview");
-  const selectedStyle = ["mono", "blue"].includes(previewStyle) ? previewStyle : settings.appleStyle;
+  const selectedStyle = previewStyle === "apple" ? "apple" : (settings.appleStyle || "apple");
   applyAppleStyle(selectedStyle);
   await renderHeader(settings);
   renderFooter(settings);
@@ -251,39 +248,14 @@ function applyColors(colors) {
  */
 function applyAppleStyle(style) {
   const root = document.documentElement;
-  const palettes = {
-    mono: {
-      "--color-bg": "#F7F5F0", "--color-bg-soft": "#EEEAE2",
-      "--color-ink": "#292A26", "--color-ink-soft": "#6C6C63",
-      "--color-primary": "#405448", "--color-primary-dark": "#2D3C33",
-      "--color-accent": "#B77D5C", "--color-accent-soft": "#EAD9CC",
-      "--color-teal": "#82968B", "--color-line": "#E1DCD2", "--color-white": "#FFFEFB",
-      "--font-display": '"Lora", Georgia, serif',
-      "--font-body": '"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    },
-    blue: {
-      "--color-bg": "#F3F6F7", "--color-bg-soft": "#E8EEF0",
-      "--color-ink": "#26333A", "--color-ink-soft": "#66757B",
-      "--color-primary": "#315F72", "--color-primary-dark": "#244958",
-      "--color-accent": "#B47F68", "--color-accent-soft": "#F0DDD3",
-      "--color-teal": "#7D9FAA", "--color-line": "#D9E2E4", "--color-white": "#FFFEFC",
-      "--font-display": '"Lora", Georgia, serif',
-      "--font-body": '"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    }
-  };
-  const palette = palettes[style];
-  if (!palette) {
-    delete root.dataset.appleStyle;
-    [
-      "--color-bg", "--color-bg-soft", "--color-ink", "--color-ink-soft",
-      "--color-primary", "--color-primary-dark", "--color-accent", "--color-accent-soft",
-      "--color-teal", "--color-line", "--color-white", "--font-display", "--font-body"
-    ].forEach((name) => root.style.removeProperty(name));
-    return;
-  }
-  root.dataset.appleStyle = style;
-  Object.entries(palette).forEach(([name, value]) => root.style.setProperty(name, value));
-  root.style.setProperty("--color-primary-dark", palette["--color-primary-dark"]);
+  const appleSystemFont = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif';
+
+  // De originele sitekleuren blijven leidend. De Apple-instelling verandert
+  // alleen de typografie en raakt nooit de kleuren of thema's van pagina's.
+  root.style.setProperty("--font-display", appleSystemFont);
+  root.style.setProperty("--font-body", appleSystemFont);
+  root.dataset.appleFont = "true";
+  delete root.dataset.appleStyle;
 }
 
 /** Maakt een hexkleur lichter (positief percentage) of donkerder (negatief), voor afgeleide tinten. */
