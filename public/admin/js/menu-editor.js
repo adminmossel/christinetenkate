@@ -72,7 +72,7 @@ function renderItem(item, index, parentArray, isChild = false) {
       </label>
       ${!isChild ? `
       <label style="display:flex;align-items:center;gap:4px;font-size:var(--fs-sm);" title="Toon dit item altijd direct in de balk bovenaan (max. 4)">
-        <input type="checkbox" class="menu-pinned" ${item.pinned ? "checked" : ""} ${!item.pinned && pinnedCount() >= 4 ? "disabled" : ""}> Vast in balk (max. 3)
+        <input type="checkbox" class="menu-pinned" ${item.pinned ? "checked" : ""} ${!item.pinned && pinnedCount() >= 4 ? "disabled" : ""}> Vast in balk (max. 4)
       </label>` : ""}
       ${!isChild ? `<button type="button" class="btn-admin" data-add-child">+ Submenu-item</button>` : ""}
       <button type="button" class="btn-admin btn-admin--danger" data-remove>Verwijderen</button>
