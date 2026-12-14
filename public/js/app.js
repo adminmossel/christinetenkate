@@ -139,25 +139,28 @@ function initContentReveal() {
   });
 }
 
-/** Laat op de homepage de bestaande blauwe footer als één geheel omhoogkomen.
- * De footer blijft de echte footer (geen kopie of los contactkaartje).
+/** Laat de echte footer op iedere openbare pagina rustig omhoogschuiven.
+ * De footer blijft zichtbaar tijdens de beweging: zo flitst er geen wit vlak tussendoor.
  */
-function initFooterReveal(isHome) {
+function initFooterReveal() {
   const footer = document.getElementById("site-footer");
   if (!footer) return;
   footer.classList.remove("is-footer-reveal", "is-footer-revealed");
+  document.body.classList.add("has-footer-reveal");
   document.body.classList.remove("is-near-footer");
+
   if (!("IntersectionObserver" in window)) {
-    if (isHome) footer.classList.add("is-footer-revealed");
+    footer.classList.add("is-footer-revealed");
+    document.body.classList.add("is-near-footer");
     return;
   }
 
-  if (isHome) footer.classList.add("is-footer-reveal");
+  footer.classList.add("is-footer-reveal");
   const observer = new IntersectionObserver((entries) => {
     const nearFooter = entries.some((entry) => entry.isIntersecting);
     document.body.classList.toggle("is-near-footer", nearFooter);
-    if (isHome) footer.classList.toggle("is-footer-revealed", nearFooter);
-  }, { threshold: 0.01, rootMargin: "0px 0px -16% 0px" });
+    footer.classList.toggle("is-footer-revealed", nearFooter);
+  }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
   observer.observe(footer);
 }
 
@@ -229,7 +232,7 @@ async function loadPage() {
     initContentReveal();
     initContactForms();
     initBackToTop(page.showBackToTop !== false);
-    initFooterReveal(slug === "home");
+    initFooterReveal();
     hideLoader();
   } catch (err) {
     console.error("Pagina kon niet geladen worden:", err);
