@@ -513,16 +513,29 @@
 .review-card figcaption strong { color: var(--color-primary); font-weight: 600; }
 
 /* ============ Onderste navigatiedock ============ */
-.back-to-top {
+.back-to-top-dock {
   position: fixed;
   left: 50%;
-  bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  bottom: max(8px, calc(env(safe-area-inset-bottom) + 4px));
   z-index: 95;
+  width: 142px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 260ms cubic-bezier(.2,.8,.2,1);
+}
+.back-to-top-dock[hidden] { display: none; }
+.back-to-top-dock.is-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.back-to-top {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-height: 48px;
+  min-height: 46px;
   padding: 0 20px 0 16px;
   background: color-mix(in srgb, var(--color-primary) 94%, transparent);
   color: var(--color-white);
@@ -530,23 +543,40 @@
   border-radius: 999px;
   box-shadow: 0 10px 32px rgba(20, 35, 28, 0.22);
   font: 600 var(--fs-sm)/1 var(--font-body);
-  opacity: 0;
-  transform: translate(-50%, 14px) scale(0.96);
-  pointer-events: none;
-  transition: opacity 220ms ease, transform 260ms cubic-bezier(.2,.8,.2,1), background var(--transition);
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: background var(--transition), box-shadow var(--transition);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
-.back-to-top[hidden] { display: none; }
-.back-to-top.is-visible { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
 .back-to-top:hover { background: var(--color-primary-dark); }
 .back-to-top svg { width: 19px; height: 19px; flex-shrink: 0; pointer-events: none; }
-
+.reading-progress {
+  width: 76px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(110, 110, 115, 0.28);
+  box-shadow: 0 1px 5px rgba(20, 30, 16, 0.12);
+}
+.reading-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 140ms linear, background var(--transition);
+}
 @media (max-width: 640px) {
-  .back-to-top { min-height: 44px; padding: 0 16px 0 14px; bottom: max(14px, calc(env(safe-area-inset-bottom) + 8px)); }
+  .back-to-top-dock { bottom: max(8px, calc(env(safe-area-inset-bottom) + 4px)); }
+  .back-to-top { min-height: 44px; padding: 0 16px 0 14px; }
+  .reading-progress { width: 68px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .back-to-top { transition: none; }
+  .back-to-top-dock, .reading-progress > span { transition: none; }
 }
 
 /* Zwevende contactknop: vaste maat en positie, met een expliciet klein icoon. */
@@ -648,18 +678,22 @@
 /* ============ Content-blokken (gerenderd vanuit de editor) ============ */
 .content-blocks { padding: var(--space-4) 0 var(--space-6); }
 .content-blocks > * + * { margin-top: var(--space-4); }
-.content-blocks > * { animation: content-fade-in 480ms ease both; }
-.content-blocks > *:nth-child(1) { animation-delay: 0ms; }
-.content-blocks > *:nth-child(2) { animation-delay: 60ms; }
-.content-blocks > *:nth-child(3) { animation-delay: 120ms; }
-.content-blocks > *:nth-child(4) { animation-delay: 180ms; }
-.content-blocks > *:nth-child(n+5) { animation-delay: 220ms; }
-@keyframes content-fade-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+.content-blocks > .blk.is-content-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 620ms ease, transform 700ms cubic-bezier(.2,.8,.2,1);
+}
+.content-blocks > .blk.is-content-reveal.is-content-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .content-blocks > * { animation: none; }
+  .content-blocks > .blk.is-content-reveal,
+  .content-blocks > .blk.is-content-reveal.is-content-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Op de homepage (zonder omringende .container) krijgen alle blokken
@@ -960,4 +994,35 @@
     bottom: max(18px, calc(env(safe-area-inset-bottom) + 10px)) !important;
     width: 116px !important;
   }
+}
+
+
+/* Homepage: de blauwe footer schuift over de laatste rand van het laatste contentblok. */
+body.page-home .site-footer {
+  position: relative;
+  z-index: 40;
+  margin-top: calc(var(--space-6) * -1 - 56px) !important;
+}
+
+/* Subtiele onderrand-fade tijdens het lezen; verdwijnt zodra de footer nadert. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  height: 104px;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-bg) 76%, transparent) 58%,
+    var(--color-bg) 100%
+  );
+  transition: opacity 260ms ease;
+}
+body.has-scroll-fade::after { opacity: 0.86; }
+body.is-near-footer::after { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  body::after { transition: none; }
 }
