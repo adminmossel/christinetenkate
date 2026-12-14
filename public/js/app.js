@@ -31,10 +31,12 @@ function currentSlug() {
  */
 function enforceGlobalAppleStyle() {
   // Behoud de originele kleuren, pagina-achtergronden en kleurtonen.
-  // De globale Apple-keuze betreft uitsluitend het systeemlettertype.
+  // Overschrijf alleen eventuele per-pagina lettertypekeuzes met de Apple-systeemtypografie.
   const font = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif';
   document.documentElement.style.setProperty("--font-display", font);
   document.documentElement.style.setProperty("--font-body", font);
+  document.body.style.setProperty("--font-display", font);
+  document.body.style.setProperty("--font-body", font);
 }
 
 function applySeo(page) {
