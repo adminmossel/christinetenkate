@@ -1,5 +1,7 @@
 # Website van Christine ten Kate — technische documentatie
 
+> **Huidige versie: 1.3** - zie [CHANGELOG.md](CHANGELOG.md) en [RELEASE_NOTES.md](RELEASE_NOTES.md) voor de wijzigingen.
+
 Volledig gratis te hosten website met een eigen visuele CMS-editor, gebouwd
 in vanilla HTML/CSS/JavaScript op Firebase (gratis Spark-plan, geen
 creditcard) en Cloudflare Workers static assets (gratis).
