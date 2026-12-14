@@ -82,18 +82,34 @@ async function renderHeader(settings) {
   const toggle = header.querySelector(".nav-toggle");
   const more = header.querySelector("#main-nav-more");
   const closeBtn = header.querySelector(".main-nav__close");
+  let closeTimer = null;
+
+  function openMenu() {
+    window.clearTimeout(closeTimer);
+    more.inert = false;
+    more.classList.remove("is-closing");
+    more.classList.add("is-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.classList.add("is-open");
+  }
   function closeMenu() {
-    more.classList.remove("is-open");
+    if (!more.classList.contains("is-open") || more.classList.contains("is-closing")) return;
+    more.classList.add("is-closing");
+    more.inert = true;
     toggle.setAttribute("aria-expanded", "false");
     toggle.classList.remove("is-open");
+    closeTimer = window.setTimeout(() => {
+      more.classList.remove("is-open", "is-closing");
+      more.inert = false;
+    }, 190);
   }
   toggle.addEventListener("click", () => {
-    const isOpen = more.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.classList.toggle("is-open", isOpen);
+    const isOpen = more.classList.contains("is-open") && !more.classList.contains("is-closing");
+    if (isOpen) closeMenu();
+    else openMenu();
   });
   closeBtn.addEventListener("click", closeMenu);
-  // Het menu is een compacte popover: een klik buiten de header sluit hem.
+  // Een klik buiten het uitklappaneel sluit het menu.
   document.addEventListener("click", (e) => {
     if (!more.contains(e.target) && !toggle.contains(e.target)) closeMenu();
   });
@@ -202,9 +218,7 @@ export async function initLayout() {
     console.error("Site-instellingen konden niet geladen worden:", err);
   }
   applyColors(settings.colors);
-  const previewStyle = new URLSearchParams(location.search).get("applePreview");
-  const selectedStyle = previewStyle === "apple" ? "apple" : (settings.appleStyle || "apple");
-  applyAppleStyle(selectedStyle);
+  applyOriginalTypography();
   await renderHeader(settings);
   renderFooter(settings);
   renderStickyContact(settings);
@@ -246,15 +260,15 @@ function applyColors(colors) {
 /** Past de gekozen Apple-achtige sitebrede uitstraling toe.
  * applePreview in de URL is alleen voor de preview in de admin en wijzigt niets in Firestore.
  */
-function applyAppleStyle(style) {
+function applyOriginalTypography() {
   const root = document.documentElement;
-  const appleSystemFont = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif';
+  const displayFont = '"Fraunces", Georgia, serif';
+  const bodyFont = '"Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
-  // De originele sitekleuren blijven leidend. De Apple-instelling verandert
-  // alleen de typografie en raakt nooit de kleuren of thema's van pagina's.
-  root.style.setProperty("--font-display", appleSystemFont);
-  root.style.setProperty("--font-body", appleSystemFont);
-  root.dataset.appleFont = "true";
+  // Herstel de oorspronkelijke typografie zonder kleuren of paginathema's te wijzigen.
+  root.style.setProperty("--font-display", displayFont);
+  root.style.setProperty("--font-body", bodyFont);
+  delete root.dataset.appleFont;
   delete root.dataset.appleStyle;
 }
 
