@@ -30,19 +30,11 @@ function currentSlug() {
  * De pagina-instellingen blijven opgeslagen en keren terug zodra de preset wordt gereset.
  */
 function enforceGlobalAppleStyle() {
-  if (!document.documentElement.dataset.appleStyle) return;
-  const body = document.body;
-  ["background-color", "background-image", "background-size", "background-position", "background-repeat", "background-attachment", "--font-display", "--font-body"]
-    .forEach((property) => body.style.removeProperty(property));
-  [...body.classList].filter((name) => name.startsWith("look-")).forEach((name) => body.classList.remove(name));
-  const main = document.getElementById("page-content");
-  if (main) {
-    [...main.style].forEach((property) => main.style.removeProperty(property));
-    main.classList.remove("blk--dark", "blk--light");
-    main.querySelectorAll(".blk--dark, .blk--light").forEach((block) => {
-      block.classList.remove("blk--dark", "blk--light");
-    });
-  }
+  // Behoud de originele kleuren, pagina-achtergronden en kleurtonen.
+  // De globale Apple-keuze betreft uitsluitend het systeemlettertype.
+  const font = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif';
+  document.documentElement.style.setProperty("--font-display", font);
+  document.documentElement.style.setProperty("--font-body", font);
 }
 
 function applySeo(page) {
