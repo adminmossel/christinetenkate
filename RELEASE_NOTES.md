@@ -14,7 +14,8 @@ Versie 1.3 verfijnt de website zonder de bestaande huisstijl of inhoud om te goo
 - Het menupictogram verandert tijdens openen in een sluitkruis.
 - Het menu sluit met een bijpassende beweging, bij een klik buiten het paneel of met Escape.
 - De bestaande header die bij scrollen compacter wordt, is behouden.
-- De vormgeving van de footer en de bestaande terug-naar-boven-dock blijven behouden.
+- De echte contactfooter verschijnt met een duidelijkere opwaartse beweging (58 px over 680 ms); de donkere footeropmaak blijft behouden.
+- De bestaande terug-naar-boven-dock blijft behouden.
 
 ## Homepage en opdrachtgevers
 - De sterren en decoratieve grote aanhalingstekens zijn verwijderd uit het blok met opdrachtgeverservaringen.
