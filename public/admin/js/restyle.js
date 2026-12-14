@@ -24,7 +24,7 @@ let pages = [];
 let settingsData = {};
 let canvasReady = false;
 let pendingView = null;
-let refreshAppleStyleStatus = () => {};
+let refreshTypographyStatus = () => {};
 
 // De canvas (iframe) verwacht een "bridge" op de ouderpagina; hier doet die niets.
 window.EditorBridge = {
@@ -36,30 +36,17 @@ window.EditorBridge = {
 // ---------------------------------------------------------------
 // Sitebrede Apple-stijl: preview, toepassen en herstellen
 // ---------------------------------------------------------------
-function initAppleStylePanel() {
-  const frame = $("#rs-apple-style-preview");
-  const status = $("#rs-apple-style-status");
-  const apply = $("#rs-apple-style-apply");
-  if (!frame || !status || !apply) return;
+function initTypographyPanel() {
+  const frame = $("#rs-typography-preview");
+  const status = $("#rs-typography-status");
+  if (!frame || !status) return;
 
   const updateStatus = () => {
-    status.textContent = "Apple-systeemlettertype actief · oorspronkelijke kleuren en paginathema’s behouden.";
+    status.textContent = "Fraunces voor koppen · Work Sans voor leestekst.";
   };
-  refreshAppleStyleStatus = updateStatus;
-  frame.src = "/?applePreview=apple#top";
+  refreshTypographyStatus = updateStatus;
+  frame.src = "/#top";
   updateStatus();
-
-  apply.addEventListener("click", async () => {
-    try {
-      await setDoc(doc(db, "settings", "site"), { appleStyle: "apple" }, { merge: true });
-      settingsData = { ...settingsData, appleStyle: "apple" };
-      updateStatus();
-      showToast("Apple-systeemlettertype ingesteld. De oorspronkelijke kleuren zijn behouden.");
-    } catch (err) {
-      console.error(err);
-      showToast("Apple-systeemlettertype instellen is niet gelukt.", true);
-    }
-  });
 }
 
 function analyse(p) {
@@ -90,7 +77,7 @@ async function load() {
   pages.sort((a, b) => (a.slug === "home" ? -1 : b.slug === "home" ? 1 : String(a.title).localeCompare(String(b.title))));
   pages.forEach((p) => { p._a = analyse(p); });
   render();
-  refreshAppleStyleStatus();
+  refreshTypographyStatus();
 }
 
 // ---------------------------------------------------------------
@@ -255,5 +242,5 @@ $("#rs-modal-device").querySelectorAll("button").forEach((b) => b.addEventListen
   const admin = await requireAdmin();
   renderAdminShell("restyle", admin);
   await load();
-  initAppleStylePanel();
+  initTypographyPanel();
 })();
