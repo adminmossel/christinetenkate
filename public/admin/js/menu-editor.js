@@ -71,8 +71,8 @@ function renderItem(item, index, parentArray, isChild = false) {
         <input type="checkbox" class="menu-hidden" ${item.hidden ? "checked" : ""}> Verbergen
       </label>
       ${!isChild ? `
-      <label style="display:flex;align-items:center;gap:4px;font-size:var(--fs-sm);" title="Toon dit item altijd direct in de balk bovenaan (max. 3)">
-        <input type="checkbox" class="menu-pinned" ${item.pinned ? "checked" : ""} ${!item.pinned && pinnedCount() >= 3 ? "disabled" : ""}> Vast in balk (max. 3)
+      <label style="display:flex;align-items:center;gap:4px;font-size:var(--fs-sm);" title="Toon dit item altijd direct in de balk bovenaan (max. 4)">
+        <input type="checkbox" class="menu-pinned" ${item.pinned ? "checked" : ""} ${!item.pinned && pinnedCount() >= 4 ? "disabled" : ""}> Vast in balk (max. 3)
       </label>` : ""}
       ${!isChild ? `<button type="button" class="btn-admin" data-add-child">+ Submenu-item</button>` : ""}
       <button type="button" class="btn-admin btn-admin--danger" data-remove>Verwijderen</button>
@@ -113,7 +113,7 @@ function renderItem(item, index, parentArray, isChild = false) {
   row.querySelector(".menu-hidden").addEventListener("change", (e) => { item.hidden = e.target.checked; });
   row.querySelector(".menu-pinned")?.addEventListener("change", (e) => {
     item.pinned = e.target.checked;
-    render(); // her-render zodat overige vakjes op slot gaan als 3 bereikt is
+    render(); // her-render zodat overige vakjes op slot gaan als 4 bereikt is
   });
   row.querySelector("[data-remove]").addEventListener("click", () => {
     parentArray.splice(index, 1);
