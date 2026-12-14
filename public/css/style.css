@@ -64,7 +64,7 @@
   z-index: 100;
   padding: 0;
 }
-.site-header.is-scrolled { top: 0; padding: 0; }
+.site-header.is-scrolled { top: 14px; padding: 0 16px; }
 
 .site-header__island {
   display: flex;
@@ -887,37 +887,23 @@
 .breadcrumb:empty { display: none; }
 
 
-/* ============ Trust Guard: altijd zichtbaar, los van footer en cookiebalk ============ */
+/* ============ Trust Guard: originele seal behouden, alleen positie vastzetten ============ */
 .tgfloat.tgBleft {
   position: fixed !important;
-  left: max(14px, env(safe-area-inset-left)) !important;
+  left: max(16px, env(safe-area-inset-left)) !important;
   right: auto !important;
   top: auto !important;
-  bottom: max(84px, calc(env(safe-area-inset-bottom) + 72px)) !important;
-  z-index: 450 !important;
-  width: 116px !important;
-  max-width: calc(100vw - 28px) !important;
-  padding: 7px !important;
-  border: 1px solid rgba(47, 74, 62, 0.14) !important;
-  border-radius: 14px !important;
-  background: rgba(255, 255, 255, 0.96) !important;
-  box-shadow: 0 5px 22px rgba(31, 46, 39, 0.18) !important;
-  box-sizing: border-box !important;
-}
-.tgfloat.tgBleft img {
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  max-height: 54px !important;
-  object-fit: contain !important;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px)) !important;
+  z-index: 999999 !important;
+  width: 132px !important;
+  max-width: calc(100vw - 32px) !important;
+  /* Geen kaart, rand, achtergrond of schaduw: de originele Trust Guard-seal
+     en de animatie van het Trust Guard-script blijven volledig intact. */
 }
 @media (max-width: 640px) {
   .tgfloat.tgBleft {
     left: 10px !important;
-    bottom: max(76px, calc(env(safe-area-inset-bottom) + 66px)) !important;
-    width: 104px !important;
+    bottom: max(18px, calc(env(safe-area-inset-bottom) + 10px)) !important;
+    width: 116px !important;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tgfloat.tgBleft { transition: none !important; }
 }
