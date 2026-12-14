@@ -24,6 +24,7 @@ let pages = [];
 let settingsData = {};
 let canvasReady = false;
 let pendingView = null;
+let refreshAppleStyleStatus = () => {};
 
 // De canvas (iframe) verwacht een "bridge" op de ouderpagina; hier doet die niets.
 window.EditorBridge = {
@@ -31,6 +32,61 @@ window.EditorBridge = {
   canvasReady() { canvasReady = true; const win = $("#rs-canvas").contentWindow; win.document.body.classList.add("cv-preview"); if (pendingView) showView(pendingView); },
   select() {}, action() {}, drop() {}, requestInsert() {}, inline() {}, inlineDone() {}, undo() {}, redo() {}, save() {},
 };
+
+// ---------------------------------------------------------------
+// Sitebrede Apple-stijl: preview, toepassen en herstellen
+// ---------------------------------------------------------------
+function initAppleStylePanel() {
+  const choice = $("#rs-apple-style-choice");
+  const frame = $("#rs-apple-style-preview");
+  const status = $("#rs-apple-style-status");
+  if (!choice || !frame || !status) return;
+
+  const savedStyle = () => ["mono", "blue"].includes(settingsData.appleStyle) ? settingsData.appleStyle : "none";
+  const updateStatus = () => {
+    const active = savedStyle();
+    status.textContent = active === "none"
+      ? "De oorspronkelijke huisstijl is actief."
+      : `Apple-stijl actief: ${active === "blue" ? "wit & blauw" : "wit & zwart"}.`;
+  };
+  refreshAppleStyleStatus = updateStatus;
+
+  const updatePreview = () => {
+    const preview = choice.value === "blue" ? "blue" : "mono";
+    frame.src = `/?applePreview=${preview}#top`;
+  };
+  choice.value = savedStyle() === "blue" ? "blue" : "mono";
+  choice.addEventListener("change", updatePreview);
+  updateStatus();
+  updatePreview();
+
+  $("#rs-apple-style-apply").addEventListener("click", async () => {
+    const nextStyle = choice.value === "blue" ? "blue" : "mono";
+    if (!confirm(`De ${nextStyle === "blue" ? "wit-blauwe" : "zwart-witte"} Apple-stijl toepassen op de hele website? Je kunt dit altijd terugzetten.`)) return;
+    try {
+      await setDoc(doc(db, "settings", "site"), { appleStyle: nextStyle }, { merge: true });
+      settingsData = { ...settingsData, appleStyle: nextStyle };
+      updateStatus();
+      showToast("Apple-stijl toegepast op de hele website.");
+    } catch (err) {
+      console.error(err);
+      showToast("Apple-stijl toepassen is niet gelukt.", true);
+    }
+  });
+
+  $("#rs-apple-style-reset").addEventListener("click", async () => {
+    if (!confirm("De oorspronkelijke huisstijl terugzetten op de hele website?")) return;
+    try {
+      await setDoc(doc(db, "settings", "site"), { appleStyle: "none" }, { merge: true });
+      settingsData = { ...settingsData, appleStyle: "none" };
+      updateStatus();
+      showToast("Oorspronkelijke huisstijl hersteld.");
+    } catch (err) {
+      console.error(err);
+      showToast("De oorspronkelijke huisstijl herstellen is niet gelukt.", true);
+    }
+  });
+}
 
 // ---------------------------------------------------------------
 // Analyse per pagina
@@ -63,6 +119,7 @@ async function load() {
   pages.sort((a, b) => (a.slug === "home" ? -1 : b.slug === "home" ? 1 : String(a.title).localeCompare(String(b.title))));
   pages.forEach((p) => { p._a = analyse(p); });
   render();
+  refreshAppleStyleStatus();
 }
 
 // ---------------------------------------------------------------
@@ -227,4 +284,5 @@ $("#rs-modal-device").querySelectorAll("button").forEach((b) => b.addEventListen
   const admin = await requireAdmin();
   renderAdminShell("restyle", admin);
   await load();
+  initAppleStylePanel();
 })();
