@@ -54,6 +54,27 @@
       </div>
     </div>
 
+    <div class="admin-card" id="apple-style-card">
+      <h3>Apple-stijl</h3>
+      <p style="font-size:var(--fs-sm);color:var(--color-ink-soft);">Bekijk eerst een voorbeeld van een rustige, strakke uitstraling. Je kunt kiezen voor wit met zwart of wit met blauw. Toepassen verandert de hele openbare website; herstellen zet de oorspronkelijke huisstijl terug.</p>
+      <div class="admin-field">
+        <label for="apple-style-choice">Kies de uitstraling voor de preview</label>
+        <select id="apple-style-choice">
+          <option value="mono">Wit &amp; zwart</option>
+          <option value="blue">Wit &amp; blauw</option>
+        </select>
+      </div>
+      <div style="margin:12px 0 16px;">
+        <h4 style="font-size:var(--fs-sm);margin-bottom:8px;">Voorbeeld van de homepage</h4>
+        <iframe id="apple-style-preview-frame" title="Voorbeeld Apple-stijl" src="/?applePreview=mono" loading="lazy" style="display:block;width:100%;height:520px;border:1px solid var(--color-line);border-radius:14px;background:#fff;"></iframe>
+      </div>
+      <p id="apple-style-status" style="font-size:var(--fs-sm);color:var(--color-ink-soft);">De oorspronkelijke huisstijl is actief.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn-admin btn-admin--primary" id="apply-apple-style-btn">Apple-stijl toepassen</button>
+        <button type="button" class="btn-admin" id="reset-apple-style-btn">Origineel ontwerp herstellen</button>
+      </div>
+    </div>
+
     <div class="admin-card">
       <h3>Huisstijl</h3>
       <div class="admin-field">
