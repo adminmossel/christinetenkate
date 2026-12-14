@@ -199,3 +199,90 @@ h1, h2, h3, h4, h5, h6, .block-reviews__title { color: var(--g-heading); letter-
   .site-header__island { background: var(--color-bg); }
   .main-nav__panel { background: var(--color-bg); }
 }
+
+
+/* ---------- Apple-achtige sitebrede vormgeving (alleen actief bij een gekozen preset) ---------- */
+html[data-apple-style] { color-scheme: light; }
+html[data-apple-style] body::before { display: none !important; }
+html[data-apple-style] body { background: var(--color-bg) !important; color: var(--color-ink); }
+html[data-apple-style] h1,
+html[data-apple-style] h2,
+html[data-apple-style] h3,
+html[data-apple-style] h4,
+html[data-apple-style] h5,
+html[data-apple-style] h6 {
+  color: var(--color-primary) !important;
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.035em;
+}
+html[data-apple-style] .site-header__island {
+  background: rgba(255,255,255,0.86) !important;
+  border: 1px solid rgba(29,29,31,0.09) !important;
+  box-shadow: 0 8px 28px rgba(29,29,31,0.06);
+}
+html[data-apple-style] .site-header.is-scrolled .site-header__island {
+  background: rgba(255,255,255,0.78) !important;
+  box-shadow: 0 12px 34px rgba(29,29,31,0.12) !important;
+}
+html[data-apple-style] .tile,
+html[data-apple-style] .review-card,
+html[data-apple-style] .block-contact-form,
+html[data-apple-style] .block-file,
+html[data-apple-style] .card,
+html[data-apple-style] .price-card,
+html[data-apple-style] .callout,
+html[data-apple-style] .stat,
+html[data-apple-style] .contact-card,
+html[data-apple-style] .hours,
+html[data-apple-style] .block-tabs__panel,
+html[data-apple-style] .block-faq--cards details {
+  background: rgba(255,255,255,0.94) !important;
+  border: 1px solid rgba(29,29,31,0.08) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 28px rgba(29,29,31,0.055) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+html[data-apple-style] .btn {
+  border-radius: 999px;
+  background: var(--color-primary) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(29,29,31,0.16);
+}
+html[data-apple-style] .btn--outline {
+  background: transparent !important;
+  color: var(--color-primary) !important;
+  border: 1px solid var(--color-primary) !important;
+  box-shadow: none;
+}
+html[data-apple-style] .site-search input {
+  background: #fff !important;
+  border: 1px solid var(--color-line) !important;
+  border-radius: 999px;
+}
+html[data-apple-style] .sticky-contact,
+html[data-apple-style] .nav-toggle {
+  background: var(--color-primary) !important;
+  color: #fff !important;
+}
+html[data-apple-style] .site-footer {
+  background: linear-gradient(145deg, #1D1D1F, #323236) !important;
+  border-radius: 32px 32px 0 0;
+  box-shadow: none;
+}
+html[data-apple-style="blue"] .site-footer {
+  background: linear-gradient(145deg, #07396D, #0066CC) !important;
+}
+html[data-apple-style] .site-footer a { color: rgba(255,255,255,0.82) !important; }
+html[data-apple-style] .site-footer a:hover { color: #fff !important; }
+html[data-apple-style] .back-to-top {
+  background: rgba(29,29,31,0.94) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,0.24) !important;
+}
+html[data-apple-style="blue"] .back-to-top,
+html[data-apple-style="blue"] .sticky-contact,
+html[data-apple-style="blue"] .nav-toggle {
+  background: #0066CC !important;
+}
+html[data-apple-style] .reading-progress > span { background: var(--color-accent); }
