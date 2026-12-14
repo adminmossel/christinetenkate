@@ -107,9 +107,9 @@ async function renderHeader(settings) {
     const items = menuSnap.exists() ? (menuSnap.data().items || []) : [];
     const visible = items.filter((item) => !item.hidden);
 
-    // De maximaal 3 "vastgezette" items, rechtstreeks zichtbaar in de balk.
+    // Maximaal 4 "vastgezette" items, rechtstreeks zichtbaar in de balk.
     const pinnedEl = document.getElementById("site-header-pinned");
-    const pinnedItems = visible.filter((item) => item.pinned).slice(0, 3);
+    const pinnedItems = visible.filter((item) => item.pinned).slice(0, 4);
     pinnedItems.forEach((item) => {
       const li = document.createElement("li");
       const a = document.createElement("a");
@@ -176,6 +176,101 @@ function renderFooter(settings) {
   `;
 }
 
+/** Contactkaart die pas verschijnt wanneer de bezoeker het einde van de pagina bereikt.
+ * Staat bewust alleen op de echte site (de editor-preview heeft geen #back-to-top).
+ */
+function renderEndContact(settings) {
+  const topButton = document.getElementById("back-to-top");
+  if (!topButton) return;
+
+  document.getElementById("sticky-contact")?.remove();
+  document.getElementById("end-contact-card")?.remove();
+
+  const card = document.createElement("section");
+  card.id = "end-contact-card";
+  card.className = "end-contact-card";
+  card.setAttribute("aria-labelledby", "end-contact-title");
+
+  const inner = document.createElement("div");
+  inner.className = "end-contact-card__inner";
+
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "end-contact-card__eyebrow";
+  eyebrow.textContent = "Leuk dat je er bent";
+  inner.appendChild(eyebrow);
+
+  const title = document.createElement("h2");
+  title.id = "end-contact-title";
+  title.textContent = settings.siteName || "Christine ten Kate";
+  inner.appendChild(title);
+
+  const intro = document.createElement("p");
+  intro.className = "end-contact-card__intro";
+  intro.textContent = settings.footerText || "Trainer, docent en pedagogisch adviseur. Heb je een vraag of wil je kennismaken? Ik denk graag met je mee.";
+  inner.appendChild(intro);
+
+  const links = document.createElement("div");
+  links.className = "end-contact-card__links";
+  if (settings.phone) {
+    const phone = document.createElement("a");
+    phone.href = `tel:${settings.phone.replace(/[^\\d+]/g, "")}`;
+    phone.textContent = settings.phone;
+    phone.setAttribute("aria-label", `Bel ${settings.phone}`);
+    links.appendChild(phone);
+  }
+  if (settings.mobilePhone && settings.mobilePhone !== settings.phone) {
+    const mobile = document.createElement("a");
+    mobile.href = `tel:${settings.mobilePhone.replace(/[^\\d+]/g, "")}`;
+    mobile.textContent = settings.mobilePhone;
+    mobile.setAttribute("aria-label", `Bel ${settings.mobilePhone}`);
+    links.appendChild(mobile);
+  }
+  if (settings.email) {
+    const email = document.createElement("a");
+    email.href = `mailto:${settings.email}`;
+    email.textContent = settings.email;
+    links.appendChild(email);
+  }
+  if (links.childElementCount) inner.appendChild(links);
+
+  const sc = settings.stickyContact;
+  const actionUrl = sc?.enabled && sc.link?.value
+    ? resolveLink(sc.link)
+    : (settings.email ? `mailto:${settings.email}` : (settings.phone ? `tel:${settings.phone.replace(/[^\\d+]/g, "")}` : ""));
+  if (actionUrl) {
+    const action = document.createElement("a");
+    action.className = "end-contact-card__action";
+    action.href = actionUrl;
+    action.textContent = sc?.text || "Neem contact op";
+    if (sc?.link?.newTab) { action.target = "_blank"; action.rel = "noopener"; }
+    inner.appendChild(action);
+  }
+
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "end-contact-card__close";
+  close.setAttribute("aria-label", "Contactkaart sluiten");
+  close.textContent = "×";
+  inner.appendChild(close);
+  card.appendChild(inner);
+  document.body.appendChild(card);
+
+  let dismissed = false;
+  close.addEventListener("click", () => {
+    dismissed = true;
+    card.classList.remove("is-visible");
+  });
+
+  const footer = document.getElementById("site-footer");
+  if (!footer || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    const atEnd = entries.some((entry) => entry.isIntersecting);
+    if (!atEnd) dismissed = false;
+    card.classList.toggle("is-visible", atEnd && !dismissed);
+  }, { threshold: 0.12 });
+  observer.observe(footer);
+}
+
 /** Bouwt (of verwijdert) de meeschuivende contactknop, op basis van de instelling bij Instellingen. */
 function renderStickyContact(settings) {
   document.getElementById("sticky-contact")?.remove();
@@ -204,7 +299,7 @@ export async function initLayout() {
   applyColors(settings.colors);
   await renderHeader(settings);
   renderFooter(settings);
-  renderStickyContact(settings);
+  renderEndContact(settings);
   initHeaderScrollEffect();
   return settings;
 }
