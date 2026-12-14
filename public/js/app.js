@@ -168,7 +168,19 @@ function renderBreadcrumb(page, slug) {
   const el = document.getElementById("breadcrumb");
   if (!el) return;
   if (slug === "home") { el.innerHTML = ""; return; }
-  el.innerHTML = `<a href="/">Home</a> / <span aria-current="page">${page.title}</span>`;
+  const title = String(page.title || "Pagina").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+  el.innerHTML = `
+    <a class="breadcrumb__home" href="/" aria-label="Terug naar home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3.5 10.5 8.5-7 8.5 7"/>
+        <path d="M5.5 9.5V20h13V9.5M9.5 20v-6h5v6"/>
+      </svg>
+    </a>
+    <span class="breadcrumb__divider" aria-hidden="true"></span>
+    <span class="breadcrumb__current" aria-current="page">${title}</span>
+  `;
 }
 
 function showNotFound() {
