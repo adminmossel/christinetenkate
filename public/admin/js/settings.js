@@ -13,6 +13,8 @@ let trustBadgeAlt = "";
 let colorHistory = [];
 let currentSavedColors = null;
 let stickyContactLink = null;
+let appleStyle = "none";
+let siteSettings = {};
 
 const DEFAULT_COLORS = { primary: "#2F4A3E", accent: "#E2963F", bg: "#FBF9F4" };
 const MAX_COLOR_HISTORY = 8;
@@ -23,6 +25,8 @@ async function boot() {
 
   const snap = await getDoc(doc(db, "settings", "site"));
   const data = snap.exists() ? snap.data() : {};
+  siteSettings = data;
+  appleStyle = ["mono", "blue"].includes(data.appleStyle) ? data.appleStyle : "none";
 
   document.getElementById("s-siteName").value = data.siteName || "Christine ten Kate";
   document.getElementById("s-logoText").value = data.logoText || "Christine <span>ten Kate</span>";
@@ -71,6 +75,33 @@ async function boot() {
     renderSocialLinks();
   });
   document.getElementById("save-settings-btn").addEventListener("click", save);
+
+  const appleChoice = document.getElementById("apple-style-choice");
+  const applePreview = document.getElementById("apple-style-preview-frame");
+  const appleStatus = document.getElementById("apple-style-status");
+  appleChoice.value = appleStyle === "blue" ? "blue" : "mono";
+  const refreshApplePreview = () => {
+    const preview = appleChoice.value === "blue" ? "blue" : "mono";
+    applePreview.src = `/?applePreview=${preview}#top`;
+  };
+  const refreshAppleStatus = () => {
+    appleStatus.textContent = appleStyle === "none"
+      ? "De oorspronkelijke huisstijl is actief."
+      : `Apple-stijl actief: ${appleStyle === "blue" ? "wit & blauw" : "wit & zwart"}.`;
+  };
+  appleChoice.addEventListener("change", refreshApplePreview);
+  refreshApplePreview();
+  refreshAppleStatus();
+  document.getElementById("apply-apple-style-btn").addEventListener("click", async () => {
+    appleStyle = appleChoice.value === "blue" ? "blue" : "mono";
+    await save();
+    refreshAppleStatus();
+  });
+  document.getElementById("reset-apple-style-btn").addEventListener("click", async () => {
+    appleStyle = "none";
+    await save();
+    refreshAppleStatus();
+  });
 
   const stickyContact = data.stickyContact || { enabled: false, text: "Neem contact op", link: null };
   document.getElementById("sc-enabled").checked = !!stickyContact.enabled;
@@ -194,7 +225,9 @@ async function save() {
     }
     currentSavedColors = newColors;
 
-    await setDoc(doc(db, "settings", "site"), {
+    const nextSettings = {
+      ...siteSettings,
+      appleStyle,
       siteName: document.getElementById("s-siteName").value.trim(),
       logoText: document.getElementById("s-logoText").value.trim(),
       footerText: document.getElementById("s-footerText").value.trim(),
@@ -214,7 +247,9 @@ async function save() {
         text: document.getElementById("sc-text").value.trim() || "Neem contact op",
         link: stickyContactLink,
       },
-    });
+    };
+    await setDoc(doc(db, "settings", "site"), nextSettings);
+    siteSettings = nextSettings;
     renderColorHistory();
     showToast("Instellingen opgeslagen.");
   } catch (err) {
