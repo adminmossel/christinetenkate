@@ -34,7 +34,7 @@ window.EditorBridge = {
 };
 
 // ---------------------------------------------------------------
-// Sitebrede Apple-stijl: preview, toepassen en herstellen
+// Voorbeeld van de herstelde oorspronkelijke typografie
 // ---------------------------------------------------------------
 function initTypographyPanel() {
   const frame = $("#rs-typography-preview");
