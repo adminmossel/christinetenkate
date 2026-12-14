@@ -67,6 +67,23 @@ function initBackToTop(enabled) {
   }
 }
 
+/** Laat op de homepage de bestaande blauwe footer als één geheel omhoogkomen.
+ * De footer blijft de echte footer (geen kopie of los contactkaartje).
+ */
+function initFooterReveal(isHome) {
+  const footer = document.getElementById("site-footer");
+  if (!footer) return;
+  footer.classList.remove("is-footer-reveal", "is-footer-revealed");
+  if (!isHome || !("IntersectionObserver" in window)) return;
+
+  footer.classList.add("is-footer-reveal");
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.some((entry) => entry.isIntersecting);
+    footer.classList.toggle("is-footer-revealed", visible);
+  }, { threshold: 0.04, rootMargin: "0px 0px -6% 0px" });
+  observer.observe(footer);
+}
+
 function renderBreadcrumb(page, slug) {
   const el = document.getElementById("breadcrumb");
   if (!el) return;
@@ -132,6 +149,7 @@ async function loadPage() {
     renderBlocks(page.blocks || [], content, mediaMap);
     initContactForms();
     initBackToTop(page.showBackToTop !== false);
+    initFooterReveal(slug === "home");
     hideLoader();
   } catch (err) {
     console.error("Pagina kon niet geladen worden:", err);
