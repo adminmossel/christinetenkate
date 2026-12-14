@@ -993,10 +993,6 @@ function renderReviewsBlock(block) {
   const grid = el("div", "review-grid");
   (block.items || []).forEach((item) => {
     const card = el("figure", "review-card");
-    const rating = clamp(item.rating || 5, 1, 5);
-    const stars = txt("div", "review-card__stars", "★".repeat(rating) + "☆".repeat(5 - rating));
-    stars.setAttribute("aria-hidden", "true");
-    card.appendChild(stars);
     card.appendChild(txt("blockquote", "", item.text));
     if (item.name) {
       const cap = document.createElement("figcaption");
