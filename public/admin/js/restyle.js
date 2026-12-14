@@ -37,60 +37,31 @@ window.EditorBridge = {
 // Sitebrede Apple-stijl: preview, toepassen en herstellen
 // ---------------------------------------------------------------
 function initAppleStylePanel() {
-  const choice = $("#rs-apple-style-choice");
   const frame = $("#rs-apple-style-preview");
   const status = $("#rs-apple-style-status");
-  if (!choice || !frame || !status) return;
+  const apply = $("#rs-apple-style-apply");
+  if (!frame || !status || !apply) return;
 
-  const savedStyle = () => ["mono", "blue"].includes(settingsData.appleStyle) ? settingsData.appleStyle : "none";
   const updateStatus = () => {
-    const active = savedStyle();
-    status.textContent = active === "none"
-      ? "De oorspronkelijke huisstijl is actief."
-      : `Site-uitstraling actief: ${active === "blue" ? "zacht blauw" : "warm & natuurlijk"}.`;
+    status.textContent = "Apple-systeemlettertype actief · oorspronkelijke kleuren en paginathema’s behouden.";
   };
   refreshAppleStyleStatus = updateStatus;
-
-  const updatePreview = () => {
-    const preview = choice.value === "blue" ? "blue" : "mono";
-    frame.src = `/?applePreview=${preview}#top`;
-  };
-  choice.value = savedStyle() === "blue" ? "blue" : "mono";
-  choice.addEventListener("change", updatePreview);
+  frame.src = "/?applePreview=apple#top";
   updateStatus();
-  updatePreview();
 
-  $("#rs-apple-style-apply").addEventListener("click", async () => {
-    const nextStyle = choice.value === "blue" ? "blue" : "mono";
-    if (!confirm(`De stijl “${nextStyle === "blue" ? "zacht blauw" : "warm & natuurlijk"}” toepassen op de hele website? Je kunt dit altijd terugzetten.`)) return;
+  apply.addEventListener("click", async () => {
     try {
-      await setDoc(doc(db, "settings", "site"), { appleStyle: nextStyle }, { merge: true });
-      settingsData = { ...settingsData, appleStyle: nextStyle };
+      await setDoc(doc(db, "settings", "site"), { appleStyle: "apple" }, { merge: true });
+      settingsData = { ...settingsData, appleStyle: "apple" };
       updateStatus();
-      showToast("Nieuwe sitevormgeving toegepast.");
+      showToast("Apple-systeemlettertype ingesteld. De oorspronkelijke kleuren zijn behouden.");
     } catch (err) {
       console.error(err);
-      showToast("Apple-stijl toepassen is niet gelukt.", true);
-    }
-  });
-
-  $("#rs-apple-style-reset").addEventListener("click", async () => {
-    if (!confirm("De oorspronkelijke huisstijl terugzetten op de hele website?")) return;
-    try {
-      await setDoc(doc(db, "settings", "site"), { appleStyle: "none" }, { merge: true });
-      settingsData = { ...settingsData, appleStyle: "none" };
-      updateStatus();
-      showToast("Oorspronkelijke huisstijl hersteld.");
-    } catch (err) {
-      console.error(err);
-      showToast("De oorspronkelijke huisstijl herstellen is niet gelukt.", true);
+      showToast("Apple-systeemlettertype instellen is niet gelukt.", true);
     }
   });
 }
 
-// ---------------------------------------------------------------
-// Analyse per pagina
-// ---------------------------------------------------------------
 function analyse(p) {
   const applied = !!p.preRestyle;
   if (applied) {
