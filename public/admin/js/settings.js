@@ -94,13 +94,13 @@ async function boot() {
   refreshAppleStatus();
   document.getElementById("apply-apple-style-btn").addEventListener("click", async () => {
     appleStyle = appleChoice.value === "blue" ? "blue" : "mono";
-    await save();
-    refreshAppleStatus();
+    const saved = await save();
+    if (saved) refreshAppleStatus();
   });
   document.getElementById("reset-apple-style-btn").addEventListener("click", async () => {
     appleStyle = "none";
-    await save();
-    refreshAppleStatus();
+    const saved = await save();
+    if (saved) refreshAppleStatus();
   });
 
   const stickyContact = data.stickyContact || { enabled: false, text: "Neem contact op", link: null };
@@ -204,7 +204,7 @@ async function save() {
   if (tooLight.length && bg && luminance(bg) > 200) {
     const names = tooLight.map(([name]) => name).join(" en ");
     if (!confirm(`Let op: ${names} ${tooLight.length > 1 ? "zijn" : "is"} bijna wit — knoppen/tekst in die kleur worden dan onzichtbaar op de (ook lichte) achtergrond. Toch opslaan?`)) {
-      return;
+      return false;
     }
   }
   try {
@@ -252,9 +252,11 @@ async function save() {
     siteSettings = nextSettings;
     renderColorHistory();
     showToast("Instellingen opgeslagen.");
+    return true;
   } catch (err) {
     console.error(err);
     showToast("Opslaan mislukt.", true);
+    return false;
   }
 }
 
