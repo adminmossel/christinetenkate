@@ -47,7 +47,7 @@ function initAppleStylePanel() {
     const active = savedStyle();
     status.textContent = active === "none"
       ? "De oorspronkelijke huisstijl is actief."
-      : `Apple-stijl actief: ${active === "blue" ? "wit & blauw" : "wit & zwart"}.`;
+      : `Site-uitstraling actief: ${active === "blue" ? "zacht blauw" : "warm & natuurlijk"}.`;
   };
   refreshAppleStyleStatus = updateStatus;
 
@@ -62,12 +62,12 @@ function initAppleStylePanel() {
 
   $("#rs-apple-style-apply").addEventListener("click", async () => {
     const nextStyle = choice.value === "blue" ? "blue" : "mono";
-    if (!confirm(`De ${nextStyle === "blue" ? "wit-blauwe" : "zwart-witte"} Apple-stijl toepassen op de hele website? Je kunt dit altijd terugzetten.`)) return;
+    if (!confirm(`De stijl “${nextStyle === "blue" ? "zacht blauw" : "warm & natuurlijk"}” toepassen op de hele website? Je kunt dit altijd terugzetten.`)) return;
     try {
       await setDoc(doc(db, "settings", "site"), { appleStyle: nextStyle }, { merge: true });
       settingsData = { ...settingsData, appleStyle: nextStyle };
       updateStatus();
-      showToast("Apple-stijl toegepast op de hele website.");
+      showToast("Nieuwe sitevormgeving toegepast.");
     } catch (err) {
       console.error(err);
       showToast("Apple-stijl toepassen is niet gelukt.", true);
