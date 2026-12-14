@@ -213,7 +213,20 @@ export async function initLayout() {
 function initHeaderScrollEffect() {
   const header = document.getElementById("site-header");
   if (!header) return;
-  const update = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  let ticking = false;
+  let wasScrolled = header.classList.contains("is-scrolled");
+  const update = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      const isScrolled = window.scrollY > 48;
+      if (isScrolled !== wasScrolled) {
+        header.classList.toggle("is-scrolled", isScrolled);
+        wasScrolled = isScrolled;
+      }
+      ticking = false;
+    });
+  };
   update();
   window.addEventListener("scroll", update, { passive: true });
 }
