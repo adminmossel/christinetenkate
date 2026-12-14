@@ -26,9 +26,7 @@ function currentSlug() {
   return path === "" ? "home" : path;
 }
 
-/** Een gekozen globale Apple-preset wint van eventuele losse paginakleuren.
- * De pagina-instellingen blijven opgeslagen en keren terug zodra de preset wordt gereset.
- */
+/** De oorspronkelijke typografie wint van eventuele losse lettertypekeuzes per pagina. */
 function enforceGlobalTypography() {
   // Houd de oorspronkelijke kop- en leesteksttypografie ook op pagina's met een eigen thema vast.
   const displayFont = '"Fraunces", Georgia, serif';
