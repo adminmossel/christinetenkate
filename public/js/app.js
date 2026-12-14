@@ -39,6 +39,9 @@ function enforceGlobalAppleStyle() {
   if (main) {
     [...main.style].forEach((property) => main.style.removeProperty(property));
     main.classList.remove("blk--dark", "blk--light");
+    main.querySelectorAll(".blk--dark, .blk--light").forEach((block) => {
+      block.classList.remove("blk--dark", "blk--light");
+    });
   }
 }
 
@@ -221,8 +224,8 @@ async function loadPage() {
     renderBreadcrumb(page, slug);
     const mediaMap = await fetchMediaMap(collectPageMediaIds(page));
     applyPageTheme(page.theme, mediaMap); // achtergrond, kleuren, lettertype per pagina
-    enforceGlobalAppleStyle();
     renderBlocks(page.blocks || [], content, mediaMap);
+    enforceGlobalAppleStyle();
     initContentReveal();
     initContactForms();
     initBackToTop(page.showBackToTop !== false);
