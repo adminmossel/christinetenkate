@@ -689,8 +689,8 @@ body.has-footer-reveal .site-footer,
 .content-blocks > * + * { margin-top: var(--space-4); }
 .content-blocks > .blk.is-content-reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 620ms ease, transform 700ms cubic-bezier(.2,.8,.2,1);
+  transform: translateY(13px);
+  transition: opacity 620ms ease, transform 720ms cubic-bezier(.2,.75,.2,1);
 }
 .content-blocks > .blk.is-content-reveal.is-content-revealed {
   opacity: 1;
