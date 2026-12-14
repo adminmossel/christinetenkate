@@ -257,9 +257,7 @@ function applyColors(colors) {
   if (colors.bg) root.setProperty("--color-bg", colors.bg);
 }
 
-/** Past de gekozen Apple-achtige sitebrede uitstraling toe.
- * applePreview in de URL is alleen voor de preview in de admin en wijzigt niets in Firestore.
- */
+/** Herstelt de oorspronkelijke sitebrede kop- en leesteksttypografie. */
 function applyOriginalTypography() {
   const root = document.documentElement;
   const displayFont = '"Fraunces", Georgia, serif';
