@@ -98,7 +98,7 @@ async function renderHeader(settings) {
   closeBtn.addEventListener("click", closeMenu);
   // Het menu is een compacte popover: een klik buiten de header sluit hem.
   document.addEventListener("click", (e) => {
-    if (!header.contains(e.target)) closeMenu();
+    if (!more.contains(e.target) && !toggle.contains(e.target)) closeMenu();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
@@ -274,6 +274,11 @@ function applyAppleStyle(style) {
   const palette = palettes[style];
   if (!palette) {
     delete root.dataset.appleStyle;
+    [
+      "--color-bg", "--color-bg-soft", "--color-ink", "--color-ink-soft",
+      "--color-primary", "--color-primary-dark", "--color-accent", "--color-accent-soft",
+      "--color-teal", "--color-line", "--color-white", "--font-display", "--font-body"
+    ].forEach((name) => root.style.removeProperty(name));
     return;
   }
   root.dataset.appleStyle = style;
