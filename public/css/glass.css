@@ -960,3 +960,166 @@ h1, h2, h3, h4, h5, h6, .block-reviews__title { color: var(--g-heading); letter-
   .block-reviews .review-grid { grid-template-columns: 1fr; gap: 22px; }
   .block-reviews .review-card { gap: 10px; }
 }
+
+
+/* ---------- Trust Guard: vaste zwevende badge linksonder ---------- */
+.tgBanner {
+  position: fixed !important;
+  left: 16px !important;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 999999 !important;
+  display: block !important;
+  width: 86px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+  background: transparent !important;
+  transform: translateZ(0);
+}
+.tgBanner a {
+  display: block !important;
+  width: 100% !important;
+  line-height: 0 !important;
+  pointer-events: auto !important;
+}
+.tgBanner img.tgfloat-inner {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  filter: drop-shadow(0 3px 8px rgba(20, 30, 25, .16));
+}
+@media (max-width: 640px) {
+  .tgBanner {
+    left: 10px !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 70px !important;
+  }
+}
+
+/* ---------- Foto's verschijnen afzonderlijk en direct wanneer ze in beeld komen ---------- */
+#page-content img.is-image-reveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(.99);
+  transition:
+    opacity 560ms ease,
+    transform 720ms cubic-bezier(.2,.75,.2,1);
+}
+#page-content img.is-image-reveal.is-image-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ---------- Een fijne lijn tekent zich onder hoofdkoppen ---------- */
+#page-content .blk h1.block-heading,
+#page-content .blk h2.block-heading {
+  position: relative;
+  padding-bottom: .14em;
+}
+#page-content .blk h1.block-heading::after,
+#page-content .blk h2.block-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -.08em;
+  width: 44px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 620ms cubic-bezier(.2,.75,.2,1);
+}
+#page-content .blk.is-content-revealed h1.block-heading::after,
+#page-content .blk.is-content-revealed h2.block-heading::after {
+  transform: scaleX(1);
+}
+#page-content .blk h1.block-heading.align-center::after,
+#page-content .blk h2.block-heading.align-center::after {
+  left: calc(50% - 22px);
+  transform-origin: center;
+}
+#page-content .blk.is-content-revealed h1.block-heading.align-center::after,
+#page-content .blk.is-content-revealed h2.block-heading.align-center::after {
+  transform: scaleX(1);
+}
+#page-content .blk h1.block-heading.align-right::after,
+#page-content .blk h2.block-heading.align-right::after {
+  left: auto;
+  right: 0;
+  transform-origin: right center;
+}
+#page-content .blk.is-content-revealed h1.block-heading.align-right::after,
+#page-content .blk.is-content-revealed h2.block-heading.align-right::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Knoppen krijgen een kleine, tastbare hover-reactie ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #page-content a.btn,
+  #page-content button.btn,
+  .site-header .nav-toggle,
+  .back-to-top,
+  .sticky-contact {
+    transition:
+      transform 220ms cubic-bezier(.2,.8,.2,1),
+      box-shadow 240ms ease,
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+  #page-content a.btn:hover,
+  #page-content button.btn:hover,
+  .site-header .nav-toggle:hover,
+  .back-to-top:hover,
+  .sticky-contact:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(31, 46, 39, .14);
+  }
+  #page-content a.btn:active,
+  #page-content button.btn:active,
+  .site-header .nav-toggle:active,
+  .back-to-top:active,
+  .sticky-contact:active {
+    transform: translateY(0) scale(.985);
+  }
+}
+
+/* ---------- Zachte overgang tussen pagina's in browsers met View Transitions ---------- */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: v13-page-out 140ms ease both;
+}
+::view-transition-new(root) {
+  animation: v13-page-in 280ms cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes v13-page-out {
+  to { opacity: 0; }
+}
+@keyframes v13-page-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-content img.is-image-reveal,
+  #page-content img.is-image-reveal.is-image-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  #page-content .blk h1.block-heading::after,
+  #page-content .blk h2.block-heading::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
