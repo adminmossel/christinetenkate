@@ -213,14 +213,14 @@ function renderEndContact(settings) {
   links.className = "end-contact-card__links";
   if (settings.phone) {
     const phone = document.createElement("a");
-    phone.href = `tel:${settings.phone.replace(/[^\\d+]/g, "")}`;
+    phone.href = `tel:${settings.phone.replace(/[^\d+]/g, "")}`;
     phone.textContent = settings.phone;
     phone.setAttribute("aria-label", `Bel ${settings.phone}`);
     links.appendChild(phone);
   }
   if (settings.mobilePhone && settings.mobilePhone !== settings.phone) {
     const mobile = document.createElement("a");
-    mobile.href = `tel:${settings.mobilePhone.replace(/[^\\d+]/g, "")}`;
+    mobile.href = `tel:${settings.mobilePhone.replace(/[^\d+]/g, "")}`;
     mobile.textContent = settings.mobilePhone;
     mobile.setAttribute("aria-label", `Bel ${settings.mobilePhone}`);
     links.appendChild(mobile);
@@ -236,7 +236,7 @@ function renderEndContact(settings) {
   const sc = settings.stickyContact;
   const actionUrl = sc?.enabled && sc.link?.value
     ? resolveLink(sc.link)
-    : (settings.email ? `mailto:${settings.email}` : (settings.phone ? `tel:${settings.phone.replace(/[^\\d+]/g, "")}` : ""));
+    : (settings.email ? `mailto:${settings.email}` : (settings.phone ? `tel:${settings.phone.replace(/[^\d+]/g, "")}` : ""));
   if (actionUrl) {
     const action = document.createElement("a");
     action.className = "end-contact-card__action";
