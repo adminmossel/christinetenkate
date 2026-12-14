@@ -36,10 +36,15 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <button type="button" id="back-to-top" class="back-to-top" aria-label="Terug naar boven" hidden>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
-    <span>Naar boven</span>
-  </button>
+  <div class="back-to-top-dock" id="back-to-top-dock" hidden>
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Terug naar boven">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      <span>Naar boven</span>
+    </button>
+    <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Leesvoortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span id="reading-progress-fill"></span>
+    </div>
+  </div>
 
   <script>
     // Trust Guard badge: één centrale integratie voor alle publieke pagina's.
