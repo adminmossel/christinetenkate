@@ -35,9 +35,8 @@ function buildMenuItem(item, index = 0) {
     a.setAttribute("aria-current", "page");
   }
   a.innerHTML = `
-    ${menuIcon(item)}
     <span class="main-nav__item-label">${item.label}</span>
-    <svg class="main-nav__item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    <svg class="main-nav__item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
   `;
   li.appendChild(a);
 
@@ -65,7 +64,7 @@ async function renderHeader(settings) {
         <ul class="site-header__pinned" id="site-header-pinned"></ul>
       </div>
       <div class="site-search" data-search-root></div>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav-more" aria-label="Menu">
+      <button class="nav-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="main-nav-more" aria-label="Menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         <span>Menu</span>
       </button>
@@ -73,7 +72,7 @@ async function renderHeader(settings) {
     <div class="main-nav__more" id="main-nav-more">
       <div class="main-nav__panel">
         <div class="main-nav__panel-head">
-          <span class="main-nav__panel-title">${settings.logoText ? settings.logoText.replace(/<[^>]*>/g, "") : "Menu"}</span>
+          <span class="main-nav__panel-title">Alle pagina’s</span>
           <button type="button" class="main-nav__close" aria-label="Menu sluiten">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
           </button>
@@ -97,9 +96,10 @@ async function renderHeader(settings) {
     toggle.classList.toggle("is-open", isOpen);
   });
   closeBtn.addEventListener("click", closeMenu);
-  // Klikken op de donkere achtergrond zelf (niet op het menupaneel erin)
-  // sluit het uitklapmenu.
-  more.addEventListener("click", (e) => { if (e.target === more) closeMenu(); });
+  // Het menu is een compacte popover: een klik buiten de header sluit hem.
+  document.addEventListener("click", (e) => {
+    if (!header.contains(e.target)) closeMenu();
+  });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
   try {
@@ -253,22 +253,22 @@ function applyAppleStyle(style) {
   const root = document.documentElement;
   const palettes = {
     mono: {
-      "--color-bg": "#F5F5F7", "--color-bg-soft": "#E8E8ED",
-      "--color-ink": "#1D1D1F", "--color-ink-soft": "#6E6E73",
-      "--color-primary": "#1D1D1F", "--color-primary-dark": "#000000",
-      "--color-accent": "#424245", "--color-accent-soft": "#E8E8ED",
-      "--color-teal": "#86868B", "--color-line": "#D2D2D7", "--color-white": "#FFFFFF",
-      "--font-display": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-      "--font-body": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+      "--color-bg": "#F7F5F0", "--color-bg-soft": "#EEEAE2",
+      "--color-ink": "#292A26", "--color-ink-soft": "#6C6C63",
+      "--color-primary": "#405448", "--color-primary-dark": "#2D3C33",
+      "--color-accent": "#B77D5C", "--color-accent-soft": "#EAD9CC",
+      "--color-teal": "#82968B", "--color-line": "#E1DCD2", "--color-white": "#FFFEFB",
+      "--font-display": '"Lora", Georgia, serif',
+      "--font-body": '"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     },
     blue: {
-      "--color-bg": "#F5F8FC", "--color-bg-soft": "#EAF2FC",
-      "--color-ink": "#1D1D1F", "--color-ink-soft": "#5F6875",
-      "--color-primary": "#0066CC", "--color-primary-dark": "#004C99",
-      "--color-accent": "#0071E3", "--color-accent-soft": "#DCEBFA",
-      "--color-teal": "#5B8CC7", "--color-line": "#D8E1EC", "--color-white": "#FFFFFF",
-      "--font-display": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-      "--font-body": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+      "--color-bg": "#F3F6F7", "--color-bg-soft": "#E8EEF0",
+      "--color-ink": "#26333A", "--color-ink-soft": "#66757B",
+      "--color-primary": "#315F72", "--color-primary-dark": "#244958",
+      "--color-accent": "#B47F68", "--color-accent-soft": "#F0DDD3",
+      "--color-teal": "#7D9FAA", "--color-line": "#D9E2E4", "--color-white": "#FFFEFC",
+      "--font-display": '"Lora", Georgia, serif',
+      "--font-body": '"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     }
   };
   const palette = palettes[style];
