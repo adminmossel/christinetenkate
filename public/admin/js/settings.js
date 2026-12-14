@@ -93,14 +93,18 @@ async function boot() {
   refreshApplePreview();
   refreshAppleStatus();
   document.getElementById("apply-apple-style-btn").addEventListener("click", async () => {
+    const previousStyle = appleStyle;
     appleStyle = appleChoice.value === "blue" ? "blue" : "mono";
     const saved = await save();
     if (saved) refreshAppleStatus();
+    else appleStyle = previousStyle;
   });
   document.getElementById("reset-apple-style-btn").addEventListener("click", async () => {
+    const previousStyle = appleStyle;
     appleStyle = "none";
     const saved = await save();
     if (saved) refreshAppleStatus();
+    else appleStyle = previousStyle;
   });
 
   const stickyContact = data.stickyContact || { enabled: false, text: "Neem contact op", link: null };
