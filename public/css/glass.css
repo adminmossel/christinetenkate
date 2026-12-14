@@ -440,28 +440,7 @@ h1, h2, h3, h4, h5, h6, .block-reviews__title { color: var(--g-heading); letter-
 }
 
 /* ---------- Apple-systeemtypografie, met behoud van de originele huisstijl ---------- */
-html[data-apple-font] body,
-html[data-apple-font] h1,
-html[data-apple-font] h2,
-html[data-apple-font] h3,
-html[data-apple-font] h4,
-html[data-apple-font] h5,
-html[data-apple-font] h6,
-html[data-apple-font] button,
-html[data-apple-font] input,
-html[data-apple-font] textarea,
-html[data-apple-font] select {
-  font-family: var(--font-body) !important;
-}
-html[data-apple-font] h1,
-html[data-apple-font] h2,
-html[data-apple-font] h3,
-html[data-apple-font] h4,
-html[data-apple-font] h5,
-html[data-apple-font] h6 {
-  letter-spacing: -.025em;
-  font-weight: 650;
-}
+/* De oorspronkelijke kop- en leesteksttypografie volgt de design tokens. */
 
 /* ---------- Kleine, beheerste micro-animaties ---------- */
 
@@ -707,4 +686,186 @@ html[data-apple-font] h6 {
     transition: none;
   }
   .main-nav__panel { animation: none; }
+}
+
+
+/* ---------- Ruimer menu dat zichtbaar openvouwt vanuit de menuknop ---------- */
+.main-nav__more {
+  width: min(360px, calc(100vw - 28px));
+  top: calc(100% + 9px);
+  right: 16px;
+}
+.main-nav__panel {
+  max-height: min(76vh, 640px);
+  border-radius: 15px;
+  border-color: color-mix(in srgb, var(--color-primary) 16%, var(--color-line));
+  box-shadow: 0 18px 48px rgba(31, 46, 39, .18);
+  transform-origin: top right;
+  animation: menu-unfold 340ms cubic-bezier(.16,.84,.24,1) both;
+}
+.main-nav__more.is-closing .main-nav__panel {
+  animation: menu-fold 180ms cubic-bezier(.4,0,1,1) both;
+}
+.main-nav__panel-head {
+  min-height: 58px;
+  padding: 13px 19px 11px;
+}
+.main-nav__panel-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.main-nav__close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-white) 86%, var(--color-bg));
+}
+.main-nav__close svg { width: 16px; height: 16px; }
+.main-nav__panel-body {
+  max-height: calc(min(76vh, 640px) - 58px);
+  padding: 5px 0 9px;
+}
+.main-nav__list--more a {
+  min-height: 54px;
+  padding: 14px 20px;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.4;
+  border-bottom-color: color-mix(in srgb, var(--color-line) 82%, transparent);
+  transition: background 180ms ease, color 180ms ease, padding-left 180ms ease;
+}
+.main-nav__list--more a:hover { padding-left: 24px; }
+.main-nav__list--more a[aria-current="page"] { font-weight: 600; }
+.main-nav__submenu {
+  margin: 0 0 7px 20px;
+  border-left: 1px solid color-mix(in srgb, var(--color-accent) 48%, var(--color-line));
+}
+.main-nav__submenu a {
+  min-height: 43px;
+  padding: 11px 16px;
+  font-size: 1rem;
+}
+.nav-toggle {
+  min-height: 44px;
+  border-radius: 9px;
+  padding-left: 15px;
+  padding-right: 17px;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 240ms ease;
+}
+.nav-toggle svg {
+  width: 20px;
+  height: 20px;
+  transform: none;
+}
+.nav-toggle svg line {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(.2,.8,.2,1), opacity 150ms ease;
+}
+.nav-toggle.is-open svg line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle.is-open svg line:nth-child(2) { opacity: 0; }
+.nav-toggle.is-open svg line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+@keyframes menu-unfold {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-11deg) scaleY(.88) translateY(-9px);
+  }
+  68% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(1deg) scaleY(1.01) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0) scaleY(1) translateY(0);
+  }
+}
+@keyframes menu-fold {
+  from { opacity: 1; transform: perspective(900px) rotateX(0) scaleY(1); }
+  to { opacity: 0; transform: perspective(900px) rotateX(-8deg) scaleY(.9) translateY(-6px); }
+}
+@media (max-width: 640px) {
+  .main-nav__more {
+    top: calc(100% + 8px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+  .main-nav__panel {
+    max-height: min(76vh, 620px);
+    border-radius: 14px;
+  }
+  .main-nav__panel-body { max-height: calc(76vh - 58px); }
+  .main-nav__list--more a { min-height: 52px; font-size: 1.06rem; }
+  .nav-toggle { min-width: 44px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-nav__panel,
+  .main-nav__more.is-closing .main-nav__panel {
+    animation: none !important;
+  }
+  .nav-toggle svg line { transition: none; }
+}
+
+/* ---------- Opdrachtgevers: rustige, typografische aanbevelingen ---------- */
+.block-reviews__title {
+  margin-bottom: clamp(18px, 2.5vw, 28px);
+  text-align: left !important;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  line-height: 1.15;
+}
+.review-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+.review-card {
+  position: relative;
+  min-width: 0;
+  padding: clamp(22px, 2.7vw, 30px);
+  border: 1px solid color-mix(in srgb, var(--color-line) 82%, transparent);
+  border-left: 4px solid var(--color-accent);
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 82%, transparent);
+  border-radius: 14px;
+  background: var(--card-bg, var(--color-white));
+  box-shadow: 0 8px 24px rgba(31, 46, 39, .055);
+  gap: 12px;
+  transform: none;
+}
+.review-card::before {
+  content: "“";
+  display: block;
+  margin-bottom: -2px;
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  line-height: .72;
+}
+.review-card blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.45vw, 1.24rem);
+  font-style: normal;
+  line-height: 1.55;
+}
+.review-card__stars {
+  margin-bottom: 2px;
+  color: var(--color-accent);
+  font-size: .94rem;
+}
+.review-card figcaption {
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 78%, transparent);
+  font-size: .93rem;
+  line-height: 1.5;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .review-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(31, 46, 39, .09);
+  }
 }
