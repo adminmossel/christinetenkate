@@ -26,6 +26,22 @@ function currentSlug() {
   return path === "" ? "home" : path;
 }
 
+/** Een gekozen globale Apple-preset wint van eventuele losse paginakleuren.
+ * De pagina-instellingen blijven opgeslagen en keren terug zodra de preset wordt gereset.
+ */
+function enforceGlobalAppleStyle() {
+  if (!document.documentElement.dataset.appleStyle) return;
+  const body = document.body;
+  ["background-color", "background-image", "background-size", "background-position", "background-repeat", "background-attachment", "--font-display", "--font-body"]
+    .forEach((property) => body.style.removeProperty(property));
+  [...body.classList].filter((name) => name.startsWith("look-")).forEach((name) => body.classList.remove(name));
+  const main = document.getElementById("page-content");
+  if (main) {
+    [...main.style].forEach((property) => main.style.removeProperty(property));
+    main.classList.remove("blk--dark", "blk--light");
+  }
+}
+
 function applySeo(page) {
   const title = page.seo?.title || page.title;
   document.title = title ? `${title} — Christine ten Kate` : "Christine ten Kate";
@@ -205,6 +221,7 @@ async function loadPage() {
     renderBreadcrumb(page, slug);
     const mediaMap = await fetchMediaMap(collectPageMediaIds(page));
     applyPageTheme(page.theme, mediaMap); // achtergrond, kleuren, lettertype per pagina
+    enforceGlobalAppleStyle();
     renderBlocks(page.blocks || [], content, mediaMap);
     initContentReveal();
     initContactForms();
