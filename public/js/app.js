@@ -53,18 +53,71 @@ function applySeo(page) {
 /** Toont/verbergt de "terug naar boven"-knop; oma kan 'm per pagina uitzetten bij Instellingen in de editor. */
 function initBackToTop(enabled) {
   const btn = document.getElementById("back-to-top");
-  if (!btn) return;
-  if (btn._scrollHandler) { window.removeEventListener("scroll", btn._scrollHandler); btn._scrollHandler = null; }
-  if (!enabled) { btn.hidden = true; btn.classList.remove("is-visible"); return; }
-  btn.hidden = false;
-  const onScroll = () => btn.classList.toggle("is-visible", window.scrollY > 480);
+  const dock = document.getElementById("back-to-top-dock");
+  const progress = document.getElementById("reading-progress");
+  const fill = document.getElementById("reading-progress-fill");
+  if (!btn || !dock) return;
+  if (btn._scrollHandler) {
+    window.removeEventListener("scroll", btn._scrollHandler);
+    window.removeEventListener("resize", btn._scrollHandler);
+    btn._scrollHandler = null;
+  }
+  if (!enabled) {
+    dock.hidden = true;
+    dock.classList.remove("is-visible");
+    return;
+  }
+  dock.hidden = false;
+  const onScroll = () => {
+    dock.classList.toggle("is-visible", window.scrollY > 480);
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const percentage = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    if (fill) fill.style.transform = `scaleX(${percentage / 100})`;
+    if (progress) progress.setAttribute("aria-valuenow", String(Math.round(percentage)));
+  };
   btn._scrollHandler = onScroll;
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
   onScroll();
   if (!btn._clickBound) {
     btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     btn._clickBound = true;
   }
+}
+
+function initScrollFade() {
+  let ticking = false;
+  const update = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      document.body.classList.toggle("has-scroll-fade", window.scrollY > 24);
+      ticking = false;
+    });
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+/** Laat openbare contentblokken rustig binnenkomen zodra ze in beeld verschijnen.
+ * Deze functie draait uitsluitend in de publieke app, niet in de pagina-editor.
+ */
+function initContentReveal() {
+  const container = document.getElementById("page-content");
+  if (!container) return;
+  const blocks = Array.from(container.children).filter((node) => node.classList.contains("blk"));
+  if (!blocks.length || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-content-revealed");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+  blocks.forEach((block) => {
+    block.classList.add("is-content-reveal");
+    observer.observe(block);
+  });
 }
 
 /** Laat op de homepage de bestaande blauwe footer als één geheel omhoogkomen.
@@ -74,13 +127,18 @@ function initFooterReveal(isHome) {
   const footer = document.getElementById("site-footer");
   if (!footer) return;
   footer.classList.remove("is-footer-reveal", "is-footer-revealed");
-  if (!isHome || !("IntersectionObserver" in window)) return;
+  document.body.classList.remove("is-near-footer");
+  if (!("IntersectionObserver" in window)) {
+    if (isHome) footer.classList.add("is-footer-revealed");
+    return;
+  }
 
-  footer.classList.add("is-footer-reveal");
+  if (isHome) footer.classList.add("is-footer-reveal");
   const observer = new IntersectionObserver((entries) => {
-    const visible = entries.some((entry) => entry.isIntersecting);
-    footer.classList.toggle("is-footer-revealed", visible);
-  }, { threshold: 0.04, rootMargin: "0px 0px -6% 0px" });
+    const nearFooter = entries.some((entry) => entry.isIntersecting);
+    document.body.classList.toggle("is-near-footer", nearFooter);
+    if (isHome) footer.classList.toggle("is-footer-revealed", nearFooter);
+  }, { threshold: 0.01, rootMargin: "0px 0px -16% 0px" });
   observer.observe(footer);
 }
 
@@ -118,6 +176,7 @@ function hideLoader() {
 
 async function loadPage() {
   const slug = currentSlug();
+  document.body.classList.toggle("page-home", slug === "home");
   const content = document.getElementById("page-content");
 
   try {
@@ -147,6 +206,7 @@ async function loadPage() {
     const mediaMap = await fetchMediaMap(collectPageMediaIds(page));
     applyPageTheme(page.theme, mediaMap); // achtergrond, kleuren, lettertype per pagina
     renderBlocks(page.blocks || [], content, mediaMap);
+    initContentReveal();
     initContactForms();
     initBackToTop(page.showBackToTop !== false);
     initFooterReveal(slug === "home");
@@ -163,6 +223,7 @@ async function loadPage() {
 // toegepast zijn vóórdat de pagina-inhoud verschijnt — anders flitst de
 // pagina heel even in de standaardkleuren.
 await initLayout();
+initScrollFade();
 initCookieBanner();
 trackVisit();
 loadPage();
