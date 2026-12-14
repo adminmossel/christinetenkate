@@ -29,14 +29,14 @@ function currentSlug() {
 /** Een gekozen globale Apple-preset wint van eventuele losse paginakleuren.
  * De pagina-instellingen blijven opgeslagen en keren terug zodra de preset wordt gereset.
  */
-function enforceGlobalAppleStyle() {
-  // Behoud de originele kleuren, pagina-achtergronden en kleurtonen.
-  // Overschrijf alleen eventuele per-pagina lettertypekeuzes met de Apple-systeemtypografie.
-  const font = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif';
-  document.documentElement.style.setProperty("--font-display", font);
-  document.documentElement.style.setProperty("--font-body", font);
-  document.body.style.setProperty("--font-display", font);
-  document.body.style.setProperty("--font-body", font);
+function enforceGlobalTypography() {
+  // Houd de oorspronkelijke kop- en leesteksttypografie ook op pagina's met een eigen thema vast.
+  const displayFont = '"Fraunces", Georgia, serif';
+  const bodyFont = '"Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  document.documentElement.style.setProperty("--font-display", displayFont);
+  document.documentElement.style.setProperty("--font-body", bodyFont);
+  document.body.style.setProperty("--font-display", displayFont);
+  document.body.style.setProperty("--font-body", bodyFont);
 }
 
 function applySeo(page) {
@@ -234,7 +234,7 @@ async function loadPage() {
     const mediaMap = await fetchMediaMap(collectPageMediaIds(page));
     applyPageTheme(page.theme, mediaMap); // achtergrond, kleuren, lettertype per pagina
     renderBlocks(page.blocks || [], content, mediaMap);
-    enforceGlobalAppleStyle();
+    enforceGlobalTypography();
     initContentReveal();
     initContactForms();
     initBackToTop(page.showBackToTop !== false);
