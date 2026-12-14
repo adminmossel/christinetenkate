@@ -205,6 +205,9 @@ export async function initLayout() {
     console.error("Site-instellingen konden niet geladen worden:", err);
   }
   applyColors(settings.colors);
+  const previewStyle = new URLSearchParams(location.search).get("applePreview");
+  const selectedStyle = ["mono", "blue"].includes(previewStyle) ? previewStyle : settings.appleStyle;
+  applyAppleStyle(selectedStyle);
   await renderHeader(settings);
   renderFooter(settings);
   renderStickyContact(settings);
@@ -241,6 +244,41 @@ function applyColors(colors) {
   if (colors.primary) { root.setProperty("--color-primary", colors.primary); root.setProperty("--color-primary-dark", shade(colors.primary, -18)); }
   if (colors.accent) { root.setProperty("--color-accent", colors.accent); root.setProperty("--color-accent-soft", shade(colors.accent, 55)); }
   if (colors.bg) root.setProperty("--color-bg", colors.bg);
+}
+
+/** Past de gekozen Apple-achtige sitebrede uitstraling toe.
+ * applePreview in de URL is alleen voor de preview in de admin en wijzigt niets in Firestore.
+ */
+function applyAppleStyle(style) {
+  const root = document.documentElement;
+  const palettes = {
+    mono: {
+      "--color-bg": "#F5F5F7", "--color-bg-soft": "#E8E8ED",
+      "--color-ink": "#1D1D1F", "--color-ink-soft": "#6E6E73",
+      "--color-primary": "#1D1D1F", "--color-primary-dark": "#000000",
+      "--color-accent": "#424245", "--color-accent-soft": "#E8E8ED",
+      "--color-teal": "#86868B", "--color-line": "#D2D2D7", "--color-white": "#FFFFFF",
+      "--font-display": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "--font-body": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    },
+    blue: {
+      "--color-bg": "#F5F8FC", "--color-bg-soft": "#EAF2FC",
+      "--color-ink": "#1D1D1F", "--color-ink-soft": "#5F6875",
+      "--color-primary": "#0066CC", "--color-primary-dark": "#004C99",
+      "--color-accent": "#0071E3", "--color-accent-soft": "#DCEBFA",
+      "--color-teal": "#5B8CC7", "--color-line": "#D8E1EC", "--color-white": "#FFFFFF",
+      "--font-display": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "--font-body": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    }
+  };
+  const palette = palettes[style];
+  if (!palette) {
+    delete root.dataset.appleStyle;
+    return;
+  }
+  root.dataset.appleStyle = style;
+  Object.entries(palette).forEach(([name, value]) => root.style.setProperty(name, value));
+  root.style.setProperty("--color-primary-dark", palette["--color-primary-dark"]);
 }
 
 /** Maakt een hexkleur lichter (positief percentage) of donkerder (negatief), voor afgeleide tinten. */
