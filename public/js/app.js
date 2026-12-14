@@ -131,6 +131,27 @@ function initContentReveal() {
   });
 }
 
+/** Laat foto's afzonderlijk verschijnen zodra ze in beeld komen. */
+function initImageReveal() {
+  const container = document.getElementById("page-content");
+  if (!container || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const images = Array.from(container.querySelectorAll("img"));
+  if (!images.length || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-image-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -5% 0px" });
+
+  images.forEach((img) => {
+    img.classList.add("is-image-reveal");
+    observer.observe(img);
+  });
+}
+
 /** Laat de echte footer op iedere openbare pagina rustig omhoogschuiven.
  * De footer blijft zichtbaar tijdens de beweging: zo flitst er geen wit vlak tussendoor.
  */
@@ -234,6 +255,7 @@ async function loadPage() {
     renderBlocks(page.blocks || [], content, mediaMap);
     enforceGlobalTypography();
     initContentReveal();
+    initImageReveal();
     initContactForms();
     initBackToTop(page.showBackToTop !== false);
     initFooterReveal();
