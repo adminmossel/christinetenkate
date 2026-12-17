@@ -20,12 +20,25 @@ function menuIcon(item) {
   return key ? menuIconSvg(key, "main-nav__item-icon") : "";
 }
 
+/** Houdt de voorbeeldmodus actief wanneer je tijdens het bekijken door de website navigeert. */
+function withRedesignPreview(path) {
+  if (new URLSearchParams(location.search).get("redesignPreview") !== "1") return path;
+  try {
+    const url = new URL(path, location.origin);
+    if (url.origin !== location.origin) return path;
+    url.searchParams.set("redesignPreview", "1");
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return path;
+  }
+}
+
 function buildMenuItem(item, index = 0) {
   const li = document.createElement("li");
   li.className = "main-nav__item";
   li.style.setProperty("--stagger", index);
   const a = document.createElement("a");
-  a.href = item.type === "external" ? normalizeExternalUrl(item.url) : `/${(item.slug || "").replace(/^\//, "")}`;
+  a.href = item.type === "external" ? normalizeExternalUrl(item.url) : withRedesignPreview(`/${(item.slug || "").replace(/^\//, "")}`);
   if (item.type === "external") {
     a.target = "_blank";
     a.rel = "noopener";
@@ -53,7 +66,7 @@ async function renderHeader(settings) {
   header.innerHTML = `
     <div class="site-header__island">
       <div class="site-header__start">
-        <a class="site-logo" href="/">
+        <a class="site-logo" href="${withRedesignPreview("/")}">
           ${settings.logoUrl
             ? `<img src="${settings.logoUrl}" alt="${settings.siteName || "Christine ten Kate"}" class="site-logo__img">`
             : (settings.logoText || "Christine <span>ten Kate</span>")}
@@ -126,7 +139,7 @@ async function renderHeader(settings) {
     pinnedItems.forEach((item) => {
       const li = document.createElement("li");
       const a = document.createElement("a");
-      a.href = item.type === "external" ? normalizeExternalUrl(item.url) : `/${(item.slug || "").replace(/^\//, "")}`;
+      a.href = item.type === "external" ? normalizeExternalUrl(item.url) : withRedesignPreview(`/${(item.slug || "").replace(/^\//, "")}`);
       if (item.type === "external") { a.target = "_blank"; a.rel = "noopener"; }
       a.textContent = item.label;
       const currentSlug = location.pathname.replace(/^\/|\/$/g, "") || "home";
@@ -183,7 +196,7 @@ function renderFooter(settings) {
     </div>
     <div class="site-footer__bottom">
       © ${new Date().getFullYear()} ${settings.siteName || "Christine ten Kate"} —
-      <a href="/privacy-policy">Privacybeleid</a> ·
+      <a href="${withRedesignPreview("/privacy-policy")}">Privacybeleid</a> ·
       <a href="/algemene-voorwaarden">Algemene voorwaarden</a>
     </div>
   `;
@@ -218,6 +231,7 @@ export async function initLayout() {
     console.error("Site-instellingen konden niet geladen worden:", err);
   }
   applyGlobalGlassStyle(settings);
+  applyGlobalRedesignStyle(settings);
   applyColors(settings.colors);
   applyOriginalTypography();
   await renderHeader(settings);
@@ -258,6 +272,14 @@ function applyGlobalGlassStyle(settings) {
 }
 
 /** Overschrijft de standaardkleuren uit tokens.css met de kleuren die oma in Instellingen heeft gekozen. */
+/** Activeert het alternatieve ontwerp alleen wanneer het is opgeslagen of expliciet als voorbeeld wordt geopend. */
+function applyGlobalRedesignStyle(settings) {
+  const preview = new URLSearchParams(location.search).get("redesignPreview") === "1";
+  const enabled = preview || settings.redesignLayoutEnabled === true;
+  document.body.classList.toggle("global-redesign", enabled);
+  document.body.classList.toggle("redesign-preview", preview);
+}
+
 function applyColors(colors) {
   if (!colors) return;
   const root = document.documentElement.style;
