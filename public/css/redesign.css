@@ -1005,3 +1005,320 @@ body.redesign-preview::after {
     gap: 28px;
   }
 }
+
+
+/* ==========================================================
+   Extra merklaag — rood en blauw uit het logo als tweede accent.
+   De warme bestaande huisstijl blijft de basis; deze tinten zorgen
+   voor herkenning in details, navigatie en kaarten.
+   ========================================================== */
+body.global-redesign {
+  --rd-logo-red: #BF545B;
+  --rd-logo-blue: #356A9B;
+  --rd-logo-red-soft: #F7E7E8;
+  --rd-logo-blue-soft: #E8F0F7;
+}
+body.global-redesign .site-header__island::after {
+  height: 3px;
+  opacity: .92;
+  background: linear-gradient(90deg, var(--rd-logo-red) 0%, var(--rd-logo-red) 47%, var(--rd-logo-blue) 53%, var(--rd-logo-blue) 100%);
+}
+body.global-redesign .site-header__pinned a::after,
+body.global-redesign .main-nav__list a::after {
+  background: linear-gradient(90deg, var(--rd-logo-red), var(--rd-logo-blue));
+}
+body.global-redesign .nav-toggle {
+  background: var(--rd-logo-blue);
+  box-shadow: inset -4px 0 0 rgba(191,84,91,.9);
+}
+body.global-redesign .nav-toggle:hover { background: var(--color-primary-dark); }
+body.global-redesign .main-nav__item-icon,
+body.global-redesign .main-nav__item-arrow { color: var(--rd-logo-red); }
+body.global-redesign .site-logo span { color: var(--rd-logo-red); }
+body.global-redesign .site-footer {
+  background:
+    linear-gradient(105deg, rgba(53,106,155,.22), transparent 44%),
+    linear-gradient(0deg, rgba(191,84,91,.12), transparent 54%),
+    var(--color-primary);
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(90deg, var(--rd-logo-red), var(--rd-logo-blue)) 1;
+}
+
+/* Tekst wordt beter scanbaar: smallere leesmaat, meer tussenruimte,
+   duidelijke kop-hierarchie en geen eindeloze volle-regelblokken. */
+body.global-redesign .block-text {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+body.global-redesign .block-text > p,
+body.global-redesign .image-text__body > p,
+body.global-redesign .cta__text,
+body.global-redesign .hero__lead,
+body.global-redesign .banner__lead {
+  max-width: 61ch;
+  line-height: 1.78;
+}
+body.global-redesign .block-text > p + p { margin-top: .9rem; }
+body.global-redesign .block-heading-wrap { max-width: 900px; }
+body.global-redesign .block-heading-wrap .eyebrow,
+body.global-redesign .eyebrow {
+  color: var(--rd-logo-red);
+  letter-spacing: .13em;
+  font-size: .73rem;
+  font-weight: 750;
+}
+body.global-redesign .block-heading-wrap .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  margin: 0 9px 3px 0;
+  background: linear-gradient(90deg, var(--rd-logo-red), var(--rd-logo-blue));
+}
+body.global-redesign .block-heading {
+  text-wrap: balance;
+  letter-spacing: -.035em;
+}
+body.global-redesign .blk--boxed {
+  border: 1px solid color-mix(in srgb, var(--color-line) 72%, white);
+  box-shadow: 0 12px 34px rgba(31,46,39,.07);
+}
+body.global-redesign .blk--boxed > .blk__inner { padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(24px, 4vw, 48px); }
+body.global-redesign .blk--boxed::before {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rd-logo-red) 0 44%, var(--rd-logo-blue) 56% 100%);
+  pointer-events: none;
+}
+body.global-redesign .blk--rule > .blk__inner::before {
+  border: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rd-logo-red), var(--rd-logo-blue), transparent 78%);
+}
+
+/* Meer karakter in kaarten en voordelen, zonder de bestaande inhoud te wijzigen. */
+body.global-redesign .tile-grid { gap: clamp(14px, 2vw, 24px); }
+body.global-redesign .tile {
+  position: relative;
+  min-height: 205px;
+  padding: clamp(21px, 2.7vw, 30px);
+  border: 1px solid #E8E2D6;
+  border-top: 3px solid var(--rd-logo-blue);
+  border-radius: 17px;
+  background:
+    radial-gradient(170px 130px at 100% 0%, var(--rd-logo-blue-soft), transparent 76%),
+    #fff;
+  box-shadow: 0 8px 26px rgba(31,46,39,.055);
+}
+body.global-redesign .tile:nth-child(2n) {
+  border-top-color: var(--rd-logo-red);
+  background:
+    radial-gradient(170px 130px at 100% 0%, var(--rd-logo-red-soft), transparent 76%),
+    #fff;
+}
+body.global-redesign .tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(31,46,39,.10);
+}
+body.global-redesign .tile h3,
+body.global-redesign .card__body h3,
+body.global-redesign .feature h3 { text-wrap: balance; }
+body.global-redesign .tile a,
+body.global-redesign .card__link { color: var(--rd-logo-blue); }
+body.global-redesign .cards--raised .card,
+body.global-redesign .cards--outline .card,
+body.global-redesign .cards--blocks .card {
+  border: 1px solid rgba(220,213,195,.8);
+  border-radius: 17px;
+  box-shadow: 0 8px 25px rgba(31,46,39,.06);
+  background: #fff;
+}
+body.global-redesign .cards--raised .card:hover,
+body.global-redesign .cards--blocks .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(31,46,39,.1);
+}
+body.global-redesign .cards--blocks .card:nth-child(4n+1) { background: linear-gradient(150deg, var(--rd-logo-blue-soft), #fff 58%); }
+body.global-redesign .cards--blocks .card:nth-child(4n+2) { background: linear-gradient(150deg, var(--color-accent-soft), #fff 58%); }
+body.global-redesign .cards--blocks .card:nth-child(4n+3) { background: linear-gradient(150deg, var(--rd-logo-red-soft), #fff 58%); }
+body.global-redesign .cards--blocks .card:nth-child(4n+4) { background: linear-gradient(150deg, #F1ECDF, #fff 58%); }
+body.global-redesign .card__body { padding: clamp(19px, 2.4vw, 27px); }
+body.global-redesign .card__img { aspect-ratio: 16/9; }
+body.global-redesign .features { gap: 16px; }
+body.global-redesign .feature {
+  height: 100%;
+  padding: 23px 21px;
+  border: 1px solid rgba(220,213,195,.86);
+  border-radius: 16px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 6px 20px rgba(31,46,39,.04);
+}
+body.global-redesign .feature__icon {
+  width: 46px; height: 46px;
+  border-radius: 14px;
+  color: var(--rd-logo-blue);
+  background: var(--rd-logo-blue-soft);
+}
+body.global-redesign .feature:nth-child(2n) .feature__icon {
+  color: var(--rd-logo-red);
+  background: var(--rd-logo-red-soft);
+}
+body.global-redesign .step {
+  padding: 22px 20px;
+  border: 1px solid rgba(220,213,195,.86);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgba(31,46,39,.045);
+}
+body.global-redesign .step__num {
+  background: var(--rd-logo-blue);
+  box-shadow: 0 0 0 6px var(--rd-logo-blue-soft);
+  margin: 0 0 19px 6px;
+}
+body.global-redesign .step:nth-child(2n) .step__num {
+  background: var(--rd-logo-red);
+  box-shadow: 0 0 0 6px var(--rd-logo-red-soft);
+}
+body.global-redesign .price-card,
+body.global-redesign .contact-card,
+body.global-redesign .hours {
+  border-radius: 17px;
+  border-color: rgba(220,213,195,.88);
+  box-shadow: 0 8px 24px rgba(31,46,39,.055);
+}
+body.global-redesign .price-card--highlight { border-color: var(--rd-logo-red); }
+body.global-redesign .price-card__badge { background: var(--rd-logo-red); }
+body.global-redesign .price-card__amount { color: var(--rd-logo-blue); }
+
+/* Lijsten, citaten, veelgestelde vragen en tabbladen als rustige losse onderdelen. */
+body.global-redesign .block-list { gap: 12px 20px; }
+body.global-redesign .block-list li {
+  padding: 12px 14px;
+  border: 1px solid rgba(220,213,195,.78);
+  border-radius: 12px;
+  background: rgba(255,255,255,.76);
+}
+body.global-redesign .block-list__icon {
+  color: var(--rd-logo-blue);
+  background: var(--rd-logo-blue-soft);
+}
+body.global-redesign .block-list li:nth-child(2n) .block-list__icon {
+  color: var(--rd-logo-red);
+  background: var(--rd-logo-red-soft);
+}
+body.global-redesign .callout {
+  border: 1px solid rgba(220,213,195,.8);
+  border-left: 4px solid var(--rd-logo-blue);
+  border-radius: 14px;
+  background: linear-gradient(110deg, var(--rd-logo-blue-soft), #fff 72%);
+  box-shadow: 0 7px 20px rgba(31,46,39,.035);
+}
+body.global-redesign .callout--tip {
+  border-left-color: var(--rd-logo-red);
+  background: linear-gradient(110deg, var(--rd-logo-red-soft), #fff 72%);
+}
+body.global-redesign .callout__icon { color: var(--rd-logo-blue); }
+body.global-redesign .callout--tip .callout__icon { color: var(--rd-logo-red); }
+body.global-redesign .block-quote--classic,
+body.global-redesign .block-quote--big {
+  position: relative;
+  border-radius: 16px;
+}
+body.global-redesign .block-quote--classic {
+  padding: 26px 28px;
+  border-left: 4px solid var(--rd-logo-blue);
+  background: var(--rd-logo-blue-soft);
+}
+body.global-redesign .block-quote--classic::before { color: var(--rd-logo-blue); }
+body.global-redesign .block-quote--big::before {
+  background: linear-gradient(90deg, var(--rd-logo-red), var(--rd-logo-blue));
+}
+body.global-redesign .block-faq--cards details {
+  border: 1px solid rgba(220,213,195,.88);
+  border-radius: 13px;
+  padding: 17px 19px;
+  box-shadow: 0 5px 16px rgba(31,46,39,.035);
+  background: #fff;
+}
+body.global-redesign .block-faq details[open] {
+  border-color: color-mix(in srgb, var(--rd-logo-blue) 38%, var(--color-line));
+}
+body.global-redesign .block-faq summary {
+  color: var(--color-primary);
+  font-weight: 650;
+}
+body.global-redesign .block-tabs__list { gap: 8px; border-bottom: 1px solid var(--color-line); }
+body.global-redesign .block-tabs__tab {
+  border-radius: 10px 10px 0 0;
+  padding: 11px 17px;
+}
+body.global-redesign .block-tabs__tab.is-active {
+  color: var(--rd-logo-blue);
+  border-bottom-color: var(--rd-logo-red);
+  background: rgba(255,255,255,.65);
+}
+body.global-redesign .block-tabs__panel {
+  border: 1px solid var(--color-line);
+  border-top: 0;
+  background: rgba(255,255,255,.75);
+}
+body.global-redesign .block-table {
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  overflow: auto;
+  background: #fff;
+}
+body.global-redesign .block-table th { background: var(--rd-logo-blue-soft); color: var(--color-primary); }
+body.global-redesign .block-table.is-striped tr:nth-child(even) td { background: #F9F7F2; }
+body.global-redesign .timeline { border-left-color: var(--rd-logo-blue); }
+body.global-redesign .timeline__item::before { background: var(--rd-logo-red); }
+body.global-redesign .timeline__date { color: var(--rd-logo-blue); }
+
+/* Beeldblokken: consistente uitsnede, zachte randen en meer redactionele rust. */
+body.global-redesign .block-image img,
+body.global-redesign .block-gallery img,
+body.global-redesign .carousel__slide img {
+  border-radius: 15px;
+  box-shadow: 0 10px 28px rgba(31,46,39,.09);
+}
+body.global-redesign .block-gallery { gap: 13px; }
+body.global-redesign .image-text { gap: clamp(24px, 4vw, 58px); align-items: center; }
+body.global-redesign .image-text__media img { border-radius: 18px 18px 62px 18px; }
+body.global-redesign .image-text__body h2 { text-wrap: balance; }
+body.global-redesign .cta {
+  position: relative;
+  max-width: 900px;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid rgba(220,213,195,.75);
+  border-radius: 19px;
+  background:
+    radial-gradient(240px 160px at 100% 0%, var(--rd-logo-blue-soft), transparent 75%),
+    radial-gradient(200px 130px at 0% 100%, var(--rd-logo-red-soft), transparent 75%),
+    #fff;
+  box-shadow: 0 10px 30px rgba(31,46,39,.06);
+}
+body.global-redesign .cta.align-center { margin-left: auto; margin-right: auto; }
+body.global-redesign .cta__title { text-wrap: balance; }
+
+/* Zorgvuldige afwisseling tussen onderdelen, ook op kleinere schermen. */
+@media (min-width: 901px) {
+  body.global-redesign .blk--boxed .block-columns > .block-column {
+    min-width: 0;
+  }
+}
+@media (max-width: 700px) {
+  body.global-redesign .block-text { max-width: none; }
+  body.global-redesign .block-text > p { line-height: 1.72; }
+  body.global-redesign .blk--boxed > .blk__inner { padding-top: 24px; padding-bottom: 24px; }
+  body.global-redesign .block-list li { padding: 11px 12px; }
+  body.global-redesign .feature { padding: 19px 17px; }
+  body.global-redesign .cta { padding: 25px 20px; border-radius: 16px; }
+}
