@@ -226,25 +226,87 @@ function renderTrendChart(docs, numberOfDays) {
   `;
 }
 
-function renderLocationMap(docs) {
+const GEOCODE_CACHE_KEY = "ctk-stats-geo-v1";
+const GEOCODE_CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
+
+function readGeocodeCache() {
+  try {
+    return JSON.parse(localStorage.getItem(GEOCODE_CACHE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+async function resolveCityCoordinates(entries) {
+  const cache = readGeocodeCache();
+  const found = [];
+  let requestsMade = 0;
+
+  for (const [label, count] of entries.slice(0, 8)) {
+    if (!label || label === "Locatie onbekend") continue;
+
+    const cached = cache[label];
+    if (cached && Date.now() - cached.savedAt < GEOCODE_CACHE_TTL
+      && Number.isFinite(cached.lat) && Number.isFinite(cached.lon)) {
+      found.push({ label, count, lat: cached.lat, lon: cached.lon });
+      continue;
+    }
+
+    // Het openbare Photon-demopunt wordt bewust spaarzaam gebruikt:
+    // maximaal acht plaatsnamen en ten minste 1,1 seconde tussen verzoeken.
+    if (requestsMade > 0) await new Promise((resolve) => window.setTimeout(resolve, 1100));
+    requestsMade += 1;
+
+    try {
+      const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(label)}&limit=1&lang=nl`;
+      const response = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!response.ok) continue;
+      const data = await response.json();
+      const coordinates = data.features?.[0]?.geometry?.coordinates;
+      if (!Array.isArray(coordinates) || coordinates.length < 2) continue;
+      const lon = Number(coordinates[0]);
+      const lat = Number(coordinates[1]);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+
+      const point = {
+        label,
+        count,
+        lat: Math.round(lat * 10) / 10,
+        lon: Math.round(lon * 10) / 10,
+      };
+      cache[label] = { lat: point.lat, lon: point.lon, savedAt: Date.now() };
+      found.push(point);
+    } catch (error) {
+      console.warn("Locatie kon niet op de kaart worden geplaatst:", label, error);
+    }
+  }
+
+  try {
+    localStorage.setItem(GEOCODE_CACHE_KEY, JSON.stringify(cache));
+  } catch { /* De kaart blijft werken als lokale opslag niet beschikbaar is. */ }
+  return found;
+}
+
+async function renderLocationMap(docs) {
   const mapElement = document.getElementById("stats-map");
   const note = document.getElementById("stats-map-note");
-  const locations = new Map();
+  const entries = groupCount(docs, locationLabel)
+    .filter(([label]) => label !== "Locatie onbekend")
+    .slice(0, 8);
 
-  docs.forEach((visit) => {
-    const lat = Number(visit.lat);
-    const lon = Number(visit.lon);
-    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
-    const key = `${lat.toFixed(1)},${lon.toFixed(1)}`;
-    const current = locations.get(key) || { lat, lon, count: 0, labels: new Set() };
-    current.count += 1;
-    current.labels.add(locationLabel(visit));
-    locations.set(key, current);
-  });
+  if (!entries.length) {
+    mapElement.innerHTML = `<div class="stats-map__empty"><span aria-hidden="true">⌖</span><strong>Nog geen plaatsgegevens</strong><small>Wanneer bezoekers plaatsinformatie delen via de locatiedienst, verschijnen de globale plaatsen hier.</small></div>`;
+    note.textContent = "Alleen globale plaatsnamen worden gebruikt; nooit een exact adres.";
+    return;
+  }
 
-  if (!locations.size) {
-    mapElement.innerHTML = `<div class="stats-map__empty"><span aria-hidden="true">⌖</span><strong>De kaart vult zich vanzelf</strong><small>Nieuwe bezoeken krijgen een afgeronde locatie. Oude registraties bevatten nog geen coördinaten.</small></div>`;
-    note.textContent = "Alleen globale, afgeronde locaties worden getoond.";
+  mapElement.innerHTML = `<div class="stats-map__empty"><span aria-hidden="true">⌖</span><strong>De kaart wordt opgebouwd</strong><small>De belangrijkste plaatsen worden op de kaart opgezocht. Dit wordt lokaal bewaard zodat het de volgende keer sneller gaat.</small></div>`;
+  note.textContent = "Plaatsen opzoeken…";
+
+  const locations = await resolveCityCoordinates(entries);
+  if (!locations.length) {
+    mapElement.innerHTML = `<div class="stats-map__empty"><strong>Kaartlocaties tijdelijk niet beschikbaar</strong><small>De plaatsentelling blijft hieronder zichtbaar. De kaartdienst reageert mogelijk later weer.</small></div>`;
+    note.textContent = "De globale locatiegegevens konden niet naar kaartpunten worden vertaald.";
     return;
   }
 
@@ -271,15 +333,14 @@ function renderLocationMap(docs) {
       fillColor: "#315f91",
       fillOpacity: 0.72,
     }).addTo(map);
-    const labels = [...location.labels].slice(0, 3).map(escapeHtml).join("<br>");
-    marker.bindPopup(`<strong>${formatNumber(location.count)} sessies</strong><br>${labels}`);
+    marker.bindPopup(`<strong>${formatNumber(location.count)} sessies</strong><br>${escapeHtml(location.label)}<br><small>Globale plaatsindicatie</small>`);
     bounds.push([location.lat, location.lon]);
   });
 
   if (bounds.length === 1) map.setView(bounds[0], 6);
   else map.fitBounds(bounds, { padding: [28, 28], maxZoom: 7 });
   window.setTimeout(() => map.invalidateSize(), 120);
-  note.textContent = `${formatNumber([...locations.values()].reduce((sum, point) => sum + point.count, 0))} bezoeken met globale coördinaten · punten zijn afgerond`;
+  note.textContent = `${formatNumber(locations.reduce((sum, point) => sum + point.count, 0))} bezoeken op de kaart · plaatsniveau, afgerond`;
 }
 
 function escapeHtml(value) {
