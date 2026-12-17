@@ -226,8 +226,57 @@ function renderTrendChart(docs, numberOfDays) {
   `;
 }
 
-const GEOCODE_CACHE_KEY = "ctk-stats-geo-v1";
+const GEOCODE_CACHE_KEY = "ctk-stats-geo-v2";
 const GEOCODE_CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
+
+const COUNTRY_CENTRES = {
+  "netherlands":[52.13,5.29], "nederland":[52.13,5.29],
+  "belgium":[50.50,4.47], "belgië":[50.50,4.47],
+  "germany":[51.16,10.45], "duitsland":[51.16,10.45],
+  "france":[46.23,2.21], "frankrijk":[46.23,2.21],
+  "united kingdom":[55.38,-3.44], "verenigd koninkrijk":[55.38,-3.44],
+  "great britain":[55.38,-3.44], "england":[52.36,-1.17],
+  "spain":[40.46,-3.75], "spanje":[40.46,-3.75],
+  "italy":[41.87,12.57], "italiё":[41.87,12.57], "italië":[41.87,12.57],
+  "sweden":[60.13,18.64], "zweden":[60.13,18.64],
+  "denmark":[56.26,9.50], "denemarken":[56.26,9.50],
+  "norway":[60.47,8.47], "noorwegen":[60.47,8.47],
+  "switzerland":[46.82,8.23], "zwitserland":[46.82,8.23],
+  "austria":[47.52,14.55], "oostenrijk":[47.52,14.55],
+  "poland":[51.92,19.15], "polen":[51.92,19.15],
+  "united states":[39.83,-98.58], "united states of america":[39.83,-98.58],
+  "usa":[39.83,-98.58], "canada":[56.13,-106.35],
+  "ireland":[53.14,-7.69], "ierland":[53.14,-7.69],
+  "portugal":[39.40,-8.22], "luxembourg":[49.82,6.13],
+};
+
+let leafletPromise = null;
+
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(true);
+  if (leafletPromise) return leafletPromise;
+
+  leafletPromise = (async () => {
+    const sources = [
+      "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js",
+      "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    ];
+    for (const source of sources) {
+      const loaded = await new Promise((resolve) => {
+        const script = document.createElement("script");
+        script.src = source;
+        script.async = true;
+        script.onload = () => resolve(Boolean(window.L));
+        script.onerror = () => resolve(false);
+        document.head.appendChild(script);
+      });
+      if (loaded) return true;
+    }
+    return false;
+  })();
+
+  return leafletPromise;
+}
 
 function readGeocodeCache() {
   try {
@@ -237,54 +286,108 @@ function readGeocodeCache() {
   }
 }
 
+function countryFromLocation(label) {
+  return String(label || "").split(",").map((part) => part.trim()).filter(Boolean).at(-1) || "";
+}
+
+function countryFallback(label) {
+  const country = countryFromLocation(label);
+  const coords = COUNTRY_CENTRES[country.toLowerCase()];
+  if (!coords) return null;
+  return { lat: coords[0], lon: coords[1], fallback: true, country };
+}
+
+async function lookupPlace(label) {
+  // Zoek op plaats + land; de volledige regio in de zoekopdracht kan bij
+  // sommige IP-locatiediensten juist tot een lege zoekuitkomst leiden.
+  const parts = String(label).split(",").map((part) => part.trim()).filter(Boolean);
+  const query = parts.length > 1 ? `${parts[0]}, ${parts[parts.length - 1]}` : label;
+  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=nl&q=${encodeURIComponent(query)}`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Locatiezoekdienst gaf status ${response.status}`);
+  const data = await response.json();
+  const result = Array.isArray(data) ? data[0] : null;
+  const lat = Number(result?.lat);
+  const lon = Number(result?.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  return { lat: Math.round(lat * 10) / 10, lon: Math.round(lon * 10) / 10, fallback: false };
+}
+
 async function resolveCityCoordinates(entries) {
   const cache = readGeocodeCache();
   const found = [];
   let requestsMade = 0;
 
-  for (const [label, count] of entries.slice(0, 8)) {
+  // De vijf meest bezochte locaties zijn voldoende voor een leesbare kaart.
+  for (const [label, count] of entries.slice(0, 5)) {
     if (!label || label === "Locatie onbekend") continue;
 
     const cached = cache[label];
     if (cached && Date.now() - cached.savedAt < GEOCODE_CACHE_TTL
       && Number.isFinite(cached.lat) && Number.isFinite(cached.lon)) {
-      found.push({ label, count, lat: cached.lat, lon: cached.lon });
+      found.push({ label, count, lat: cached.lat, lon: cached.lon, fallback: Boolean(cached.fallback) });
       continue;
     }
 
-    // Het openbare Photon-demopunt wordt bewust spaarzaam gebruikt:
-    // maximaal acht plaatsnamen en ten minste 1,1 seconde tussen verzoeken.
-    if (requestsMade > 0) await new Promise((resolve) => window.setTimeout(resolve, 1100));
-    requestsMade += 1;
-
+    let point = null;
     try {
-      const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(label)}&limit=1&lang=nl`;
-      const response = await fetch(url, { headers: { Accept: "application/json" } });
-      if (!response.ok) continue;
-      const data = await response.json();
-      const coordinates = data.features?.[0]?.geometry?.coordinates;
-      if (!Array.isArray(coordinates) || coordinates.length < 2) continue;
-      const lon = Number(coordinates[0]);
-      const lat = Number(coordinates[1]);
-      if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-
-      const point = {
-        label,
-        count,
-        lat: Math.round(lat * 10) / 10,
-        lon: Math.round(lon * 10) / 10,
-      };
-      cache[label] = { lat: point.lat, lon: point.lon, savedAt: Date.now() };
-      found.push(point);
+      // Nominatim is publiek toegankelijk maar vraagt om beperkt gebruik.
+      if (requestsMade > 0) await new Promise((resolve) => window.setTimeout(resolve, 1100));
+      requestsMade += 1;
+      point = await lookupPlace(label);
     } catch (error) {
-      console.warn("Locatie kon niet op de kaart worden geplaatst:", label, error);
+      console.warn("Plaats kon niet worden opgezocht; landfallback wordt geprobeerd.", label, error);
     }
+
+    if (!point) point = countryFallback(label);
+    if (!point) continue;
+
+    cache[label] = { ...point, savedAt: Date.now() };
+    found.push({ label, count, ...point });
   }
 
   try {
     localStorage.setItem(GEOCODE_CACHE_KEY, JSON.stringify(cache));
   } catch { /* De kaart blijft werken als lokale opslag niet beschikbaar is. */ }
-  return found;
+
+  // Voeg meerdere steden samen als alleen een landcentrum beschikbaar is.
+  const merged = new Map();
+  found.forEach((point) => {
+    const key = `${point.lat.toFixed(1)},${point.lon.toFixed(1)}`;
+    const current = merged.get(key);
+    if (current) {
+      current.count += point.count;
+      if (!current.label.includes(point.label) && current.labels.length < 4) current.labels.push(point.label);
+    } else {
+      merged.set(key, { ...point, labels: [point.label] });
+    }
+  });
+  return [...merged.values()];
+}
+
+function renderMapFallback(mapElement, locations) {
+  const first = locations[0];
+  const padLat = Math.max(.5, (Math.max(...locations.map((x) => x.lat)) - Math.min(...locations.map((x) => x.lat)) + 1) * .75);
+  const padLon = Math.max(.5, (Math.max(...locations.map((x) => x.lon)) - Math.min(...locations.map((x) => x.lon)) + 1) * .75);
+  const minLat = Math.min(...locations.map((x) => x.lat)) - padLat;
+  const maxLat = Math.max(...locations.map((x) => x.lat)) + padLat;
+  const minLon = Math.min(...locations.map((x) => x.lon)) - padLon;
+  const maxLon = Math.max(...locations.map((x) => x.lon)) + padLon;
+  const x = (lon) => 38 + ((lon - minLon) / Math.max(.01, maxLon - minLon)) * 824;
+  const y = (lat) => 24 + ((maxLat - lat) / Math.max(.01, maxLat - minLat)) * 252;
+  const markers = locations.map((point) => {
+    const cx = x(point.lon), cy = y(point.lat);
+    return `<g><circle cx="${cx}" cy="${cy}" r="16" fill="#315f91" fill-opacity=".12"/><circle cx="${cx}" cy="${cy}" r="7" fill="#315f91" stroke="#fff" stroke-width="3"><title>${escapeHtml(point.labels.join(", "))}: ${formatNumber(point.count)} sessies</title></circle></g>`;
+  }).join("");
+  mapElement.innerHTML = `
+    <svg class="stats-map-fallback" viewBox="0 0 900 300" role="img" aria-label="Globale bezoekerslocaties op een coördinatenkaart">
+      <defs><pattern id="stats-map-grid" width="60" height="48" patternUnits="userSpaceOnUse"><path d="M60 0H0V48" fill="none" stroke="#d7e0e8" stroke-width="1"/></pattern></defs>
+      <rect width="900" height="300" fill="#f3f6f7"/><rect width="900" height="300" fill="url(#stats-map-grid)"/>
+      <path d="M0 235 C130 195 180 265 310 224 S525 198 650 231 S820 260 900 210" fill="none" stroke="#e1e9ed" stroke-width="2"/>
+      ${markers}
+    </svg>
+    <div class="stats-map__fallback-note">Globale coördinaten · ${escapeHtml(first.labels[0])}</div>
+  `;
 }
 
 async function renderLocationMap(docs) {
@@ -295,32 +398,48 @@ async function renderLocationMap(docs) {
     .slice(0, 8);
 
   if (!entries.length) {
-    mapElement.innerHTML = `<div class="stats-map__empty"><span aria-hidden="true">⌖</span><strong>Nog geen plaatsgegevens</strong><small>Wanneer bezoekers plaatsinformatie delen via de locatiedienst, verschijnen de globale plaatsen hier.</small></div>`;
-    note.textContent = "Alleen globale plaatsnamen worden gebruikt; nooit een exact adres.";
+    mapElement.innerHTML = `<div class="stats-map__empty"><span aria-hidden="true">⌖</span><strong>Nog geen plaatsgegevens</strong><small>Er zijn nog geen globale plaatsnamen vastgelegd. De kaart verschijnt zodra de eerste locatiegegevens beschikbaar zijn.</small></div>`;
+    note.textContent = "Er worden geen exacte adressen of IP-adressen opgeslagen.";
     return;
   }
 
-  mapElement.innerHTML = `<div class="stats-map__empty"><span aria-hidden="true">⌖</span><strong>De kaart wordt opgebouwd</strong><small>De belangrijkste plaatsen worden op de kaart opgezocht. Dit wordt lokaal bewaard zodat het de volgende keer sneller gaat.</small></div>`;
-  note.textContent = "Plaatsen opzoeken…";
+  mapElement.innerHTML = `<div class="stats-map__empty"><span aria-hidden="true">⌖</span><strong>Kaart wordt geladen</strong><small>De belangrijkste bezoekersplaatsen worden opgezocht.</small></div>`;
+  note.textContent = "Globale plaatsen ophalen…";
 
   const locations = await resolveCityCoordinates(entries);
   if (!locations.length) {
-    mapElement.innerHTML = `<div class="stats-map__empty"><strong>Kaartlocaties tijdelijk niet beschikbaar</strong><small>De plaatsentelling blijft hieronder zichtbaar. De kaartdienst reageert mogelijk later weer.</small></div>`;
-    note.textContent = "De globale locatiegegevens konden niet naar kaartpunten worden vertaald.";
+    mapElement.innerHTML = `<div class="stats-map__empty"><strong>Geen kaartcoördinaten gevonden</strong><small>De lijst met bezoekersplaatsen blijft hieronder beschikbaar.</small></div>`;
+    note.textContent = "Voor deze locaties was geen globale kaartpositie beschikbaar.";
     return;
   }
 
-  if (!window.L) {
-    mapElement.innerHTML = `<div class="stats-map__empty"><strong>Kaart niet beschikbaar</strong><small>De locatiecijfers staan hieronder wel gewoon vermeld.</small></div>`;
-    note.textContent = "De kaartdienst kon niet worden geladen.";
+  const leafletReady = await loadLeaflet();
+  if (!leafletReady) {
+    renderMapFallback(mapElement, locations);
+    note.textContent = "Globale locaties in een eenvoudige coördinatenkaart weergegeven; de kaartdienst is niet bereikbaar.";
     return;
   }
 
   const map = window.L.map(mapElement, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-  window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const primaryTiles = window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 12,
+    subdomains: "abc",
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
   }).addTo(map);
+
+  let tileFailures = 0;
+  let backupTilesAdded = false;
+  primaryTiles.on("tileerror", () => {
+    tileFailures += 1;
+    if (tileFailures < 3 || backupTilesAdded) return;
+    backupTilesAdded = true;
+    map.removeLayer(primaryTiles);
+    window.L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      maxZoom: 12,
+      subdomains: "abcd",
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+    }).addTo(map);
+  });
 
   const bounds = [];
   locations.forEach((location) => {
@@ -333,14 +452,15 @@ async function renderLocationMap(docs) {
       fillColor: "#315f91",
       fillOpacity: 0.72,
     }).addTo(map);
-    marker.bindPopup(`<strong>${formatNumber(location.count)} sessies</strong><br>${escapeHtml(location.label)}<br><small>Globale plaatsindicatie</small>`);
+    marker.bindPopup(`<strong>${formatNumber(location.count)} sessies</strong><br>${escapeHtml(location.labels.join(", "))}<br><small>${location.fallback ? "Globale landindicatie" : "Globale plaatsindicatie"}</small>`);
     bounds.push([location.lat, location.lon]);
   });
 
-  if (bounds.length === 1) map.setView(bounds[0], 6);
+  if (bounds.length === 1) map.setView(bounds[0], locations[0].fallback ? 5 : 6);
   else map.fitBounds(bounds, { padding: [28, 28], maxZoom: 7 });
-  window.setTimeout(() => map.invalidateSize(), 120);
-  note.textContent = `${formatNumber(locations.reduce((sum, point) => sum + point.count, 0))} bezoeken op de kaart · plaatsniveau, afgerond`;
+  window.setTimeout(() => map.invalidateSize(), 180);
+  const fallbackCount = locations.filter((point) => point.fallback).length;
+  note.textContent = `${formatNumber(locations.reduce((sum, point) => sum + point.count, 0))} bezoeken op de kaart · ${fallbackCount ? "waar nodig op landniveau afgerond" : "plaatsniveau"}`;
 }
 
 function escapeHtml(value) {
