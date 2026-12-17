@@ -99,7 +99,11 @@ function initBackToTop(enabled) {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const percentage = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
     if (fill) fill.style.transform = `scaleX(${percentage / 100})`;
-    if (progress) progress.setAttribute("aria-valuenow", String(Math.round(percentage)));
+    if (progress) {
+      progress.setAttribute("aria-valuenow", String(Math.round(percentage)));
+      progress.classList.toggle("is-complete", percentage >= 99.5);
+      progress.setAttribute("aria-label", percentage >= 99.5 ? "Pagina helemaal gelezen" : "Leesvoortgang");
+    }
   };
   btn._scrollHandler = onScroll;
   window.addEventListener("scroll", onScroll, { passive: true });
