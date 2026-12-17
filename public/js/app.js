@@ -37,6 +37,21 @@ function enforceGlobalTypography() {
   document.body.style.setProperty("--font-body", bodyFont);
 }
 
+/** Houdt alle interne links in de tijdelijke voorbeeldmodus, ook links die rechtstreeks in bestaande rijke tekst staan. */
+function preservePreviewLinks() {
+  if (new URLSearchParams(location.search).get("redesignPreview") !== "1") return;
+  document.querySelectorAll("a[href]").forEach((anchor) => {
+    const href = anchor.getAttribute("href") || "";
+    if (!href || href.startsWith("#") || /^(mailto:|tel:|data:|javascript:)/i.test(href)) return;
+    try {
+      const url = new URL(href, location.href);
+      if (url.origin !== location.origin) return;
+      url.searchParams.set("redesignPreview", "1");
+      anchor.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
+    } catch { /* Ongewone links blijven ongemoeid. */ }
+  });
+}
+
 function applySeo(page) {
   const title = page.seo?.title || page.title;
   document.title = title ? `${title} — Christine ten Kate` : "Christine ten Kate";
@@ -254,6 +269,7 @@ async function loadPage() {
     const mediaMap = await fetchMediaMap(collectPageMediaIds(page));
     applyPageTheme(page.theme, mediaMap); // achtergrond, kleuren, lettertype per pagina
     renderBlocks(page.blocks || [], content, mediaMap);
+    preservePreviewLinks();
     enforceGlobalTypography();
     initContentReveal();
     initImageReveal();
