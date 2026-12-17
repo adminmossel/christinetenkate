@@ -308,7 +308,10 @@ export function applyPageTheme(theme, mediaMap = {}, doc = document) {
     Object.entries(vars).forEach(([k, v]) => { if (v && !k.startsWith("--font") && !k.startsWith("--blk")) main.style.setProperty(k, v); });
     classes.filter((c) => c === "blk--dark" || c === "blk--light").forEach((c) => main.classList.add(c));
   }
-  if (theme.look && /^[a-z]+$/.test(theme.look)) body.classList.add(`look-${theme.look}`);
+  // De globale glasstijl gaat vóór een oude pagina-uitstraling zoals "Studio".
+  if (!body.classList.contains("global-glass-style") && theme.look && /^[a-z]+$/.test(theme.look)) {
+    body.classList.add(`look-${theme.look}`);
+  }
   if (theme.hideHeader) body.classList.add("page--no-header");
   if (theme.hideFooter) body.classList.add("page--no-footer");
 }
