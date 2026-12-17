@@ -15,6 +15,11 @@
 */
 
 body.global-redesign {
+  --rd-brand-primary: var(--color-primary);
+  --rd-brand-accent: var(--color-accent);
+  --rd-brand-bg: var(--color-bg);
+  --rd-brand-ink: var(--color-ink);
+  --rd-brand-ink-soft: var(--color-ink-soft);
   --rd-radius-sm: 12px;
   --rd-radius: 22px;
   --rd-radius-lg: 30px;
@@ -25,6 +30,25 @@ body.global-redesign {
   --rd-shadow-hover: 0 24px 58px -28px color-mix(in srgb, var(--color-primary) 44%, transparent);
   background-color: var(--color-bg);
   color: var(--color-ink);
+}
+
+/* Oude Studio-blokkleuren worden in deze modus teruggebracht naar de bestaande huisstijl. */
+body.global-redesign .blk:not(.blk--dark) {
+  --color-primary: var(--rd-brand-primary) !important;
+  --color-accent: var(--rd-brand-accent) !important;
+  --color-accent-soft: color-mix(in srgb, var(--rd-brand-accent) 24%, var(--rd-brand-bg)) !important;
+  --color-ink: var(--rd-brand-ink) !important;
+  --color-ink-soft: var(--rd-brand-ink-soft) !important;
+  --card-bg: var(--rd-surface-strong) !important;
+}
+
+body.global-redesign .blk--group:not(.blk--dark)[style*="background-color"] {
+  background-color: color-mix(in srgb, var(--rd-brand-primary) 5%, var(--rd-brand-bg)) !important;
+  color: var(--rd-brand-ink) !important;
+}
+
+body.global-redesign .blk--dark {
+  background-color: var(--color-primary-dark) !important;
 }
 
 body.global-redesign #page-content {
