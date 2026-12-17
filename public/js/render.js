@@ -317,7 +317,17 @@ export function applyPageTheme(theme, mediaMap = {}, doc = document) {
   Object.entries(css).forEach(([k, v]) => { if (k.startsWith("background")) body.style.setProperty(k, v); });
   ["--font-display", "--font-body"].forEach((k) => { if (vars[k]) body.style.setProperty(k, vars[k]); });
   if (main) {
-    Object.entries(vars).forEach(([k, v]) => { if (v && !k.startsWith("--font") && !k.startsWith("--blk")) main.style.setProperty(k, v); });
+    const redesignOwnsPalette = body.classList.contains("global-redesign");
+    const globalPaletteVars = new Set(["--color-ink", "--color-ink-soft", "--color-primary", "--color-accent", "--color-accent-soft", "--on-accent", "--btn-bg", "--card-bg", "color"]);
+    Object.entries(vars).forEach(([k, v]) => {
+      if (!v || k.startsWith("--font") || k.startsWith("--blk")) return;
+      // In de globale redesign-modus komt de kleurstelling altijd uit
+      // Instellingen → Kleuren; oude per-pagina Studio-kleuren mogen die
+      // huisstijl niet meer overschrijven. Achtergrondbeelden en donkere/
+      // lichte secties blijven wel gewoon werken.
+      if (redesignOwnsPalette && globalPaletteVars.has(k)) return;
+      main.style.setProperty(k, v);
+    });
     classes.filter((c) => c === "blk--dark" || c === "blk--light").forEach((c) => main.classList.add(c));
   }
   // De globale glasstijl gaat vóór een oude pagina-uitstraling zoals "Studio".
