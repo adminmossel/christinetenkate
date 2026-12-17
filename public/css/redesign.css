@@ -1,0 +1,950 @@
+/*
+  redesign.css
+  Optioneel tweede ontwerp voor de website van Christine ten Kate.
+  Alleen actief wanneer Instellingen → Nieuwe vormgeving is ingeschakeld,
+  of wanneer de site met ?redesignPreview=1 als voorbeeld wordt geopend.
+
+  De CSS gebruikt de bestaande kleurvariabelen uit tokens.css en de
+  site-instellingen. De bestaande teksten, blokken, links en media blijven
+  onaangeroerd.
+
+  Decoratieve beeldbronnen (Pexels, gratis Pexels-licentie):
+  - Ksenia Chernaya, foto 8535190: https://www.pexels.com/photo/a-teacher-playing-with-the-kids-in-the-school-8535190/
+  - Swastik Arora, foto 39951328: https://www.pexels.com/photo/business-workshop-with-attentive-participants-39951328/
+  - Artem Podrez, foto 6951899: https://www.pexels.com/photo/children-playing-with-balancing-wooden-blocks-6951899/
+*/
+
+body.global-redesign {
+  --rd-radius-sm: 12px;
+  --rd-radius: 22px;
+  --rd-radius-lg: 30px;
+  --rd-line: color-mix(in srgb, var(--color-ink) 13%, transparent);
+  --rd-surface: color-mix(in srgb, var(--color-white) 78%, var(--color-bg));
+  --rd-surface-strong: color-mix(in srgb, var(--color-white) 91%, var(--color-bg));
+  --rd-shadow: 0 18px 48px -30px color-mix(in srgb, var(--color-primary) 38%, transparent);
+  --rd-shadow-hover: 0 24px 58px -28px color-mix(in srgb, var(--color-primary) 44%, transparent);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+body.global-redesign #page-content {
+  padding-bottom: clamp(32px, 5vw, 72px);
+}
+
+body.global-redesign .site-header__island {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px clamp(18px, 3vw, 42px);
+  border: 1px solid color-mix(in srgb, var(--color-line) 72%, transparent);
+  border-top: 0;
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 12px 32px -28px color-mix(in srgb, var(--color-primary) 55%, transparent);
+}
+
+body.global-redesign .site-header.is-scrolled .site-header__island {
+  max-width: 700px;
+  padding: 8px 10px 8px 20px;
+  border: 1px solid color-mix(in srgb, var(--color-line) 72%, transparent);
+  border-radius: 999px;
+  box-shadow: 0 18px 44px -24px color-mix(in srgb, var(--color-primary) 48%, transparent);
+}
+
+body.global-redesign .site-logo {
+  letter-spacing: -0.035em;
+}
+
+body.global-redesign .site-header__pinned a {
+  font-size: .96rem;
+  font-weight: 600;
+}
+
+body.global-redesign .nav-toggle {
+  border-radius: 999px;
+  padding-inline: 17px;
+}
+
+body.global-redesign .main-nav__panel {
+  border-radius: 24px;
+  border-color: var(--rd-line);
+  box-shadow: var(--rd-shadow-hover);
+}
+
+body.global-redesign .content-blocks > .blk:not(.blk--hero):not(.blk--banner):not(.blk--spacer):not(.blk--divider) {
+  padding-top: max(var(--blk-pt, var(--space-3)), clamp(34px, 5vw, 66px));
+  padding-bottom: max(var(--blk-pb, var(--space-3)), clamp(34px, 5vw, 66px));
+}
+
+body.global-redesign .blk__inner {
+  max-width: 1200px;
+  padding-left: clamp(20px, 4vw, 54px);
+  padding-right: clamp(20px, 4vw, 54px);
+}
+
+body.global-redesign .blk--w-narrow > .blk__inner {
+  max-width: 820px;
+}
+
+body.global-redesign .blk--boxed {
+  border: 1px solid var(--rd-line);
+  border-radius: var(--rd-radius-lg);
+  box-shadow: var(--rd-shadow);
+  background: var(--rd-surface);
+}
+
+body.global-redesign .block-heading-wrap,
+body.global-redesign .block-heading {
+  max-width: 850px;
+}
+
+body.global-redesign .block-heading {
+  font-size: clamp(1.9rem, 3.6vw, 3.05rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  margin-bottom: 18px;
+}
+
+body.global-redesign .blk--heading .block-heading {
+  position: relative;
+  padding-bottom: 16px;
+}
+
+body.global-redesign .blk--heading .block-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 54px;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--color-accent);
+}
+
+body.global-redesign .block-heading-wrap.align-center .block-heading::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+body.global-redesign .eyebrow,
+body.global-redesign .hero__eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+body.global-redesign .block-text {
+  max-width: 780px;
+  font-size: clamp(1rem, 1.1vw, 1.1rem);
+  line-height: 1.82;
+}
+
+body.global-redesign .block-text p:last-child {
+  margin-bottom: 0;
+}
+
+body.global-redesign .block-text ul,
+body.global-redesign .block-text ol {
+  padding-left: 1.35em;
+}
+
+body.global-redesign .block-text li {
+  padding: 3px 0;
+}
+
+body.global-redesign .block-text li::marker {
+  color: var(--color-accent);
+}
+
+body.global-redesign .blk--image img,
+body.global-redesign .block-image img,
+body.global-redesign .image-text__media img,
+body.global-redesign .block-gallery img,
+body.global-redesign .carousel__slide img {
+  border-radius: var(--rd-radius);
+  box-shadow: var(--rd-shadow);
+}
+
+body.global-redesign .block-image figcaption,
+body.global-redesign .block-gallery figcaption,
+body.global-redesign .carousel__slide figcaption {
+  margin-top: 12px;
+  color: var(--color-ink-soft);
+  font-size: .88rem;
+}
+
+/* Homepage: ruimtelijke openingssectie met een warme, echte klasfoto. */
+body.global-redesign.page-home #page-content > .blk--hero:first-child {
+  padding-top: 0;
+  padding-bottom: clamp(34px, 5vw, 64px);
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:first-child .hero--no-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(500px, 48vw, 650px);
+  overflow: hidden;
+  border-radius: 0 0 34px 34px;
+  background:
+    radial-gradient(560px 400px at 5% 10%, color-mix(in srgb, var(--color-accent) 15%, transparent), transparent 70%),
+    radial-gradient(560px 420px at 92% 85%, color-mix(in srgb, var(--color-primary) 13%, transparent), transparent 72%),
+    color-mix(in srgb, var(--color-bg) 92%, var(--color-white));
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:first-child .hero--no-image::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: max(4%, calc((100vw - 1200px) / 2 + 28px));
+  width: min(43vw, 540px);
+  height: min(35vw, 430px);
+  min-height: 300px;
+  transform: translateY(-50%) rotate(1.5deg);
+  border: 9px solid color-mix(in srgb, var(--color-white) 76%, transparent);
+  border-radius: 28px 28px 110px 28px;
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 55%),
+    url("https://images.pexels.com/photos/8535190/pexels-photo-8535190.jpeg?auto=compress&dpr=1&h=750&w=1260") center 48% / cover no-repeat;
+  box-shadow: 0 26px 70px -24px color-mix(in srgb, var(--color-primary) 42%, transparent);
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:first-child .hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  padding: clamp(30px, 5vw, 66px) clamp(20px, 4vw, 54px);
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:first-child .hero__text {
+  width: min(62%, 690px);
+  padding: clamp(28px, 4vw, 54px);
+  border: 1px solid color-mix(in srgb, var(--color-white) 82%, transparent);
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--color-white) 76%, var(--color-bg));
+  box-shadow: 0 24px 64px -42px color-mix(in srgb, var(--color-primary) 42%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:first-child .hero__title {
+  max-width: 10ch;
+  margin-bottom: 22px;
+  font-size: clamp(3.2rem, 6.7vw, 5.7rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:first-child .hero__lead {
+  max-width: 52ch;
+  margin-bottom: 26px;
+  color: var(--color-ink-soft);
+  font-size: clamp(1.05rem, 1.35vw, 1.24rem);
+  line-height: 1.75;
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:first-child .hero__text .btn {
+  min-height: 50px;
+  padding: 14px 26px;
+}
+
+body.global-redesign .hero__title {
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+body.global-redesign .hero__lead {
+  line-height: 1.75;
+}
+
+body.global-redesign .hero__image {
+  border: 8px solid color-mix(in srgb, var(--color-white) 80%, transparent);
+  border-radius: var(--rd-radius-lg);
+  box-shadow: var(--rd-shadow-hover);
+}
+
+/* Pagina-intro's: de eerste kop krijgt ruimte en, waar passend, een beeldvlak. */
+body.global-redesign:not(.page-home) #page-content > .blk:first-child:not(.blk--hero):not(.blk--banner) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 250px;
+  padding-top: clamp(34px, 5vw, 72px);
+  padding-bottom: clamp(34px, 5vw, 72px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--rd-line);
+}
+
+body.global-redesign:not(.page-home) #page-content > .blk:first-child:not(.blk--hero):not(.blk--banner) > .blk__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-right: clamp(280px, 38vw, 470px);
+}
+
+body.global-redesign:not(.page-home) #page-content > .blk:first-child:not(.blk--hero):not(.blk--banner) .block-heading {
+  max-width: 720px;
+  font-size: clamp(2.6rem, 5.4vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+body.global-redesign[data-page-slug="even-voorstellen"] #page-content > .blk:first-child::after,
+body.global-redesign[data-page-slug="cursussen-workshops"] #page-content > .blk:first-child::after,
+body.global-redesign[data-page-slug="ouderavonden"] #page-content > .blk:first-child::after {
+  content: "";
+  position: absolute;
+  right: max(4%, calc((100vw - 1200px) / 2 + 30px));
+  top: 50%;
+  width: clamp(230px, 31vw, 390px);
+  height: clamp(170px, 22vw, 260px);
+  transform: translateY(-50%) rotate(1deg);
+  border: 8px solid color-mix(in srgb, var(--color-white) 82%, transparent);
+  border-radius: 24px 24px 80px 24px;
+  box-shadow: var(--rd-shadow-hover);
+  background-position: center;
+  background-size: cover;
+}
+
+body.global-redesign[data-page-slug="even-voorstellen"] #page-content > .blk:first-child::after {
+  background-image: url("https://images.pexels.com/photos/39951328/pexels-photo-39951328/free-photo-of-business-workshop-with-attentive-participants.jpeg?auto=compress&dpr=1&h=750&w=1260");
+}
+
+body.global-redesign[data-page-slug="cursussen-workshops"] #page-content > .blk:first-child::after {
+  background-image: url("https://images.pexels.com/photos/8535190/pexels-photo-8535190.jpeg?auto=compress&dpr=1&h=750&w=1260");
+}
+
+body.global-redesign[data-page-slug="ouderavonden"] #page-content > .blk:first-child::after {
+  background-image: url("https://images.pexels.com/photos/6951899/pexels-photo-6951899.jpeg?auto=compress&dpr=1&h=750&w=1260");
+}
+
+/* Tegels, kaarten en cijfers: een rustig raster met duidelijke hiërarchie. */
+body.global-redesign .tile-grid,
+body.global-redesign .cards,
+body.global-redesign .features,
+body.global-redesign .team,
+body.global-redesign .pricing,
+body.global-redesign .stats,
+body.global-redesign .steps {
+  gap: clamp(14px, 2vw, 24px);
+}
+
+body.global-redesign .tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.global-redesign .tile,
+body.global-redesign .card,
+body.global-redesign .price-card,
+body.global-redesign .callout,
+body.global-redesign .stat,
+body.global-redesign .contact-card,
+body.global-redesign .hours,
+body.global-redesign .block-tabs__panel,
+body.global-redesign .block-faq--cards details {
+  border: 1px solid var(--rd-line);
+  border-radius: var(--rd-radius);
+  box-shadow: 0 12px 36px -30px color-mix(in srgb, var(--color-primary) 44%, transparent);
+}
+
+body.global-redesign .tile {
+  position: relative;
+  min-height: 190px;
+  padding: clamp(22px, 2.8vw, 34px);
+  background: var(--rd-surface-strong);
+  overflow: hidden;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+body.global-redesign .tile::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  background: var(--color-accent);
+}
+
+body.global-redesign .tile h3,
+body.global-redesign .card__body h3 {
+  margin-bottom: 10px;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+body.global-redesign .tile p,
+body.global-redesign .card__body p {
+  color: var(--color-ink-soft);
+  line-height: 1.7;
+}
+
+body.global-redesign .tile a,
+body.global-redesign .card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body.global-redesign .tile a::after,
+body.global-redesign .card__link::after {
+  content: "→";
+  transition: transform 180ms ease;
+}
+
+body.global-redesign .tile:hover,
+body.global-redesign .card:hover,
+body.global-redesign .block-file:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-accent) 42%, var(--rd-line));
+  box-shadow: var(--rd-shadow-hover);
+}
+
+body.global-redesign .tile:hover a::after,
+body.global-redesign .card:hover .card__link::after {
+  transform: translateX(3px);
+}
+
+body.global-redesign .card {
+  overflow: hidden;
+  background: var(--rd-surface-strong);
+}
+
+body.global-redesign .card__img {
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.global-redesign .card__body {
+  padding: clamp(20px, 2.4vw, 30px);
+}
+
+body.global-redesign .feature {
+  padding: clamp(18px, 2.2vw, 28px);
+  border-top: 1px solid var(--rd-line);
+}
+
+body.global-redesign .feature__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-accent) 15%, var(--color-bg));
+  color: var(--color-primary);
+}
+
+body.global-redesign .price-card {
+  padding: clamp(22px, 3vw, 34px);
+  background: var(--rd-surface-strong);
+}
+
+body.global-redesign .stat {
+  padding: 26px 18px;
+  background: var(--rd-surface);
+}
+
+/* Referenties: leesbare citaten met nadruk op de inhoud, niet op decoratie. */
+body.global-redesign .block-reviews {
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--rd-line);
+  border-radius: var(--rd-radius-lg);
+  background: color-mix(in srgb, var(--color-primary) 5%, var(--rd-surface));
+}
+
+body.global-redesign .block-reviews__title {
+  margin-bottom: clamp(22px, 3vw, 36px);
+  font-size: clamp(1.7rem, 2.8vw, 2.45rem);
+  letter-spacing: -.035em;
+}
+
+body.global-redesign .review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+body.global-redesign .review-card {
+  position: relative;
+  margin: 0;
+  padding: clamp(22px, 2.8vw, 32px);
+  border: 1px solid var(--rd-line);
+  border-radius: var(--rd-radius);
+  background: var(--rd-surface-strong);
+}
+
+body.global-redesign .review-card::before {
+  content: "“";
+  position: absolute;
+  top: 8px;
+  right: 20px;
+  color: color-mix(in srgb, var(--color-accent) 48%, transparent);
+  font-family: var(--font-display);
+  font-size: 4.8rem;
+  line-height: 1;
+}
+
+body.global-redesign .review-card blockquote {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 22px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.55vw, 1.35rem);
+  line-height: 1.52;
+}
+
+body.global-redesign .review-card figcaption {
+  color: var(--color-ink-soft);
+  font-size: .9rem;
+}
+
+body.global-redesign .review-card figcaption strong {
+  color: var(--color-primary);
+}
+
+/* Opgedeelde tekst en praktische informatie. */
+body.global-redesign .block-columns {
+  align-items: start;
+  gap: clamp(18px, 3vw, 34px);
+}
+
+body.global-redesign .block-column > .blk--nested + .blk--nested {
+  margin-top: 24px;
+}
+
+body.global-redesign .block-list {
+  gap: 13px 28px;
+}
+
+body.global-redesign .block-list li {
+  line-height: 1.65;
+}
+
+body.global-redesign .block-list__icon {
+  background: color-mix(in srgb, var(--color-accent) 16%, var(--color-bg));
+  color: var(--color-primary);
+}
+
+body.global-redesign .block-quote--classic {
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--rd-line);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--rd-radius);
+  background: var(--rd-surface);
+  box-shadow: var(--rd-shadow);
+}
+
+body.global-redesign .block-quote--big {
+  max-width: 25em;
+  font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+  line-height: 1.2;
+}
+
+body.global-redesign .block-faq details {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--rd-line);
+  border-radius: 0;
+}
+
+body.global-redesign .block-faq--cards details {
+  margin-bottom: 12px;
+  border: 1px solid var(--rd-line);
+  border-radius: var(--rd-radius-sm);
+  background: var(--rd-surface-strong);
+}
+
+body.global-redesign .block-faq summary {
+  padding-right: 28px;
+  color: var(--color-primary);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+body.global-redesign .block-faq details > .pl {
+  margin-top: 14px;
+  color: var(--color-ink-soft);
+  line-height: 1.7;
+}
+
+body.global-redesign .block-tabs__list {
+  gap: 8px;
+  border-bottom: 1px solid var(--rd-line);
+}
+
+body.global-redesign .block-tabs__tab {
+  padding: 13px 18px;
+  border-radius: 12px 12px 0 0;
+}
+
+body.global-redesign .block-tabs__panel {
+  padding: clamp(22px, 3vw, 34px);
+  background: var(--rd-surface-strong);
+}
+
+body.global-redesign .block-file {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: var(--rd-radius-sm);
+  text-decoration: none;
+}
+
+body.global-redesign .block-embed {
+  overflow: hidden;
+  border: 1px solid var(--rd-line);
+  border-radius: var(--rd-radius);
+  box-shadow: var(--rd-shadow);
+}
+
+/* Contact: functioneel en rustig, met voldoende ruimte rond de velden. */
+body.global-redesign .block-contact-form {
+  max-width: 740px;
+  padding: clamp(22px, 3.4vw, 42px);
+  border: 1px solid var(--rd-line);
+  border-radius: var(--rd-radius-lg);
+  background: var(--rd-surface-strong);
+  box-shadow: var(--rd-shadow);
+}
+
+body.global-redesign .form-field {
+  margin-bottom: 18px;
+}
+
+body.global-redesign .form-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--color-primary);
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+body.global-redesign .form-field input,
+body.global-redesign .form-field textarea,
+body.global-redesign .form-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--rd-line);
+  border-radius: 12px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+body.global-redesign .form-field textarea {
+  min-height: 140px;
+}
+
+body.global-redesign .form-field input:focus,
+body.global-redesign .form-field textarea:focus,
+body.global-redesign .form-field select:focus {
+  outline: 3px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+  border-color: var(--color-accent);
+}
+
+body.global-redesign .contact-card,
+body.global-redesign .hours {
+  padding: clamp(22px, 2.8vw, 32px);
+  background: var(--rd-surface-strong);
+}
+
+body.global-redesign .contact-card__row {
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rd-line);
+}
+
+body.global-redesign .contact-card__icon {
+  color: var(--color-primary);
+}
+
+/* CTA onderaan de homepage: duidelijke afsluiting in de hoofdkleur. */
+body.global-redesign.page-home #page-content > .blk--hero:last-child .hero {
+  min-height: 350px;
+  align-items: center;
+  margin: clamp(18px, 3vw, 36px) clamp(18px, 4vw, 54px) 0;
+  padding: clamp(38px, 5vw, 64px);
+  border-radius: var(--rd-radius-lg);
+  background:
+    radial-gradient(560px 300px at 90% 15%, color-mix(in srgb, var(--color-accent) 19%, transparent), transparent 70%),
+    color-mix(in srgb, var(--color-primary) 94%, #101710);
+  box-shadow: 0 24px 62px -34px color-mix(in srgb, var(--color-primary) 70%, transparent);
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:last-child .hero__inner {
+  max-width: 1100px;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .34fr);
+  gap: 40px;
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:last-child .hero__title,
+body.global-redesign.page-home #page-content > .blk--hero:last-child .hero__lead {
+  color: #fff;
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:last-child .hero__title {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:last-child .hero__lead {
+  color: rgba(255,255,255,.82);
+}
+
+body.global-redesign.page-home #page-content > .blk--hero:last-child .hero__image {
+  padding: 16px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  border-color: rgba(255,255,255,.25);
+}
+
+/* Knoppen en links: één herkenbare actie-stijl op alle pagina's. */
+body.global-redesign .btn {
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: .005em;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+body.global-redesign .btn:hover,
+body.global-redesign .sticky-contact:hover,
+body.global-redesign .back-to-top:hover {
+  transform: translateY(-2px);
+}
+
+body.global-redesign .btn--outline,
+body.global-redesign .blk .btn--outline {
+  border-width: 1.5px;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+body.global-redesign .btn--outline:hover,
+body.global-redesign .blk .btn--outline:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+body.global-redesign .block-button {
+  margin-top: 12px;
+}
+
+body.global-redesign .block-divider {
+  max-width: 1100px;
+  opacity: .8;
+}
+
+body.global-redesign .sticky-contact {
+  border-radius: 999px;
+}
+
+/* Footer: rustige, diepe afsluiting met de bestaande hoofdkleur. */
+body.global-redesign .site-footer {
+  margin-top: clamp(44px, 6vw, 84px);
+  border-radius: 34px 34px 0 0;
+  background:
+    radial-gradient(700px 260px at 85% 0%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 70%),
+    color-mix(in srgb, var(--color-primary) 95%, #0c140e);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+body.global-redesign .site-footer__inner {
+  max-width: 1200px;
+  padding: clamp(44px, 5vw, 66px) clamp(20px, 4vw, 54px) 42px;
+  gap: 44px;
+}
+
+body.global-redesign .site-footer h2,
+body.global-redesign .site-footer h3 {
+  color: #fff;
+}
+
+body.global-redesign .site-footer h2 {
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+}
+
+body.global-redesign .site-footer address,
+body.global-redesign .site-footer p {
+  color: rgba(255,255,255,.82);
+  line-height: 1.8;
+}
+
+body.global-redesign .site-footer a {
+  color: color-mix(in srgb, var(--color-accent) 78%, #fff);
+}
+
+body.global-redesign .site-footer a:hover {
+  color: #fff;
+}
+
+body.global-redesign .site-footer__bottom {
+  padding: 18px;
+  border-top-color: rgba(255,255,255,.16);
+  color: rgba(255,255,255,.72);
+}
+
+/* Een herkenbaar label uitsluitend in de tijdelijke voorbeeldmodus. */
+body.redesign-preview::after {
+  content: "VOORBEELD";
+  position: fixed;
+  z-index: 99999;
+  right: 14px;
+  bottom: 14px;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-white) 42%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary) 92%, #101710);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  body.global-redesign.page-home #page-content > .blk--hero:first-child .hero--no-image {
+    min-height: 560px;
+  }
+  body.global-redesign.page-home #page-content > .blk--hero:first-child .hero--no-image::after {
+    right: 4%;
+    width: 43%;
+    height: 300px;
+  }
+  body.global-redesign.page-home #page-content > .blk--hero:first-child .hero__text {
+    width: 67%;
+  }
+  body.global-redesign:not(.page-home) #page-content > .blk:first-child:not(.blk--hero):not(.blk--banner) > .blk__inner {
+    padding-right: clamp(250px, 34vw, 340px);
+  }
+  body.global-redesign:not(.page-home) #page-content > .blk:first-child:not(.blk--hero):not(.blk--banner)::after {
+    width: 260px;
+    height: 190px;
+  }
+}
+
+@media (max-width: 640px) {
+  body.global-redesign .site-header__island {
+    margin: 0 8px;
+    padding: 10px 14px;
+    border-radius: 0 0 18px 18px;
+  }
+  body.global-redesign .site-header.is-scrolled {
+    top: 8px;
+    padding-inline: 6px;
+  }
+  body.global-redesign .site-header.is-scrolled .site-header__island {
+    padding: 7px 8px 7px 14px;
+  }
+  body.global-redesign .content-blocks > .blk:not(.blk--hero):not(.blk--banner):not(.blk--spacer):not(.blk--divider) {
+    padding-top: 34px;
+    padding-bottom: 34px;
+  }
+  body.global-redesign .blk__inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  body.global-redesign.page-home #page-content > .blk--hero:first-child .hero--no-image {
+    display: block;
+    min-height: 0;
+    padding-top: 10px;
+    border-radius: 0 0 22px 22px;
+  }
+  body.global-redesign.page-home #page-content > .blk--hero:first-child .hero--no-image::after {
+    position: relative;
+    display: block;
+    top: auto;
+    right: auto;
+    width: calc(100% - 40px);
+    height: auto;
+    min-height: 230px;
+    aspect-ratio: 1.45;
+    margin: 0 auto 24px;
+    transform: none;
+    border-width: 6px;
+    border-radius: 20px 20px 58px 20px;
+  }
+  body.global-redesign.page-home #page-content > .blk--hero:first-child .hero__inner {
+    padding: 0 20px 30px;
+  }
+  body.global-redesign.page-home #page-content > .blk--hero:first-child .hero__text {
+    width: 100%;
+    padding: 24px 22px;
+    border-radius: 20px;
+  }
+  body.global-redesign.page-home #page-content > .blk--hero:first-child .hero__title {
+    max-width: none;
+    font-size: clamp(2.7rem, 12vw, 4rem);
+  }
+  body.global-redesign .tile-grid,
+  body.global-redesign .review-grid {
+    grid-template-columns: 1fr;
+  }
+  body.global-redesign .tile {
+    min-height: 0;
+  }
+  body.global-redesign:not(.page-home) #page-content > .blk:first-child:not(.blk--hero):not(.blk--banner) {
+    display: block;
+    min-height: 0;
+    padding-top: 38px;
+    padding-bottom: 0;
+  }
+  body.global-redesign:not(.page-home) #page-content > .blk:first-child:not(.blk--hero):not(.blk--banner) > .blk__inner {
+    padding-right: 20px;
+    padding-bottom: 20px;
+  }
+  body.global-redesign:not(.page-home) #page-content > .blk:first-child:not(.blk--hero):not(.blk--banner)::after {
+    position: relative;
+    display: block;
+    top: auto;
+    right: auto;
+    width: calc(100% - 40px);
+    height: auto;
+    aspect-ratio: 1.6;
+    margin: 0 20px 26px;
+    transform: none;
+  }
+  body.global-redesign .block-columns,
+  body.global-redesign .image-text {
+    grid-template-columns: 1fr;
+  }
+  body.global-redesign.page-home #page-content > .blk--hero:last-child .hero {
+    margin-inline: 14px;
+    padding: 28px 22px;
+    border-radius: 22px;
+  }
+  body.global-redesign.page-home #page-content > .blk--hero:last-child .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  body.global-redesign.page-home #page-content > .blk--hero:last-child .hero__image {
+    display: none;
+  }
+  body.global-redesign .site-footer {
+    border-radius: 22px 22px 0 0;
+  }
+  body.global-redesign .site-footer__inner {
+    padding: 38px 22px 30px;
+    gap: 28px;
+  }
+}
