@@ -12,6 +12,15 @@ let indexPromise = null;
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/** Behoud de voorbeeldmodus ook bij een zoekresultaat. */
+function pageHref(slug) {
+  const path = `/${slug}`;
+  if (new URLSearchParams(location.search).get("redesignPreview") !== "1") return path;
+  const url = new URL(path, location.origin);
+  url.searchParams.set("redesignPreview", "1");
+  return `${url.pathname}${url.search}`;
+}
 }
 
 /** Zet de gevonden zoekterm onderstreept in de tekst, voor overzicht in de resultatenlijst. */
@@ -93,7 +102,7 @@ export function initSearch(root) {
 
       results.innerHTML = matches.length
         ? matches.map((p) => `
-            <a href="/${p.slug}">
+            <a href="${pageHref(p.slug)}">
               <span class="site-search__result-title">${escapeHtml(p.title)}</span>
               ${p.context ? `<span class="site-search__result-context">${highlightTerm(p.context, term)}</span>` : ""}
             </a>
