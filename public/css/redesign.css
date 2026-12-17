@@ -219,13 +219,17 @@ body.global-redesign.page-home #page-content > .blk--hero:first-child .hero--no-
 body.global-redesign.page-home #page-content > .blk--hero:first-child .hero__inner {
   position: relative;
   z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   max-width: 1200px;
   padding: clamp(30px, 5vw, 66px) clamp(20px, 4vw, 54px);
+  text-align: left;
 }
 
 body.global-redesign.page-home #page-content > .blk--hero:first-child .hero__text {
   width: min(62%, 690px);
+  text-align: left;
   padding: clamp(28px, 4vw, 54px);
   border: 1px solid color-mix(in srgb, var(--color-white) 82%, transparent);
   border-radius: 26px;
