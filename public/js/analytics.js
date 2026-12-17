@@ -50,19 +50,10 @@ async function lookupApproxLocation() {
     const response = await fetch("https://ipapi.co/json/");
     if (!response.ok) return {};
     const data = await response.json();
-    const latitude = Number(data.latitude);
-    const longitude = Number(data.longitude);
-    const hasCoordinates = Number.isFinite(latitude) && Number.isFinite(longitude)
-      && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180;
     return {
       city: data.city || null,
       region: data.region || null,
       country: data.country_name || null,
-      // Afronden op één decimaal houdt de kaart bewust op globaal plaatsniveau.
-      ...(hasCoordinates ? {
-        lat: Math.round(latitude * 10) / 10,
-        lon: Math.round(longitude * 10) / 10,
-      } : {}),
     };
   } catch {
     return {};
@@ -84,7 +75,6 @@ export async function trackVisit() {
       city: geo.city || null,
       region: geo.region || null,
       country: geo.country || null,
-      ...(Number.isFinite(geo.lat) && Number.isFinite(geo.lon) ? { lat: geo.lat, lon: geo.lon } : {}),
       createdAt: serverTimestamp(),
     });
   } catch (error) {
