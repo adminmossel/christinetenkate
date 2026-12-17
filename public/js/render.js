@@ -51,10 +51,22 @@ export function normalizeExternalUrl(value) {
   return `https://${v}`;
 }
 
+function preserveRedesignPreview(path) {
+  if (typeof window === "undefined" || new URLSearchParams(window.location.search).get("redesignPreview") !== "1") return path;
+  try {
+    const url = new URL(path, window.location.origin);
+    if (url.origin !== window.location.origin) return path;
+    url.searchParams.set("redesignPreview", "1");
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return path;
+  }
+}
+
 function resolveLink(link) {
   if (!link || !link.value) return "#";
   switch (link.type) {
-    case "page": return `/${link.value.replace(/^\//, "")}`;
+    case "page": return preserveRedesignPreview(`/${link.value.replace(/^\//, "")}`);
     case "email": return `mailto:${link.value}`;
     case "phone": return `tel:${link.value.replace(/\s+/g, "")}`;
     case "anchor": return `#${link.value.replace(/^#/, "")}`;
@@ -309,7 +321,7 @@ export function applyPageTheme(theme, mediaMap = {}, doc = document) {
     classes.filter((c) => c === "blk--dark" || c === "blk--light").forEach((c) => main.classList.add(c));
   }
   // De globale glasstijl gaat vóór een oude pagina-uitstraling zoals "Studio".
-  if (!body.classList.contains("global-glass-style") && theme.look && /^[a-z]+$/.test(theme.look)) {
+  if (!body.classList.contains("global-glass-style") && !body.classList.contains("global-redesign") && theme.look && /^[a-z]+$/.test(theme.look)) {
     body.classList.add(`look-${theme.look}`);
   }
   if (theme.hideHeader) body.classList.add("page--no-header");
