@@ -1033,3 +1033,97 @@ body.is-near-footer::after { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   body::after { transition: none; }
 }
+
+
+/* Leesvoortgang: aan het einde verandert de balk in een afgerond vinkje. */
+.reading-progress {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 360ms cubic-bezier(.2,.8,.2,1),
+    height 360ms cubic-bezier(.2,.8,.2,1),
+    border-radius 360ms ease,
+    background 260ms ease,
+    box-shadow 260ms ease;
+}
+.reading-progress__check {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 800 17px/1 var(--font-body);
+  opacity: 0;
+  transform: scale(.35) rotate(-35deg);
+  transition: opacity 180ms ease 90ms, transform 360ms cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+.reading-progress.is-complete {
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--color-accent) 32%, transparent);
+}
+.reading-progress.is-complete > #reading-progress-fill { opacity: 0; transform: scaleX(1); }
+.reading-progress.is-complete .reading-progress__check {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+}
+.reading-progress.is-complete .reading-progress__check::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: 50%;
+  animation: progress-check-ring 700ms ease-out both;
+}
+@keyframes progress-check-ring {
+  from { opacity: .8; transform: scale(.65); }
+  to { opacity: 0; transform: scale(1.7); }
+}
+
+/* Zodra de footer in beeld komt, verhuist de terugknop naar de zijkant.
+   Extra ruimte onder de footertekst voorkomt dat de knop iets afdekt. */
+body.is-near-footer .site-footer {
+  padding-bottom: 104px;
+}
+body.is-near-footer .back-to-top-dock {
+  left: auto;
+  right: max(16px, env(safe-area-inset-right));
+  width: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-items: center;
+  gap: 9px;
+  transform: translate(0, 0);
+}
+body.is-near-footer .back-to-top {
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  gap: 0;
+}
+body.is-near-footer .back-to-top > span { display: none; }
+body.is-near-footer .reading-progress { width: 58px; }
+body.is-near-footer .reading-progress.is-complete {
+  width: 30px;
+  height: 30px;
+}
+@media (max-width: 640px) {
+  body.is-near-footer .site-footer { padding-bottom: 94px; }
+  body.is-near-footer .back-to-top-dock { right: max(12px, env(safe-area-inset-right)); }
+  body.is-near-footer .back-to-top { width: 44px; min-width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress, .reading-progress__check, .reading-progress.is-complete .reading-progress__check::after {
+    transition: none;
+    animation: none;
+  }
+}
