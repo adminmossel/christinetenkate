@@ -236,6 +236,28 @@ function hideLoader() {
   if (loader) loader.classList.add("is-hidden");
 }
 
+function renderHomepageTrustBadge(settings, slug) {
+  const container = document.getElementById("page-content");
+  if (!container || slug !== "home" || !settings?.trustBadgeUrl) return;
+
+  // De badge komt uit dezelfde mediabibliotheek-instelling als voorheen.
+  // We verplaatsen alleen de plek; beeldbestand en alternatieve tekst blijven gelijk.
+  const section = document.createElement("section");
+  section.className = "home-trust-badge";
+  section.setAttribute("aria-label", settings.trustBadgeAlt || "Keurmerk");
+
+  const frame = document.createElement("div");
+  frame.className = "home-trust-badge__frame";
+  const image = document.createElement("img");
+  image.src = settings.trustBadgeUrl;
+  image.alt = settings.trustBadgeAlt || "Keurmerk";
+  image.loading = "lazy";
+  image.decoding = "async";
+  frame.appendChild(image);
+  section.appendChild(frame);
+  container.appendChild(section);
+}
+
 async function loadPage() {
   const slug = currentSlug();
   document.body.classList.toggle("page-home", slug === "home");
@@ -269,6 +291,7 @@ async function loadPage() {
     const mediaMap = await fetchMediaMap(collectPageMediaIds(page));
     applyPageTheme(page.theme, mediaMap); // achtergrond, kleuren, lettertype per pagina
     renderBlocks(page.blocks || [], content, mediaMap);
+    renderHomepageTrustBadge(siteSettings, slug);
     preservePreviewLinks();
     enforceGlobalTypography();
     initContentReveal();
@@ -288,7 +311,7 @@ async function loadPage() {
 // initLayout() eerst (en gewacht) zodat de eigen kleuren van oma al
 // toegepast zijn vóórdat de pagina-inhoud verschijnt — anders flitst de
 // pagina heel even in de standaardkleuren.
-await initLayout();
+const siteSettings = await initLayout();
 initScrollFade();
 initCookieBanner();
 trackVisit();
