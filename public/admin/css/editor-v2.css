@@ -182,3 +182,29 @@ body.ed-preview .ed-frame { border-radius: 0; }
 .tour-card__nav .btn-admin { font-size: 16px; padding: 10px 20px; }
 .tour-card__skip { margin-left: auto; border: none; background: none; color: var(--color-ink-soft); text-decoration: underline; cursor: pointer; font-size: 14px; }
 #ed-help { font-weight: 600; }
+
+
+/* Admin editor: zelfde blauwe basis met bescheiden rood accent. */
+body.ed-body { background: #F4F6F9; }
+.ed-top { border-bottom-color: #E1E6ED; box-shadow: 0 3px 14px rgba(32,54,78,.04); }
+.ed-back:hover { background: #F8E8E9; color: #A94651; }
+.ed-devices button.is-active,
+.ed-hist button:not(:disabled):hover { color: #A94651; }
+.ed-left__tabs button.is-active,
+.rp-tabs button.is-active { color: #315F91; border-bottom-color: #BD535C; }
+.cat-card:hover { border-color: #BD535C; box-shadow: 0 4px 14px rgba(189,83,92,.12); }
+.cat-card__icon, .rp-title__icon { background: #F8E8E9; color: #A94651; }
+.lay-row.is-selected { background: #F8E8E9; color: #8F3F49; }
+.ed-stage { background-color: #E9EEF4; background-image: radial-gradient(#D4DDE7 1px, transparent 1px); }
+.fld input:focus, .fld textarea:focus, .fld select:focus { outline-color: #F8E8E9; border-color: #BD535C; }
+.tgl input:checked + .tgl__track { background: #315F91; }
+.icons__btn.is-active { background: #F8E8E9; color: #A94651; border-color: #BD535C; }
+.rep__item.is-open { border-color: #BD535C; box-shadow: 0 2px 10px rgba(189,83,92,.1); }
+.tour-card__step { color: #A94651; }
+@media (max-width: 760px) {
+  .ed-top { padding-inline: 9px; gap: 7px; }
+  .ed-top__center { display: none; }
+  .ed-main { grid-template-columns: 1fr; }
+  .ed-left, .ed-right { display: none; }
+  .ed-stage { padding: 10px; }
+}
