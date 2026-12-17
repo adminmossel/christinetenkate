@@ -328,6 +328,11 @@ export function applyPageTheme(theme, mediaMap = {}, doc = document) {
       if (redesignOwnsPalette && globalPaletteVars.has(k)) return;
       main.style.setProperty(k, v);
     });
+    if (redesignOwnsPalette) {
+      // Reset eventuele kleuren die al als inline paginathema-stijl stonden
+      // voordat de redesignmodus werd ingeschakeld.
+      globalPaletteVars.forEach((k) => main.style.removeProperty(k));
+    }
     classes.filter((c) => c === "blk--dark" || c === "blk--light").forEach((c) => main.classList.add(c));
   }
   // De globale glasstijl gaat vóór een oude pagina-uitstraling zoals "Studio".
