@@ -327,6 +327,35 @@ body.global-redesign[data-page-slug="ouderavonden"] #page-content > .blk:first-c
   background-image: url("https://images.pexels.com/photos/6951899/pexels-photo-6951899.jpeg?auto=compress&dpr=1&h=750&w=1260");
 }
 
+body.global-redesign[data-page-slug="referenties"] #page-content > .blk:first-child::after {
+  background-image: url("https://images.pexels.com/photos/39951328/pexels-photo-39951328/free-photo-of-business-workshop-with-attentive-participants.jpeg?auto=compress&dpr=1&h=750&w=1260");
+}
+
+body.global-redesign[data-page-slug="handige-links"] #page-content > .blk:first-child::after {
+  background-image: url("https://images.pexels.com/photos/36123565/pexels-photo-36123565.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1");
+}
+
+body.global-redesign[data-page-slug="contact"] #page-content > .blk:first-child::after {
+  background-image: url("https://images.pexels.com/photos/36123565/pexels-photo-36123565.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1");
+}
+
+/* Juridische pagina's blijven bewust rustig en tekstgericht, zonder decoratieve foto. */
+body.global-redesign[data-page-slug="algemene-voorwaarden"] #page-content > .blk:first-child,
+body.global-redesign[data-page-slug="privacy-policy"] #page-content > .blk:first-child {
+  min-height: 0;
+  display: block;
+}
+
+body.global-redesign[data-page-slug="algemene-voorwaarden"] #page-content > .blk:first-child > .blk__inner,
+body.global-redesign[data-page-slug="privacy-policy"] #page-content > .blk:first-child > .blk__inner {
+  padding-right: clamp(20px, 4vw, 54px);
+}
+
+body.global-redesign[data-page-slug="algemene-voorwaarden"] #page-content > .blk:first-child::after,
+body.global-redesign[data-page-slug="privacy-policy"] #page-content > .blk:first-child::after {
+  display: none;
+}
+
 /* Tegels, kaarten en cijfers: een rustig raster met duidelijke hiërarchie. */
 body.global-redesign .tile-grid,
 body.global-redesign .cards,
