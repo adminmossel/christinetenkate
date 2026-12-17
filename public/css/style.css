@@ -1127,3 +1127,49 @@ body.is-near-footer .reading-progress.is-complete {
     animation: none;
   }
 }
+
+
+/* Homepage: herkenbare badge/keurmerk direct bij de inhoud, niet verstopt in de footer. */
+.home-trust-badge {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(26px, 4vw, 46px) 20px clamp(36px, 5vw, 58px);
+  margin: 0 auto;
+}
+.home-trust-badge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(220px, 42vw);
+  height: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
+  opacity: .8;
+}
+.home-trust-badge__frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: 84px;
+  max-width: min(100%, 300px);
+  padding: 14px 20px;
+  border: 1px solid color-mix(in srgb, var(--color-line) 82%, white);
+  border-radius: 18px 8px 18px 8px;
+  background: color-mix(in srgb, #FFFFFF 88%, var(--color-bg));
+  box-shadow: 0 8px 24px rgba(30, 45, 37, .06);
+}
+.home-trust-badge img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 96px;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .home-trust-badge { padding: 22px 16px 34px; }
+  .home-trust-badge__frame { min-height: 72px; }
+}
