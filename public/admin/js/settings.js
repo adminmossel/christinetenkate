@@ -26,6 +26,9 @@ async function boot() {
   const data = snap.exists() ? snap.data() : {};
   siteSettings = data;
 
+  // Voor bestaande installaties staat de globale glasstijl standaard aan.
+  document.getElementById("s-glassStyleEnabled").checked = data.glassStyleEnabled !== false;
+
   document.getElementById("s-siteName").value = data.siteName || "Christine ten Kate";
   document.getElementById("s-logoText").value = data.logoText || "Christine <span>ten Kate</span>";
   document.getElementById("s-footerText").value = data.footerText || "";
@@ -210,6 +213,7 @@ async function save() {
       trustBadgeUrl,
       trustBadgeAlt,
       socialLinks,
+      glassStyleEnabled: document.getElementById("s-glassStyleEnabled").checked,
       colors: newColors,
       colorHistory,
       stickyContact: {
