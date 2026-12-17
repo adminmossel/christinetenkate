@@ -177,7 +177,6 @@ function renderFooter(settings) {
       <div>
         <h2>${settings.siteName || "Christine ten Kate"}</h2>
         <p>${settings.footerText || ""}</p>
-        ${settings.trustBadgeUrl ? `<img src="${settings.trustBadgeUrl}" alt="${settings.trustBadgeAlt || "Keurmerk"}" class="site-footer__badge">` : ""}
       </div>
       <div>
         <h3>Contact</h3>
