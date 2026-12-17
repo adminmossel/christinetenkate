@@ -314,7 +314,14 @@ export function applyPageTheme(theme, mediaMap = {}, doc = document) {
   }
   if (!theme) return;
   const { css, vars, classes } = styleToCss(theme, mediaMap);
-  Object.entries(css).forEach(([k, v]) => { if (k.startsWith("background")) body.style.setProperty(k, v); });
+  const redesignOwnsPalette = body.classList.contains("global-redesign");
+  Object.entries(css).forEach(([k, v]) => {
+    if (!k.startsWith("background")) return;
+    // De sitebrede redesign volgt de achtergrondkleur uit de algemene huisstijl;
+    // een los, eerder opgeslagen Studio-vlak mag die kleur niet terugzetten.
+    if (redesignOwnsPalette && k === "background-color") return;
+    body.style.setProperty(k, v);
+  });
   ["--font-display", "--font-body"].forEach((k) => { if (vars[k]) body.style.setProperty(k, vars[k]); });
   if (main) {
     const redesignOwnsPalette = body.classList.contains("global-redesign");
