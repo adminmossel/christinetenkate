@@ -10,61 +10,132 @@
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/admin/css/admin.css" />
   <link rel="stylesheet" href="/admin/css/admin-theme.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style id="auth-gate-style">body{visibility:hidden;}</style>
 </head>
 <body class="admin">
-  <div id="admin-main-content">
-    <div class="admin-header">
+  <div id="admin-main-content" class="stats-page">
+    <div class="admin-header stats-header">
       <div>
+        <span class="stats-kicker">INZICHT IN JE WEBSITE</span>
         <h1>Statistieken</h1>
-        <p>Bezoeken van de afgelopen periode. Er wordt bewust geen IP-adres bewaard, alleen een geschatte plaats/land.</p>
+        <p>Een helder beeld van de bezoekers, hun startpagina en de apparaten die ze gebruiken.</p>
+      </div>
+      <div class="stats-header__meta">
+        <span class="stats-live-dot"></span>
+        <span id="stats-updated">Gegevens worden geladen…</span>
       </div>
     </div>
 
-    <div class="stats-cards">
-      <div class="admin-card stats-card">
+    <section class="stats-cards" aria-label="Bezoekoverzicht">
+      <article class="admin-card stats-card stats-card--today">
         <span class="stats-card__label">Vandaag</span>
-        <span class="stats-card__value" id="stat-today">—</span>
+        <strong class="stats-card__value" id="stat-today">—</strong>
+        <span class="stats-card__note">Geregistreerde sessies</span>
+      </article>
+      <article class="admin-card stats-card">
+        <span class="stats-card__label">Afgelopen 7 dagen</span>
+        <strong class="stats-card__value" id="stat-7d">—</strong>
+        <span class="stats-card__note">Inclusief vandaag</span>
+      </article>
+      <article class="admin-card stats-card stats-card--accent">
+        <span class="stats-card__label">Afgelopen 30 dagen</span>
+        <strong class="stats-card__value" id="stat-30d">—</strong>
+        <span class="stats-card__note" id="stat-30d-note">Inclusief vandaag</span>
+      </article>
+      <article class="admin-card stats-card">
+        <span class="stats-card__label">Totaal</span>
+        <strong class="stats-card__value" id="stat-total">—</strong>
+        <span class="stats-card__note">Sinds start van de meting</span>
+      </article>
+    </section>
+
+    <section class="admin-card stats-panel stats-trend">
+      <div class="stats-panel__head">
+        <div>
+          <span class="stats-section-kicker">BEZOEK IN DE TIJD</span>
+          <h2>Hoe ontwikkelt het bezoek zich?</h2>
+          <p>Elke dag één meetpunt. Zo zie je in één oogopslag wanneer de website vaker wordt bezocht.</p>
+        </div>
+        <div class="stats-range" role="group" aria-label="Periode van de grafiek">
+          <button type="button" data-days="14">14 dagen</button>
+          <button type="button" data-days="30" class="is-active" aria-pressed="true">30 dagen</button>
+          <button type="button" data-days="90">90 dagen</button>
+        </div>
       </div>
-      <div class="admin-card stats-card">
-        <span class="stats-card__label">Laatste 7 dagen</span>
-        <span class="stats-card__value" id="stat-7d">—</span>
+      <div id="stats-trend-chart" class="stats-trend__chart" aria-live="polite">
+        <p class="stats-empty">De grafiek wordt geladen…</p>
       </div>
-      <div class="admin-card stats-card">
-        <span class="stats-card__label">Laatste 30 dagen</span>
-        <span class="stats-card__value" id="stat-30d">—</span>
+      <div class="stats-chart-foot">
+        <span><i class="stats-legend-dot stats-legend-dot--blue"></i> Geregistreerde sessies per dag</span>
+        <span id="stats-trend-summary"></span>
       </div>
-      <div class="admin-card stats-card">
-        <span class="stats-card__label">Totaal (alle tijd)</span>
-        <span class="stats-card__value" id="stat-total">—</span>
-      </div>
+    </section>
+
+    <div class="stats-grid stats-grid--two">
+      <section class="admin-card stats-panel">
+        <div class="stats-panel__head stats-panel__head--compact">
+          <div>
+            <span class="stats-section-kicker">EERSTE INDRUK</span>
+            <h2>Binnenkomende pagina’s</h2>
+            <p>De pagina waarop een browsersessie begon. Dit is dus geen lijst van alle pagina’s die iemand daarna heeft bekeken.</p>
+          </div>
+        </div>
+        <div id="stat-top-pages" class="stats-ranked-list"><p class="stats-empty">Wordt geladen…</p></div>
+      </section>
+
+      <section class="admin-card stats-panel">
+        <div class="stats-panel__head stats-panel__head--compact">
+          <div>
+            <span class="stats-section-kicker">WAAR KOMEN BEZOEKEN VANDAAN?</span>
+            <h2>Locaties</h2>
+            <p>Een globale schatting op basis van de verbinding. Geen exacte adressen of individuele bezoekers.</p>
+          </div>
+        </div>
+        <div id="stats-map" class="stats-map" role="img" aria-label="Kaart met globale locaties van bezoekers"></div>
+        <p class="stats-map__note" id="stats-map-note">Locaties worden geladen…</p>
+        <div id="stat-top-locations" class="stats-ranked-list stats-ranked-list--locations"><p class="stats-empty">Wordt geladen…</p></div>
+      </section>
     </div>
 
-    <div class="admin-card">
-      <h3>Bezoeken per dag (laatste 14 dagen)</h3>
-      <div id="stat-daily-chart" class="daily-chart"><p style="font-size:var(--fs-sm);color:var(--color-ink-soft);">Wordt geladen…</p></div>
+    <div class="stats-grid stats-grid--two">
+      <section class="admin-card stats-panel">
+        <div class="stats-panel__head stats-panel__head--compact">
+          <div>
+            <span class="stats-section-kicker">SCHERM EN APPARAAT</span>
+            <h2>Hoe bekijken mensen de site?</h2>
+            <p>De verdeling tussen mobiel, tablet en desktop.</p>
+          </div>
+        </div>
+        <div id="stat-devices" class="stats-ranked-list"><p class="stats-empty">Wordt geladen…</p></div>
+      </section>
+      <section class="admin-card stats-panel">
+        <div class="stats-panel__head stats-panel__head--compact">
+          <div>
+            <span class="stats-section-kicker">BROWSER EN HERKOMST</span>
+            <h2>Waarmee bezoeken ze de site?</h2>
+            <p>De browser en, waar beschikbaar, de website die naar je verwees.</p>
+          </div>
+        </div>
+        <h3 class="stats-subheading">Browsers</h3>
+        <div id="stat-browsers" class="stats-ranked-list"><p class="stats-empty">Wordt geladen…</p></div>
+        <h3 class="stats-subheading stats-subheading--spaced">Verwijzende websites</h3>
+        <div id="stat-referrers" class="stats-ranked-list"><p class="stats-empty">Wordt geladen…</p></div>
+      </section>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-      <div class="admin-card">
-        <h3>Meest bezochte pagina's</h3>
-        <div id="stat-top-pages"><p style="font-size:var(--fs-sm);color:var(--color-ink-soft);">Wordt geladen…</p></div>
+    <aside class="stats-explainer">
+      <div class="stats-explainer__icon" aria-hidden="true">i</div>
+      <div>
+        <strong>Zo lees je deze cijfers</strong>
+        <p>Er wordt maximaal één bezoek per browsersessie geregistreerd. De cijfers zijn daarom sessies en geen telling van unieke personen. Beheerders die zijn ingelogd worden vanaf nu niet meer meegeteld. Bezoeken uit eerdere periodes kunnen nog wel eigen bezoeken bevatten, omdat toen niet werd vastgelegd wie beheerder was.</p>
+        <p>Er wordt geen IP-adres opgeslagen. Plaats- en landinformatie zijn schattingen; kaartpunten zijn bewust afgerond en geven geen exacte locatie weer.</p>
       </div>
-      <div class="admin-card">
-        <h3>Waar bezoekers vandaan komen</h3>
-        <div id="stat-top-locations"><p style="font-size:var(--fs-sm);color:var(--color-ink-soft);">Wordt geladen…</p></div>
-      </div>
-    </div>
-
-    <div class="admin-card">
-      <h3>Apparaat &amp; browser</h3>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-        <div id="stat-devices"></div>
-        <div id="stat-browsers"></div>
-      </div>
-    </div>
+    </aside>
   </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script type="module" src="/admin/js/stats.js"></script>
 </body>
 </html>
