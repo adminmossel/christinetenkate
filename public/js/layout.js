@@ -217,6 +217,7 @@ export async function initLayout() {
   } catch (err) {
     console.error("Site-instellingen konden niet geladen worden:", err);
   }
+  applyGlobalGlassStyle(settings);
   applyColors(settings.colors);
   applyOriginalTypography();
   await renderHeader(settings);
@@ -246,6 +247,14 @@ function initHeaderScrollEffect() {
   };
   update();
   window.addEventListener("scroll", update, { passive: true });
+}
+
+/** Schakelt de glasstijl sitebreed in of uit op basis van de algemene website-instelling. */
+function applyGlobalGlassStyle(settings) {
+  const enabled = settings.glassStyleEnabled !== false;
+  const stylesheet = document.getElementById("glass-theme-stylesheet");
+  if (stylesheet) stylesheet.media = enabled ? "all" : "not all";
+  document.body.classList.toggle("global-glass-style", enabled);
 }
 
 /** Overschrijft de standaardkleuren uit tokens.css met de kleuren die oma in Instellingen heeft gekozen. */
