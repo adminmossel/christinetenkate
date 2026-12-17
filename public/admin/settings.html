@@ -70,6 +70,37 @@
       </p>
     </div>
 
+    <div class="admin-card admin-card--redesign">
+      <h3>Nieuwe vormgeving</h3>
+      <p style="font-size:var(--fs-sm);color:var(--color-ink-soft);">
+        Een alternatief, professioneel ontwerp voor alle bestaande en nieuwe pagina’s. De huidige teksten, links, inhoud en kleuren blijven ongewijzigd.
+      </p>
+      <label style="display:flex;align-items:flex-start;gap:10px;margin:8px 0 12px;">
+        <input type="checkbox" id="s-redesignLayoutEnabled" style="margin-top:4px;">
+        <span>
+          <strong>Nieuwe vormgeving op de hele website gebruiken</strong>
+          <span style="display:block;font-size:var(--fs-sm);color:var(--color-ink-soft);margin-top:4px;">
+            Aanpassen kan altijd: zet de optie uit om terug te gaan naar de huidige vormgeving.
+          </span>
+        </span>
+      </label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <button type="button" class="btn-admin btn-admin--primary" id="s-preview-redesign">Bekijk volledige voorbeeldsite ↗</button>
+      </div>
+      <div class="admin-redesign-preview">
+        <div class="admin-redesign-preview__head">
+          <strong>Voorbeeld — homepage</strong>
+          <span style="font-size:var(--fs-xs);color:var(--color-ink-soft);">Je kunt in het voorbeeld ook naar andere pagina’s navigeren.</span>
+        </div>
+        <iframe
+          id="s-redesign-preview-frame"
+          src="/?redesignPreview=1"
+          title="Voorbeeld van de nieuwe vormgeving van de website"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+
     <div class="admin-card">
       <h3>Huisstijl</h3>
       <div class="admin-field">
