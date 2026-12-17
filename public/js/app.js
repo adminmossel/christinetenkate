@@ -224,6 +224,7 @@ function hideLoader() {
 async function loadPage() {
   const slug = currentSlug();
   document.body.classList.toggle("page-home", slug === "home");
+  document.body.dataset.pageSlug = slug;
   const content = document.getElementById("page-content");
 
   try {
