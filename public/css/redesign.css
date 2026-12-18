@@ -1505,3 +1505,244 @@ body.global-redesign .site-footer {
   body.global-redesign .image-text--right .image-text__media::before { inset: 8px 8px 0 0; }
   body.global-redesign .cta::after { right: 15px; top: 15px; }
 }
+
+
+/* ==========================================================
+   Verfijning navigatie en kolommen
+   Geen uitgerekte zijlijnen of decoratieve kaders; één
+   gelijkmatige balk -> dock overgang op desktop en mobiel.
+   ========================================================== */
+body.global-redesign .site-header {
+  top: 0;
+  padding: 0;
+  transition: top 380ms cubic-bezier(.2,.8,.2,1), padding 380ms cubic-bezier(.2,.8,.2,1);
+}
+body.global-redesign .site-header.is-scrolled {
+  top: 10px;
+  padding: 0 12px;
+}
+body.global-redesign .site-header__island {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 66px;
+  margin: 0 auto;
+  padding: 14px clamp(18px,3vw,34px);
+  border: 1px solid transparent;
+  border-bottom-color: color-mix(in srgb, var(--color-line) 82%, transparent);
+  border-radius: 0 0 18px 18px;
+  box-shadow: none;
+  transition:
+    width 420ms cubic-bezier(.2,.8,.2,1),
+    min-height 360ms cubic-bezier(.2,.8,.2,1),
+    padding 360ms cubic-bezier(.2,.8,.2,1),
+    border-radius 360ms cubic-bezier(.2,.8,.2,1),
+    border-color 260ms ease,
+    background 280ms ease,
+    box-shadow 320ms ease;
+}
+body.global-redesign .site-header__island::after {
+  height: 2px;
+  opacity: .8;
+  transition: opacity 260ms ease;
+}
+body.global-redesign .site-header.is-scrolled .site-header__island {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  width: min(100%, 700px);
+  max-width: none;
+  min-height: 54px;
+  padding: 8px 10px 8px 20px;
+  border: 1px solid color-mix(in srgb, var(--color-line) 78%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  box-shadow: 0 14px 34px rgba(31,46,39,.13);
+}
+body.global-redesign .site-header.is-scrolled .site-header__island::after {
+  opacity: 0;
+}
+body.global-redesign .site-header__start {
+  grid-column: 1;
+  justify-self: start;
+  min-width: 0;
+  margin-right: 0;
+}
+body.global-redesign .site-header .site-search {
+  grid-column: 2;
+  justify-self: center;
+  width: 160px;
+  max-width: 100%;
+  min-width: 0;
+  transition: opacity 220ms ease, transform 360ms ease;
+}
+body.global-redesign .site-header .nav-toggle {
+  grid-column: 3;
+  justify-self: end;
+  align-self: center;
+}
+body.global-redesign .site-header.is-scrolled .site-logo__img {
+  height: 32px;
+}
+
+/* Geen glanzende witte rand op de menuknop. Toetsenbordfocus blijft zichtbaar,
+   maar krijgt een rustige rode/blauwe markering in plaats van een witte ring. */
+body.global-redesign .nav-toggle {
+  min-height: 42px;
+  height: 42px;
+  padding: 0 18px;
+  border: 0 !important;
+  border-radius: 999px;
+  outline: none;
+  background: var(--rd-logo-blue);
+  background-image: none !important;
+  color: #fff;
+  box-shadow: none !important;
+  transform: none;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+body.global-redesign .nav-toggle:hover {
+  background: var(--color-primary-dark);
+  color: #fff;
+  box-shadow: none !important;
+  transform: translateY(-1px);
+}
+body.global-redesign .nav-toggle:focus-visible {
+  outline: 2px solid var(--rd-logo-red);
+  outline-offset: 3px;
+}
+body.global-redesign .nav-toggle.is-open {
+  background: var(--color-primary-dark);
+  color: #fff;
+}
+
+/* Kolommen en featureblokken mogen hun natuurlijke inhoudshoogte houden. */
+body.global-redesign .block-columns,
+body.global-redesign .features {
+  align-items: start;
+}
+body.global-redesign .block-columns > .block-column,
+body.global-redesign .features > .feature {
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  align-self: start;
+}
+body.global-redesign .features .feature {
+  padding: 21px;
+  border: 1px solid rgba(220,213,195,.86);
+  border-left: 1px solid rgba(220,213,195,.86);
+  border-radius: 15px;
+  background: rgba(255,255,255,.82);
+  box-shadow: none;
+}
+body.global-redesign .features .feature:nth-child(2n) {
+  border-color: rgba(220,213,195,.86);
+}
+body.global-redesign .image-text__media,
+body.global-redesign .image-text--right .image-text__media {
+  padding: 0;
+}
+body.global-redesign .image-text__media::before {
+  display: none !important;
+}
+body.global-redesign .block-faq--cards details:nth-child(even),
+body.global-redesign .block-faq--cards details:nth-child(odd) {
+  border-left: 1px solid var(--rd-line);
+}
+body.global-redesign .block-quote--classic {
+  border-left: 1px solid var(--rd-line);
+  border-top: 3px solid var(--rd-logo-red);
+}
+body.global-redesign .callout {
+  border-left: 1px solid var(--rd-line);
+  border-top: 3px solid var(--rd-logo-blue);
+}
+body.global-redesign .blk--boxed::before {
+  display: none;
+}
+
+/* Geen schuine verschuivingen tussen secties of tegels. */
+@media (min-width: 901px) {
+  body.global-redesign.page-home #page-content > .blk:nth-child(3n+2) .blk__inner,
+  body.global-redesign.page-home #page-content > .blk:nth-child(4n+3) .blk__inner,
+  body.global-redesign.page-home #page-content > .blk:nth-child(3n+2) .tile:nth-child(3n+2) {
+    transform: none;
+  }
+}
+
+/* Mobiel: dezelfde layout tijdens de overgang, met een smalle zoekbalk
+   en genoeg ruimte voor het logo en de menuknop. */
+@media (max-width: 860px) {
+  body.global-redesign .site-header__island,
+  body.global-redesign .site-header.is-scrolled .site-header__island {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    max-width: 560px;
+    min-height: 60px;
+    padding: 10px 14px;
+    border-radius: 0 0 16px 16px;
+  }
+  body.global-redesign .site-header.is-scrolled {
+    top: 7px;
+    padding: 0 8px;
+  }
+  body.global-redesign .site-header.is-scrolled .site-header__island {
+    min-height: 50px;
+    padding: 6px 8px 6px 12px;
+    border-radius: 999px;
+  }
+  body.global-redesign .site-header__start {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  body.global-redesign .site-header .site-search {
+    flex: 1 1 72px;
+    width: auto;
+    min-width: 58px;
+    max-width: 150px;
+    margin-left: auto;
+  }
+  body.global-redesign .site-header .site-search input,
+  body.global-redesign .site-header .site-search input:focus {
+    width: 100%;
+    min-width: 0;
+  }
+  body.global-redesign .site-header .nav-toggle {
+    flex: 0 0 40px;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+}
+@media (max-width: 640px) {
+  body.global-redesign .site-header__island {
+    padding: 9px 12px;
+  }
+  body.global-redesign .site-header.is-scrolled .site-header__island {
+    padding: 6px 7px 6px 11px;
+  }
+  body.global-redesign .site-header.is-scrolled .site-logo__img {
+    height: 28px;
+  }
+  body.global-redesign .features {
+    gap: 12px;
+  }
+  body.global-redesign .features .feature {
+    padding: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.global-redesign .site-header,
+  body.global-redesign .site-header__island,
+  body.global-redesign .site-header .site-search,
+  body.global-redesign .nav-toggle {
+    transition: none !important;
+  }
+}
