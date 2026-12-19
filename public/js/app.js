@@ -104,6 +104,7 @@ function initBackToTop(enabled) {
     if (fill) fill.style.transform = `scaleX(${percentage / 100})`;
     if (progress) {
       progress.setAttribute("aria-valuenow", String(Math.round(percentage)));
+      progress.classList.toggle("is-finishing", percentage >= 97);
       progress.classList.toggle("is-complete", percentage >= 99.5);
       progress.setAttribute("aria-label", percentage >= 99.5 ? "Pagina helemaal gelezen" : "Leesvoortgang");
     }
