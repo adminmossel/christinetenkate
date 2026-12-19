@@ -32,3 +32,12 @@ body:has(#back-to-top-dock.is-visible) #site-footer{
     padding-bottom:max(118px,calc(env(safe-area-inset-bottom) + 110px))!important;
   }
 }
+
+/* Houd de knop herkenbaar en reserveer footerplek op basis van de actuele scrollpositie. */
+#back-to-top{width:max-content!important;min-width:94px!important;justify-content:center!important}
+#back-to-top>span{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+body.back-to-top-near-footer #site-footer{padding-bottom:max(142px,calc(env(safe-area-inset-bottom) + 134px))!important}
+@media(max-width:640px){
+  #back-to-top{min-width:90px!important;height:38px;min-height:38px;padding:0 11px}
+  body.back-to-top-near-footer #site-footer{padding-bottom:max(138px,calc(env(safe-area-inset-bottom) + 130px))!important}
+}

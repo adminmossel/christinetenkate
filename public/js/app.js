@@ -96,6 +96,9 @@ function initBackToTop(enabled) {
   dock.hidden = false;
   const onScroll = () => {
     dock.classList.toggle("is-visible", window.scrollY > 480);
+    const footer = document.getElementById("site-footer");
+    const footerIsNear = footer && footer.getBoundingClientRect().top < window.innerHeight + 80;
+    document.body.classList.toggle("back-to-top-near-footer", Boolean(footerIsNear && window.scrollY > 480));
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const percentage = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
     if (fill) fill.style.transform = `scaleX(${percentage / 100})`;
