@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/blocks.css" />
   <link rel="stylesheet" href="/css/glass.css" id="glass-theme-stylesheet" media="not all" />
-  <link rel="stylesheet" href="/css/redesign.css" />
+  <link rel="stylesheet" href="/css/redesign.css?v=114" />
   <link rel="stylesheet" href="https://trustseals.trust-guard.com/security/res/cert-style-v2.0.2.css" crossorigin="anonymous" />
   <script src="/js/vendor/dompurify.min.js"></script>
   <meta name="google-site-verification" content="-wue5ERw4G2rLbBdZF232pyZLCytHYncPGbmSTmoOWM" />
@@ -31,6 +31,11 @@
   <a class="skip-link" href="#page-content">Ga naar inhoud</a>
   <header class="site-header" id="site-header"></header>
 
+  <div class="page-reading-progress" id="reading-progress" role="progressbar" aria-label="Leesvoortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span id="reading-progress-fill"></span>
+    <span class="page-reading-progress__check" aria-hidden="true">✓</span>
+  </div>
+
   <nav class="breadcrumb container" id="breadcrumb" aria-label="Paginanavigatie"></nav>
 
   <main id="page-content" class="content-blocks"></main>
@@ -42,17 +47,13 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
       <span>Naar boven</span>
     </button>
-    <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Leesvoortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <span class="reading-progress__track"><span id="reading-progress-fill"></span></span>
-      <span class="reading-progress__check" aria-hidden="true">✓</span>
-    </div>
-  </div>
+</div>
 
   <div class="tgBanner">
     <a href="https://trustseals.trust-guard.com/security/www.christine-tenkate.nl?id=282" target="_blank" rel="noopener noreferrer">
       <img alt="Trust Guard Security Scanned" class="tgfloat-inner" src="https://trustseals.trust-guard.com/security/seals/pg4w26qdnzl7160y5er0lx1k-1mng6xeqdj9g6dy8po34k27r.svg" style="border: 0;" />
     </a>
   </div>
-  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/app.js?v=114"></script>
 </body>
 </html>
