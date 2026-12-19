@@ -301,7 +301,7 @@ async function loadPage() {
     initContentReveal();
     initImageReveal();
     initContactForms();
-    initBackToTop(page.showBackToTop !== false);
+    initBackToTop(true);
     initFooterReveal();
     hideLoader();
   } catch (err) {

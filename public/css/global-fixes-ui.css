@@ -18,3 +18,15 @@ body.is-near-footer #back-to-top-dock,body.is-near-footer #back-to-top-dock.is-v
 body.is-near-footer #site-footer{padding-bottom:max(104px,calc(env(safe-area-inset-bottom) + 96px))!important}
 @media(max-width:640px){#back-to-top-dock,body.is-near-footer #back-to-top-dock,body.is-near-footer #back-to-top-dock.is-visible{left:50%!important;right:auto!important;width:136px!important;bottom:max(8px,calc(env(safe-area-inset-bottom) + 8px))!important;transform:translate(-50%,0)!important}#back-to-top{min-height:38px;height:38px;padding:0 13px}#back-to-top svg{width:16px;height:16px}.reading-progress{width:86px;height:18px;gap:6px}.reading-progress>.reading-progress__track{flex-basis:63px;width:63px;height:4px}.reading-progress>.reading-progress__check{flex-basis:17px;width:17px;height:17px}body.is-near-footer #site-footer{padding-bottom:max(100px,calc(env(safe-area-inset-bottom) + 92px))!important}}
 @media(prefers-reduced-motion:reduce){#back-to-top-dock,#reading-progress>*{transition:none!important}}
+
+/* Cookiemelding neemt de onderste zone in; houd het compacte dock erboven. */
+body:has(.cookie-banner) #back-to-top-dock,
+body:has(.cookie-banner).is-near-footer #back-to-top-dock {
+  bottom: max(148px, calc(env(safe-area-inset-bottom) + 140px)) !important;
+}
+@media (max-width:640px) {
+  body:has(.cookie-banner) #back-to-top-dock,
+  body:has(.cookie-banner).is-near-footer #back-to-top-dock {
+    bottom: max(214px, calc(env(safe-area-inset-bottom) + 206px)) !important;
+  }
+}
