@@ -30,3 +30,17 @@ body:has(.cookie-banner).is-near-footer #back-to-top-dock {
     bottom: max(214px, calc(env(safe-area-inset-bottom) + 206px)) !important;
   }
 }
+
+/* Finale correctie: label blijft aan de knop, ook wanneer de footer zichtbaar is. */
+#back-to-top{width:auto!important;min-width:0!important;border-radius:999px!important}
+#back-to-top>span{display:inline-flex!important;align-items:center}
+body:has(.cookie-banner) #back-to-top-dock,
+body:has(.cookie-banner).is-near-footer #back-to-top-dock {
+  bottom:max(172px,calc(env(safe-area-inset-bottom) + 164px))!important;
+}
+@media(max-width:640px) {
+  body:has(.cookie-banner) #back-to-top-dock,
+  body:has(.cookie-banner).is-near-footer #back-to-top-dock {
+    bottom:max(258px,calc(env(safe-area-inset-bottom) + 250px))!important;
+  }
+}
