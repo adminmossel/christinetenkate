@@ -22,3 +22,13 @@ body.is-near-footer #site-footer{padding-bottom:max(104px,calc(env(safe-area-ins
 
 /* Laat het dock pas zien nadat de cookiemelding is gesloten; nooit tekst overlappen. */
 body:has(.cookie-banner) #back-to-top-dock{display:none!important}
+
+/* Reserveer een lege footerzone zodra de zwevende dock-knop verschijnt. */
+body:has(#back-to-top-dock.is-visible) #site-footer{
+  padding-bottom:max(124px,calc(env(safe-area-inset-bottom) + 116px))!important;
+}
+@media(max-width:640px){
+  body:has(#back-to-top-dock.is-visible) #site-footer{
+    padding-bottom:max(118px,calc(env(safe-area-inset-bottom) + 110px))!important;
+  }
+}
