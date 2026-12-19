@@ -143,3 +143,6 @@ body:has(.main-nav__more.is-open){overflow:hidden}
   }
   #site-header .nav-toggle svg line{transition:none!important}
 }
+
+/* De actieve pagina krijgt alleen een zachte achtergrond; geen lange onderstreping. */
+#main-nav-more .main-nav__list--more a::after{display:none!important;content:none!important}
