@@ -83,19 +83,19 @@ function initBackToTop(enabled) {
   const progress = document.getElementById("reading-progress");
   const fill = document.getElementById("reading-progress-fill");
   if (!btn || !dock) return;
-
   if (btn._scrollHandler) {
     window.removeEventListener("scroll", btn._scrollHandler);
     window.removeEventListener("resize", btn._scrollHandler);
     btn._scrollHandler = null;
   }
-
-  dock.hidden = !enabled;
-  dock.classList.remove("is-visible");
-
+  if (!enabled) {
+    dock.hidden = true;
+    dock.classList.remove("is-visible");
+    return;
+  }
+  dock.hidden = false;
   const onScroll = () => {
-    if (enabled) dock.classList.toggle("is-visible", window.scrollY > 480);
-
+    dock.classList.toggle("is-visible", window.scrollY > 480);
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const percentage = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
     if (fill) fill.style.transform = `scaleX(${percentage / 100})`;
@@ -105,17 +105,16 @@ function initBackToTop(enabled) {
       progress.setAttribute("aria-label", percentage >= 99.5 ? "Pagina helemaal gelezen" : "Leesvoortgang");
     }
   };
-
   btn._scrollHandler = onScroll;
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
   onScroll();
-
-  if (enabled && !btn._clickBound) {
+  if (!btn._clickBound) {
     btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     btn._clickBound = true;
   }
 }
+
 function initScrollFade() {
   let ticking = false;
   const update = () => {
