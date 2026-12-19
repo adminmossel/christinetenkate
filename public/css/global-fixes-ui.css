@@ -1,13 +1,20 @@
-#reading-progress.page-reading-progress{position:fixed;z-index:9999;top:0;left:0;right:0;display:block;width:100%;height:3px;overflow:visible;border:0;border-radius:0;background:rgba(31,46,39,.13);box-shadow:none;pointer-events:none}
-#reading-progress>#reading-progress-fill{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:0 999px 999px 0;background:linear-gradient(90deg,var(--color-accent),var(--color-primary));transform:scaleX(0);transform-origin:left center;transition:transform .14s linear}
-#reading-progress>.page-reading-progress__check{position:absolute;top:max(12px,calc(env(safe-area-inset-top) + 8px));right:max(14px,env(safe-area-inset-right));display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:var(--color-primary);color:#fff;box-shadow:0 3px 12px rgba(31,46,39,.18);font:700 15px/1 var(--font-body);opacity:0;visibility:hidden;transform:translateY(-5px) scale(.82);transition:opacity .18s,transform .22s,visibility .18s}
-#reading-progress.is-complete>#reading-progress-fill{transform:scaleX(1)}
-#reading-progress.is-complete>.page-reading-progress__check{opacity:1;visibility:visible;transform:none}
-#back-to-top-dock{left:max(16px,env(safe-area-inset-left))!important;right:auto!important;width:auto!important;justify-items:start!important}
+/* Compacte zwevende terugknop met leesbalk er direct onder. */
+#back-to-top-dock{position:fixed!important;z-index:95;left:50%!important;right:auto!important;bottom:max(10px,calc(env(safe-area-inset-bottom) + 8px))!important;width:144px!important;display:grid!important;grid-template-columns:1fr;justify-items:center!important;align-items:center;gap:5px!important;opacity:0;pointer-events:none;transform:translate(-50%,14px)!important;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1)}
 #back-to-top-dock[hidden]{display:none!important}
-body.is-near-footer #back-to-top-dock{left:max(16px,env(safe-area-inset-left))!important;right:auto!important;width:auto!important;justify-items:start!important;transform:none!important}
-body.is-near-footer #back-to-top{width:46px;min-width:46px;height:46px;padding:0;border-radius:50%;gap:0}
-body.is-near-footer #back-to-top>span{display:none}
-body.is-near-footer #site-footer{padding-bottom:max(116px,calc(env(safe-area-inset-bottom) + 108px))!important}
-@media(max-width:640px){#back-to-top-dock,body.is-near-footer #back-to-top-dock{left:max(12px,env(safe-area-inset-left))!important;right:auto!important}#reading-progress>.page-reading-progress__check{top:max(10px,calc(env(safe-area-inset-top) + 7px));right:max(10px,env(safe-area-inset-right));width:26px;height:26px}body.is-near-footer #back-to-top{width:44px;min-width:44px;height:44px}body.is-near-footer #site-footer{padding-bottom:max(112px,calc(env(safe-area-inset-bottom) + 104px))!important}}
-@media(prefers-reduced-motion:reduce){#reading-progress>*,#back-to-top-dock,.site-header .nav-toggle{transition:none!important}}
+#back-to-top-dock.is-visible{opacity:1;pointer-events:auto;transform:translate(-50%,0)!important}
+body.is-near-footer #back-to-top-dock,body.is-near-footer #back-to-top-dock.is-visible{left:50%!important;right:auto!important;bottom:max(10px,calc(env(safe-area-inset-bottom) + 8px))!important;width:144px!important;display:grid!important;justify-items:center!important;transform:translate(-50%,0)!important}
+#back-to-top{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;height:40px;padding:0 15px;border:0;border-radius:999px;background:color-mix(in srgb,var(--color-primary) 94%,transparent);color:#fff;box-shadow:0 7px 22px rgba(20,35,28,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font:600 var(--fs-sm)/1 var(--font-body)}
+#back-to-top:hover{background:var(--color-primary-dark);color:#fff}
+#back-to-top:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+#back-to-top svg{width:17px;height:17px;flex:0 0 17px}
+.reading-progress{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:92px;height:19px;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;transition:none}
+.reading-progress>.reading-progress__track{position:relative;display:block;flex:0 0 68px;width:68px;height:4px;overflow:hidden;border:0;border-radius:999px;background:rgba(110,110,115,.25);box-shadow:none;transform:none}
+.reading-progress__track>#reading-progress-fill{display:block;width:100%;height:100%;border:0;border-radius:inherit;background:linear-gradient(90deg,var(--color-accent),var(--color-primary));transform:scaleX(0);transform-origin:left center;transition:transform .16s linear}
+.reading-progress>.reading-progress__check{position:static;display:grid;flex:0 0 17px;place-items:center;width:17px;height:17px;overflow:hidden;border:1px solid rgba(110,110,115,.35);border-radius:50%;background:transparent;color:transparent;opacity:.6;transform:none;box-shadow:none;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.reading-progress__check svg{display:block;width:10px;height:10px;overflow:visible}
+.reading-progress.is-complete,.reading-progress.is-complete{width:92px;height:19px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.reading-progress.is-complete>.reading-progress__track>#reading-progress-fill{opacity:1;transform:scaleX(1)}
+.reading-progress.is-complete>.reading-progress__check{border-color:var(--color-primary);background:var(--color-primary);color:#fff;opacity:1;transform:none}
+body.is-near-footer #site-footer{padding-bottom:max(104px,calc(env(safe-area-inset-bottom) + 96px))!important}
+@media(max-width:640px){#back-to-top-dock,body.is-near-footer #back-to-top-dock,body.is-near-footer #back-to-top-dock.is-visible{left:50%!important;right:auto!important;width:136px!important;bottom:max(8px,calc(env(safe-area-inset-bottom) + 8px))!important;transform:translate(-50%,0)!important}#back-to-top{min-height:38px;height:38px;padding:0 13px}#back-to-top svg{width:16px;height:16px}.reading-progress{width:86px;height:18px;gap:6px}.reading-progress>.reading-progress__track{flex-basis:63px;width:63px;height:4px}.reading-progress>.reading-progress__check{flex-basis:17px;width:17px;height:17px}body.is-near-footer #site-footer{padding-bottom:max(100px,calc(env(safe-area-inset-bottom) + 92px))!important}}
+@media(prefers-reduced-motion:reduce){#back-to-top-dock,#reading-progress>*{transition:none!important}}
