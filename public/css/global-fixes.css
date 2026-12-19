@@ -146,3 +146,21 @@ body:has(.main-nav__more.is-open){overflow:hidden}
 
 /* De actieve pagina krijgt alleen een zachte achtergrond; geen lange onderstreping. */
 #main-nav-more .main-nav__list--more a::after{display:none!important;content:none!important}
+
+
+/* Maak de backdrop werkelijk schermbreed; oude popover-regels mogen hem niet vernauwen. */
+#main-nav-more{
+  position:fixed!important;inset:0!important;width:auto!important;height:auto!important;
+  max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+#main-nav-more .main-nav__panel{
+  position:fixed!important;top:88px!important;right:16px!important;bottom:auto!important;left:auto!important;
+  width:min(348px,calc(100vw - 32px))!important;max-width:none!important;margin:0!important;
+  transform-origin:top right!important;
+}
+@media(max-width:640px){
+  #main-nav-more .main-nav__panel{
+    top:76px!important;right:10px!important;left:10px!important;width:auto!important;
+  }
+  #site-header.is-scrolled #main-nav-more .main-nav__panel{top:68px!important}
+}
