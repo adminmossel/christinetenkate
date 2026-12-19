@@ -1,4 +1,4 @@
-@import url("/css/global-fixes-ui.css?v=130");
+@import url("/css/global-fixes-ui.css?v=132");
 /* Verwijder decoratieve verticale zijaccenten in alle inhoudsblokken,
    ongeacht de gekozen vormgeving of het optionele glas-thema. */
 #page-content .features>.feature{border-left:0!important;border-inline-start:0!important;padding-left:0!important;padding-inline-start:0!important;min-height:0;height:auto;align-self:start;box-shadow:none!important}
@@ -21,3 +21,125 @@
 #site-header .nav-toggle:focus-visible{outline:2px solid var(--color-accent)!important;outline-offset:3px}
 #main-nav-more .main-nav__panel{background:color-mix(in srgb,var(--color-bg) 76%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4)}
 @media(max-width:640px){#site-header .nav-toggle{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border-radius:50%!important}#site-header .nav-toggle svg{width:18px;height:18px}}
+
+
+/* De menuknop en het uitklappaneel sluiten visueel aan op de zwevende dock. */
+#site-header .nav-toggle,
+#site-header .nav-toggle:hover,
+#site-header .nav-toggle:active,
+#site-header .nav-toggle:focus{
+  appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.24)!important;
+  border-radius:999px!important;outline:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 16px rgba(20,35,28,.16)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 72%),var(--color-primary)!important;
+  color:#fff!important;overflow:hidden;background-clip:padding-box;-webkit-tap-highlight-color:transparent;
+}
+#site-header .nav-toggle{
+  min-height:42px!important;height:42px!important;padding:0 16px!important;gap:8px;
+  transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease!important;
+}
+#site-header .nav-toggle:hover,
+#site-header .nav-toggle.is-open{
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 72%),var(--color-primary-dark)!important;
+}
+#site-header .nav-toggle:hover{transform:translateY(-1px)}
+#site-header .nav-toggle:active{transform:scale(.97)}
+#site-header .nav-toggle:focus-visible{outline:2px solid var(--color-accent)!important;outline-offset:3px}
+#site-header .nav-toggle svg{
+  width:18px;height:18px;transform:none!important;transition:none!important;overflow:visible;
+}
+#site-header .nav-toggle svg line{
+  transform-box:fill-box;transform-origin:center;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .16s ease;
+}
+#site-header .nav-toggle.is-open svg line:nth-child(1){transform:translateY(6px) rotate(45deg)}
+#site-header .nav-toggle.is-open svg line:nth-child(2){opacity:0}
+#site-header .nav-toggle.is-open svg line:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* Het menu ontvouwt direct onder de header als een rustig glazen paneel. */
+.main-nav__more{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(25,39,32,.14);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  overscroll-behavior:contain;
+}
+.main-nav__more.is-open{display:block;animation:menu-dock-backdrop-in .2s ease both}
+.main-nav__panel,
+body.global-redesign .main-nav__panel{
+  position:fixed;top:88px;right:16px;left:auto;margin:0;
+  display:flex;flex-direction:column;width:min(348px,calc(100vw - 32px));
+  height:auto;max-width:none;max-height:min(72vh,620px);
+  border:1px solid color-mix(in srgb,var(--color-line) 82%,transparent);
+  border-radius:20px;overflow:hidden;
+  background:color-mix(in srgb,var(--color-bg) 88%,#fff 12%);
+  -webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25);
+  box-shadow:0 18px 46px rgba(20,35,28,.17),inset 0 1px 0 rgba(255,255,255,.42);
+  transform-origin:top right;animation:menu-dock-open .26s cubic-bezier(.2,.8,.2,1) both;
+}
+.main-nav__panel::before{display:none!important;content:none!important}
+.main-nav__more.is-closing .main-nav__panel{animation:menu-dock-close .16s ease both}
+.main-nav__panel-head{
+  min-height:54px;padding:11px 14px 10px 17px;flex-shrink:0;
+  border-bottom:1px solid color-mix(in srgb,var(--color-line) 78%,transparent);
+}
+.main-nav__panel-title{
+  color:var(--color-primary);font-family:var(--font-display);font-size:1.08rem;
+  font-style:normal;font-weight:600;letter-spacing:0;
+}
+.main-nav__close{
+  width:32px;height:32px;border:1px solid color-mix(in srgb,var(--color-line) 90%,transparent);
+  border-radius:50%;background:color-mix(in srgb,var(--color-bg) 86%,#fff 14%);
+  color:var(--color-ink-soft);transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.main-nav__close:hover{background:var(--color-primary);color:#fff;transform:rotate(45deg)}
+.main-nav__panel-body{
+  flex:1 1 auto;min-height:0;max-height:calc(min(72vh,620px) - 54px);
+  overflow-y:auto;padding:6px 8px 10px;overscroll-behavior:contain;
+}
+.main-nav__list--more{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+.main-nav__item,.main-nav__item+.main-nav__item{min-width:0;border:0!important}
+.main-nav__list--more a{
+  display:flex;align-items:center;min-height:47px;padding:11px 13px;
+  border:0;border-bottom:1px solid color-mix(in srgb,var(--color-line) 66%,transparent);
+  border-radius:10px;background:transparent;color:var(--color-ink);
+  font-family:var(--font-body);font-size:.98rem;font-weight:500;line-height:1.35;
+  opacity:1;animation:none;transition:background .16s ease,color .16s ease,padding-left .16s ease;
+}
+.main-nav__item:last-child>a{border-bottom:0}
+.main-nav__list--more a:hover{padding-left:16px;background:color-mix(in srgb,var(--color-primary) 6%,transparent);color:var(--color-primary)}
+.main-nav__list--more a[aria-current="page"]{
+  background:color-mix(in srgb,var(--color-primary) 8%,transparent);color:var(--color-primary);font-weight:650;
+}
+.main-nav__submenu{
+  display:flex;flex-direction:column;gap:0;margin:0 0 5px 12px;padding:0 0 0 7px;
+  border-left:1px solid color-mix(in srgb,var(--color-accent) 42%,var(--color-line));list-style:none;
+}
+.main-nav__submenu a{
+  min-height:37px;padding:8px 12px;border:0;border-radius:8px;
+  color:var(--color-ink-soft);font-family:var(--font-body);font-size:.91rem;
+}
+.main-nav__submenu a:hover{padding-left:15px}
+@keyframes menu-dock-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes menu-dock-open{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes menu-dock-close{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-5px) scale(.99)}}
+body:has(.main-nav__more.is-open){overflow:hidden}
+@media(max-width:640px){
+  #site-header .nav-toggle{
+    width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;
+    padding:0!important;border-radius:50%!important;justify-content:center;
+  }
+  #site-header .nav-toggle svg{width:18px;height:18px}
+  .main-nav__panel,body.global-redesign .main-nav__panel{
+    top:76px;left:10px;right:10px;width:auto;max-height:min(72vh,620px);
+    border-radius:18px;
+  }
+  .main-nav__panel-body{max-height:calc(min(72vh,620px) - 54px)}
+}
+@media(max-width:640px){
+  #site-header.is-scrolled .main-nav__panel{top:68px}
+}
+@media(prefers-reduced-motion:reduce){
+  .main-nav__more.is-open,.main-nav__panel,.main-nav__more.is-closing .main-nav__panel{
+    animation:none!important;
+  }
+  #site-header .nav-toggle svg line{transition:none!important}
+}
