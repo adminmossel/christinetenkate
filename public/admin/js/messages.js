@@ -15,10 +15,11 @@ async function loadMessages() {
   try {
     const q = query(collection(db, "submissions"), orderBy("createdAt", "desc"));
     const snap = await getDocs(q);
-    if (snap.empty) { list.innerHTML = "<p>Nog geen berichten ontvangen.</p>"; return; }
+    const messageDocs = snap.docs.filter((d) => !String(d.data().page || "").startsWith("__websitejournaal__:"));
+    if (!messageDocs.length) { list.innerHTML = "<p>Nog geen berichten ontvangen.</p>"; return; }
 
     list.innerHTML = "";
-    snap.docs.forEach((d) => {
+    messageDocs.forEach((d) => {
       const m = d.data();
       const row = document.createElement("div");
       row.style.cssText = "border-bottom:1px solid var(--color-line);padding:12px 0;";

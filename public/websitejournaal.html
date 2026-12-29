@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bekijk de recente verbeteringen en wijzigingen aan de website van Christine ten Kate.">
+  <meta name="theme-color" content="#2F4A3E">
+  <meta name="robots" content="index,follow">
+  <title>Websitejournaal — Christine ten Kate</title>
+  <link rel="icon" href="/img/logo-blocks.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/blocks.css">
+  <link rel="stylesheet" href="/css/glass.css" id="glass-theme-stylesheet" media="not all">
+  <link rel="stylesheet" href="/css/redesign.css">
+  <link rel="stylesheet" href="/css/global-fixes.css?v=134">
+  <link rel="stylesheet" href="/css/websitejournaal.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#journal-main">Ga naar inhoud</a>
+  <header class="site-header" id="site-header"></header>
+  <nav class="breadcrumb container journal-breadcrumb" aria-label="Paginanavigatie">
+    <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Websitejournaal</span>
+  </nav>
+
+  <main id="journal-main" class="journal-page">
+    <div class="journal-shell">
+      <section class="journal-hero" aria-labelledby="journal-title">
+        <p class="journal-eyebrow">Christine ten Kate · Website</p>
+        <h1 id="journal-title">Websitejournaal</h1>
+        <p class="journal-intro">Wat is er veranderd aan de website? Hier vind je een overzicht van nieuwe onderdelen, verbeteringen en kleine aanpassingen. De lijst wordt rechtstreeks uit de GitHub-geschiedenis opgehaald.</p>
+        <div class="journal-hero__meta">
+          <span class="journal-live"><span class="journal-live__dot"></span> Rechtstreeks bijgewerkt</span>
+          <span id="journal-last-sync" class="journal-sync" aria-live="polite">Wijzigingen worden opgehaald…</span>
+        </div>
+      </section>
+
+      <section class="journal-history" aria-labelledby="journal-history-title">
+        <div class="journal-section-head">
+          <div>
+            <p class="journal-eyebrow">Overzicht</p>
+            <h2 id="journal-history-title">Recente wijzigingen</h2>
+            <p class="journal-section-intro">De nieuwste aanpassingen staan bovenaan. Bij iedere wijziging kun je zien welke bestanden zijn bijgewerkt of de oorspronkelijke commit op GitHub openen.</p>
+          </div>
+          <button type="button" class="journal-button journal-button--quiet" id="journal-refresh">Ververs overzicht</button>
+        </div>
+        <div id="journal-timeline" class="journal-timeline" aria-live="polite">
+          <div class="journal-state">De wijzigingen worden opgehaald…</div>
+        </div>
+        <div class="journal-more-wrap">
+          <button type="button" class="journal-button journal-button--secondary" id="journal-more" hidden>Oudere wijzigingen laden</button>
+          <p id="journal-count" class="journal-count"></p>
+        </div>
+      </section>
+
+      <section class="journal-feedback" aria-labelledby="journal-feedback-title">
+        <div class="journal-feedback__copy">
+          <p class="journal-eyebrow">Meedenken</p>
+          <h2 id="journal-feedback-title">Idee of probleem melden</h2>
+          <p>Zie je iets dat niet goed werkt, of heb je een idee om de website verder te verbeteren? Laat het hier weten. De melding komt in het beheer bij de websitevoorstellen terecht, niet tussen de gewone contactberichten.</p>
+          <p class="journal-feedback__note">Je naam is nodig om te weten van wie de tip komt. Je e-mailadres is optioneel.</p>
+        </div>
+        <form id="journal-feedback-form" class="journal-form">
+          <label>
+            Waar gaat je melding over?
+            <select name="kind" required>
+              <option value="idea">Een idee of wens</option>
+              <option value="problem">Een probleem op de website</option>
+            </select>
+          </label>
+          <div class="journal-form__row">
+            <label>
+              Naam
+              <input name="name" type="text" maxlength="100" autocomplete="name" required>
+            </label>
+            <label>
+              E-mailadres <span>(optioneel)</span>
+              <input name="email" type="email" maxlength="160" autocomplete="email">
+            </label>
+          </div>
+          <label>
+            Je bericht
+            <textarea name="message" rows="4" maxlength="1800" placeholder="Beschrijf je idee of wat er niet goed gaat…" required></textarea>
+          </label>
+          <div class="journal-form__footer">
+            <button type="submit" class="journal-button journal-button--primary" id="journal-feedback-submit">Melding versturen</button>
+            <p id="journal-feedback-status" class="journal-feedback__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <p class="journal-footnote">De wijzigingsgeschiedenis wordt automatisch bijgewerkt vanuit de openbare GitHub-repository van de website.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script type="module" src="/js/websitejournaal.js?v=1"></script>
+</body>
+</html>

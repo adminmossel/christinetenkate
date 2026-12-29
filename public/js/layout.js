@@ -196,7 +196,8 @@ function renderFooter(settings) {
     <div class="site-footer__bottom">
       © ${new Date().getFullYear()} ${settings.siteName || "Christine ten Kate"} —
       <a href="${withRedesignPreview("/privacy-policy")}">Privacybeleid</a> ·
-      <a href="${withRedesignPreview("/algemene-voorwaarden")}">Algemene voorwaarden</a>
+      <a href="${withRedesignPreview("/algemene-voorwaarden")}">Algemene voorwaarden</a> ·
+      <a href="${withRedesignPreview("/websitejournaal.html")}">Websitejournaal</a>
     </div>
   `;
 }
