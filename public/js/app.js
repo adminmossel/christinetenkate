@@ -272,6 +272,21 @@ async function loadPage() {
     location.replace("/made-by-admin-mossel.html");
     return;
   }
+  if (slug === "made-by-admin-mossel.html") {
+    document.body.classList.remove("page-home");
+    document.body.classList.add("page-made-by-admin-mossel");
+    document.body.dataset.pageSlug = "made-by-admin-mossel";
+    const content = document.getElementById("page-content");
+    content?.classList.add("madeby-page");
+    renderBreadcrumb({ title: "Made by Admin Mossel" }, "made-by-admin-mossel");
+    document.title = "Made by Admin Mossel — Christine ten Kate";
+    enforceGlobalTypography();
+    preservePreviewLinks();
+    initBackToTop(true);
+    initFooterReveal();
+    hideLoader();
+    return;
+  }
   document.body.classList.toggle("page-home", slug === "home");
   document.body.dataset.pageSlug = slug;
   const content = document.getElementById("page-content");
