@@ -501,6 +501,126 @@ const PAGES = [
   },
 ];
 
+
+// Alleen deze extra pagina wordt met de aparte knop aangemaakt/bijgewerkt.
+// Alle onderdelen hieronder zijn bestaande editorblokken; geen custom HTML-pagina.
+const ADMIN_MOSSEL_PAGE = {
+  title: "Made by Admin Mossel",
+  slug: "made-by-admin-mossel",
+  seo: {
+    title: "Made by Admin Mossel",
+    description: "Een kijkje achter de schermen: MHVwork, Companywork en IMDb in Netflix.",
+    ogImage: OG_IMAGE,
+  },
+  blocks: (() => {
+    const projectsHeading = heading("Projecten", 2);
+    projectsHeading.anchorId = "admin-mossel-projecten";
+    return [
+      {
+        id: bid(), type: "hero",
+        eyebrow: "Een kijkje achter de schermen",
+        title: "Made by Admin Mossel",
+        lead: "Naast deze website bouw ik ook aan eigen projecten. Soms begint dat met iets wat in de praktijk onhandig gaat; soms met een idee dat ik gewoon eens wil uitproberen. Dit zijn een paar projecten waar ik aan heb gewerkt.",
+        imageMediaId: null, imageAlt: "", imageSide: "right",
+        buttonText: "Bekijk de projecten",
+        buttonLink: { type: "anchor", value: "admin-mossel-projecten" },
+      },
+      paragraph("Ik vind het leuk om zelf digitale oplossingen te bedenken en te bouwen. De projecten verschillen van elkaar, maar hebben één ding gemeen: ze zijn gemaakt om een concrete taak prettiger of overzichtelijker te maken."),
+      projectsHeading,
+      {
+        id: bid(), type: "cards", columns: 3, variant: "outline", imageRatio: "16:10",
+        items: [
+          { mediaId: null, title: "MHVwork", text: "Een rooster- en communicatieapp voor de vrijwilligers van de MHV-kantine. Diensten, beschikbaarheid, ruilverzoeken en uitbetalingen komen samen.", link: { type: "external", value: "https://adminmossel.github.io/MHVwork/" }, linkText: "Open MHVwork" },
+          { mediaId: null, title: "Companywork", text: "Een bredere demonstratie voor teams en vrijwilligers, met een medewerker- en beheerderweergave voor roosters, chat en uitbetalingen.", link: { type: "external", value: "https://adminmossel.github.io/companywork/" }, linkText: "Bekijk de demo" },
+          { mediaId: null, title: "IMDb in Netflix", text: "Een Chrome-extensie die IMDb-, Rotten Tomatoes- en Metascore-beoordelingen direct bij films en series op Netflix toont.", link: { type: "external", value: "https://github.com/adminmossel/IMDb-in-Netflix" }, linkText: "Bekijk de extensie" },
+        ],
+      },
+      heading("MHVwork", 2),
+      paragraph("MHVwork is gemaakt voor de vrijwilligers van de MHV-kantine. Medewerkers zien hun eigen diensten, geven beschikbaarheid door en kunnen zich aanmelden voor open diensten. Een dienst ruilen gaat via een verzoek dat door de beheerder wordt afgehandeld."),
+      paragraph("De app heeft ook een groepschat en privéberichten, aankondigingen, herinneringen, agenda-export en overzichten voor uitbetalingen. Thuiswedstrijden van MHV kunnen worden meegenomen in de planning. MHVwork is een installeerbare Progressive Web App en heeft een beperkte snelcodeweergave voor snelle toegang."),
+      {
+        id: bid(), type: "button-group", align: "left", size: "md",
+        items: [
+          { text: "Open MHVwork", link: { type: "external", value: "https://adminmossel.github.io/MHVwork/" }, style: "solid" },
+          { text: "Broncode", link: { type: "external", value: "https://github.com/adminmossel/MHVwork" }, style: "outline" },
+        ],
+      },
+      divider(),
+      heading("Companywork", 2),
+      paragraph("Companywork bouwt voort op het idee achter MHVwork, maar richt zich op teams in verschillende omgevingen, zoals horeca, sportkantines en evenementen. De demo laat verschillende rollen zien en bevat voorbeelden van roosters, chat, uitbetalingen, QR- en snelcode-toegang en hulpmiddelen om een rooster of poster te maken."),
+      paragraph("<strong>Goed om te weten:</strong> Companywork is een demonstratie met voorbeeldgegevens. Wat je in de demo invult, wordt niet opgeslagen. De broncode is beschikbaar onder de MIT-licentie."),
+      {
+        id: bid(), type: "button-group", align: "left", size: "md",
+        items: [
+          { text: "Bekijk Companywork", link: { type: "external", value: "https://adminmossel.github.io/companywork/" }, style: "solid" },
+          { text: "Broncode", link: { type: "external", value: "https://github.com/adminmossel/Companywork" }, style: "outline" },
+        ],
+      },
+      divider(),
+      heading("IMDb in Netflix", 2),
+      paragraph("Deze Chrome-extensie plaatst beoordelingen van IMDb, Rotten Tomatoes en Metascore bij titels op Netflix. De scores zijn zichtbaar op titels en voorbeelden, zodat je tijdens het bladeren niet steeds naar een andere website hoeft. Bij een titel kun je extra informatie bekijken, zoals poster, samenvatting, genre, regisseur en cast. Je kunt zelf kiezen welke beoordelingen worden getoond."),
+      {
+        id: bid(), type: "button-group", align: "left", size: "md",
+        items: [
+          { text: "Bekijk IMDb in Netflix", link: { type: "external", value: "https://github.com/adminmossel/IMDb-in-Netflix" }, style: "solid" },
+        ],
+      },
+      divider(),
+      heading("Meer projecten", 2),
+      paragraph("Er staan meer experimenten en kleine hulpmiddelen op GitHub. Sommige zijn afgerond, andere worden nog uitgebreid of aangepast."),
+      {
+        id: bid(), type: "button-group", align: "left", size: "md",
+        items: [
+          { text: "Alle projecten op GitHub", link: { type: "external", value: "https://github.com/adminmossel" }, style: "solid" },
+          { text: "Terug naar Christine ten Kate", link: { type: "page", value: "home" }, style: "outline" },
+        ],
+      },
+    ];
+  })(),
+};
+
+async function upsertAdminMosselPage(adminEmail) {
+  const pageDef = ADMIN_MOSSEL_PAGE;
+  const look = withStudioLook(pageDef);
+  const q = query(collection(db, "pages"), where("slug", "==", pageDef.slug));
+  const snap = await getDocs(q);
+  const now = serverTimestamp();
+  const data = {
+    title: pageDef.title,
+    slug: pageDef.slug,
+    status: "published",
+    trashed: false,
+    blocks: look.blocks,
+    theme: look.theme,
+    seo: pageDef.seo,
+    updatedAt: now,
+    updatedBy: adminEmail,
+  };
+
+  let pageId;
+  if (!snap.empty) {
+    const existing = snap.docs[0];
+    const old = existing.data();
+    const versionRef = doc(collection(db, "pages", existing.id, "versions"));
+    await setDoc(versionRef, {
+      title: old.title || "",
+      blocks: old.blocks || [],
+      theme: old.theme || {},
+      seo: old.seo || {},
+      createdAt: now,
+      createdBy: adminEmail,
+      note: "Inhoud bewaard vóór vernieuwing van Made by Admin Mossel.",
+    });
+    await setDoc(doc(db, "pages", existing.id), data, { merge: true });
+    pageId = existing.id;
+  } else {
+    const pageRef = doc(collection(db, "pages"));
+    await setDoc(pageRef, { ...data, createdAt: now, createdBy: adminEmail });
+    pageId = pageRef.id;
+  }
+  return pageId;
+}
+
 function log(msg) {
   const el = document.getElementById("seed-log");
   el.innerHTML += `<div>${msg}</div>`;
@@ -553,6 +673,39 @@ async function upsertPage(pageDef, adminEmail) {
 
 async function run() {
   const admin = await requireAdmin();
+  const mosselButton = document.getElementById("create-made-by-admin-mossel-btn");
+  const mosselLog = document.getElementById("made-by-admin-mossel-log");
+  mosselButton?.addEventListener("click", async () => {
+    if (!confirm("Deze actie maakt alleen de pagina ‘Made by Admin Mossel’ aan of werkt die bij. Andere pagina's, het menu en de site-instellingen blijven ongemoeid. Doorgaan?")) return;
+    mosselButton.disabled = true;
+    if (mosselLog) mosselLog.textContent = "Pagina wordt aangemaakt…";
+    try {
+      const pageId = await upsertAdminMosselPage(admin.email);
+      if (mosselLog) {
+        mosselLog.replaceChildren();
+        const message = document.createElement("p");
+        message.textContent = "De pagina is gepubliceerd en bestaat nu uit normale editorblokken.";
+        const editorLink = document.createElement("a");
+        editorLink.href = `/admin/editor.html?id=${encodeURIComponent(pageId)}`;
+        editorLink.textContent = "Open de pagina in de editor";
+        editorLink.className = "btn-admin btn-admin--primary";
+        editorLink.style.display = "inline-flex";
+        editorLink.style.marginTop = "8px";
+        const liveLink = document.createElement("a");
+        liveLink.href = "/made-by-admin-mossel";
+        liveLink.textContent = "Bekijk de pagina";
+        liveLink.style.display = "inline-block";
+        liveLink.style.margin = "12px 0 0 14px";
+        mosselLog.append(message, editorLink, liveLink);
+      }
+    } catch (err) {
+      console.error(err);
+      if (mosselLog) mosselLog.textContent = `Aanmaken mislukt: ${err.message || err}`;
+    } finally {
+      mosselButton.disabled = false;
+    }
+  });
+
   document.getElementById("run-seed-btn").addEventListener("click", async () => {
     if (!confirm("Weet je zeker dat je de website wilt vullen met de startinhoud? Bestaande pagina's met dezelfde URL worden overschreven.")) return;
     document.getElementById("run-seed-btn").disabled = true;
