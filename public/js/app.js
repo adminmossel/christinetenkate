@@ -268,6 +268,10 @@ function renderHomepageTrustBadge(settings, slug) {
 
 async function loadPage() {
   const slug = currentSlug();
+  if (slug === "made-by-admin-mossel" || slug === "made-by-adminmossel") {
+    location.replace("/made-by-admin-mossel.html");
+    return;
+  }
   document.body.classList.toggle("page-home", slug === "home");
   document.body.dataset.pageSlug = slug;
   const content = document.getElementById("page-content");
