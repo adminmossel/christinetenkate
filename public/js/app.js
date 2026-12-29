@@ -22,8 +22,10 @@ import { initCookieBanner } from "./cookie-banner.js";
 import { trackVisit } from "./analytics.js";
 
 function currentSlug() {
-  const path = location.pathname.replace(/^\/|\/$/g, "");
-  return path === "" ? "home" : path;
+  const path = location.pathname.split("/").filter(Boolean).join("/");
+  // Oude .html-adressen verwijzen naar dezelfde gewone CMS-slug.
+  if (path === "made-by-admin-mossel.html") return "made-by-admin-mossel";
+  return path || "home";
 }
 
 /** De oorspronkelijke typografie wint van eventuele losse lettertypekeuzes per pagina. */
@@ -268,25 +270,6 @@ function renderHomepageTrustBadge(settings, slug) {
 
 async function loadPage() {
   const slug = currentSlug();
-  if (slug === "made-by-admin-mossel" || slug === "made-by-adminmossel") {
-    location.replace("/made-by-admin-mossel.html");
-    return;
-  }
-  if (slug === "made-by-admin-mossel.html") {
-    document.body.classList.remove("page-home");
-    document.body.classList.add("page-made-by-admin-mossel");
-    document.body.dataset.pageSlug = "made-by-admin-mossel";
-    const content = document.getElementById("page-content");
-    content?.classList.add("madeby-page");
-    renderBreadcrumb({ title: "Made by Admin Mossel" }, "made-by-admin-mossel");
-    document.title = "Made by Admin Mossel — Christine ten Kate";
-    enforceGlobalTypography();
-    preservePreviewLinks();
-    initBackToTop(true);
-    initFooterReveal();
-    hideLoader();
-    return;
-  }
   document.body.classList.toggle("page-home", slug === "home");
   document.body.dataset.pageSlug = slug;
   const content = document.getElementById("page-content");
