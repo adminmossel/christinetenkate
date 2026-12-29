@@ -11,6 +11,8 @@ let loading = false;
 let hasMore = true;
 
 const summaries = {
+  "Add Websitejournaal and separate feedback inbox": "Een vaste pagina toegevoegd met automatische websitewijzigingen en een aparte plek voor ideeën en problemen.",
+  "Polish Websitejournaal change descriptions": "De toelichting bij de websitewijzigingen verder verduidelijkt.",
   "Remove temporary publish bundle": "Tijdelijke publicatiebestanden opgeruimd.",
   "Refresh temporary bundle with desktop menu alignment": "De laatste afstemming van het desktopmenu klaargezet.",
   "Refresh desktop menu stylesheet cache version": "De bijgewerkte vormgeving van het desktopmenu direct zichtbaar gemaakt.",
