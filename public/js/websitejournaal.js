@@ -355,8 +355,59 @@ function initFeedbackForm() {
   });
 }
 
+
+function initJournalDock() {
+  const dock = document.getElementById("journal-dock");
+  const toggle = document.getElementById("journal-dock-toggle");
+  const menu = document.getElementById("journal-dock-menu");
+  const form = document.getElementById("journal-feedback-form");
+  const kindField = form?.querySelector('[name="kind"]');
+  const nameField = form?.querySelector('[name="name"]');
+  const feedbackSection = document.getElementById("journal-feedback");
+  if (!dock || !toggle || !menu || !form || !kindField) return;
+
+  function setOpen(open) {
+    dock.classList.toggle("is-open", open);
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  toggle.addEventListener("click", function () {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  menu.querySelectorAll("[data-journal-kind]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const kind = button.dataset.journalKind;
+      if (kind !== "idea" && kind !== "problem") return;
+      kindField.value = kind;
+      setOpen(false);
+      feedbackSection?.classList.add("journal-feedback--dock-target");
+      feedbackSection?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center"
+      });
+      window.setTimeout(function () {
+        feedbackSection?.classList.remove("journal-feedback--dock-target");
+        nameField?.focus({ preventScroll: true });
+      }, 650);
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!dock.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+}
+
 await initLayout();
 document.getElementById("journal-refresh").addEventListener("click", refreshTimeline);
 document.getElementById("journal-more").addEventListener("click", loadOlder);
 initFeedbackForm();
+initJournalDock();
 refreshTimeline();

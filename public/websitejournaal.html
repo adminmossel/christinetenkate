@@ -16,9 +16,9 @@
   <link rel="stylesheet" href="/css/glass.css" id="glass-theme-stylesheet" media="not all">
   <link rel="stylesheet" href="/css/redesign.css">
   <link rel="stylesheet" href="/css/global-fixes.css?v=134">
-  <link rel="stylesheet" href="/css/websitejournaal.css?v=1">
+  <link rel="stylesheet" href="/css/websitejournaal.css?v=2">
 </head>
-<body>
+<body class="page-websitejournaal">
   <a class="skip-link" href="#journal-main">Ga naar inhoud</a>
   <header class="site-header" id="site-header"></header>
   <nav class="breadcrumb container journal-breadcrumb" aria-label="Paginanavigatie">
@@ -95,7 +95,39 @@
     </div>
   </main>
 
+  
+  <div class="journal-dock" id="journal-dock">
+    <div class="journal-dock__menu" id="journal-dock-menu" hidden>
+      <p class="journal-dock__prompt">Waar wil je iets over kwijt?</p>
+      <button type="button" class="journal-dock__choice" data-journal-kind="idea">
+        <span class="journal-dock__choice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M8.2 14.5a6.5 6.5 0 1 1 7.6 0c-.8.6-1.3 1.4-1.5 2.5h-4.6c-.2-1.1-.7-1.9-1.5-2.5Z"/><path d="M12 4v2M5.5 10H7M17 10h1.5"/></svg>
+        </span>
+        <span class="journal-dock__choice-copy">
+          <strong>Idee doorgeven</strong>
+          <small>Een wens of verbetering</small>
+        </span>
+        <svg class="journal-dock__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button type="button" class="journal-dock__choice" data-journal-kind="problem">
+        <span class="journal-dock__choice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 19a1.3 1.3 0 0 0 1.1 2h16.2a1.3 1.3 0 0 0 1.1-2L12 3Z"/><path d="M12 9v5M12 17.5v.1"/></svg>
+        </span>
+        <span class="journal-dock__choice-copy">
+          <strong>Probleem melden</strong>
+          <small>Iets werkt niet goed</small>
+        </span>
+        <svg class="journal-dock__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <button type="button" class="journal-dock__toggle" id="journal-dock-toggle" aria-expanded="false" aria-controls="journal-dock-menu">
+      <span class="journal-dock__toggle-mark" aria-hidden="true">+</span>
+      <span>Meld iets</span>
+      <svg class="journal-dock__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+    </button>
+  </div>
+
   <footer class="site-footer" id="site-footer"></footer>
-  <script type="module" src="/js/websitejournaal.js?v=1"></script>
+  <script type="module" src="/js/websitejournaal.js?v=2"></script>
 </body>
 </html>
