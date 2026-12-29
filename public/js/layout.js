@@ -198,7 +198,7 @@ function renderFooter(settings) {
       <a href="${withRedesignPreview("/privacy-policy")}">Privacybeleid</a> ·
       <a href="${withRedesignPreview("/algemene-voorwaarden")}">Algemene voorwaarden</a> ·
       <a href="${withRedesignPreview("/websitejournaal.html")}">Websitejournaal</a> ·
-      <a href="${withRedesignPreview("/made-by-admin-mossel.html")}">Made by Admin Mossel</a>
+      <a href="${withRedesignPreview("/made-by-admin-mossel")}">Made by Admin Mossel</a>
     </div>
   `;
 }
